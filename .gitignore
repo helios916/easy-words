@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & local files
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.local
+
+# Generated visual inspection exports
+docs/*-visual/
+
+# TypeScript incremental cache & unrelated local documents
+tsconfig.tsbuildinfo
+/content.json
+/eb3-contract-review*
