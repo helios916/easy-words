@@ -4,20 +4,14 @@
 
 ## 核心亮点
 
-- **10 大完整生活场景 · 124 个精选动作词**（全部解锁，含 248 个美音/英音 `.m4a` 音频文件）：
-  - **Ways of Walking（怎么走 & 怎么跑 · 16 词）**
-  - **Hand Actions（手部动作图鉴 · 16 词）**
-  - **Ways of Looking（眼神与“怎么看” · 12 词）**
-  - **Prepositions in Motion（动态空间介词 · 12 词）**
-  - **Expressions & Laugh（表情与笑哭 · 12 词）**
-  - **Eating & Drinking（怎么吃 & 怎么喝 · 12 词）**
-  - **Ways of Speaking（怎么说话 · 10 词）**
-  - **Body Postures（身体姿态与跳跃 · 12 词）**
-  - **Object Physics（物体物理变化 · 12 词）**
-  - **Weather & Light（天气与光影动态 · 10 词）**
+- **22 大生活场景 · 286 个精选动作与生活词**（全部免费解锁，含 572 个美音/英音 `.m4a` 音频文件）：
+  - **基础动作（10 场景）**：Walking（16）、Hands（16）、Looking（12）、Prepositions（12）、Expressions（12）、Eating（12）、Speaking（10）、Postures（12）、Physics（12）、Weather（10）
+  - **美食与咖啡（5 场景）**：Cooking（16）、Sauces（16）、Kitchen Prep（14）、Textures & Flavors（14）、Coffee & Café（12）
+  - **居家与穿搭（3 场景）**：Housework & Cleaning（14）、Clothing & Patterns（14）、Haircuts & Styling（12）
+  - **健康、出行与数码工具（4 场景）**：Health & Sensations（14）、Driving（12）、Screen Gestures（12）、DIY Tools（12）
 - **中文 / EN 一键双语切换**：界面文案、词卡释义、细节辨析、特征维度与同句剧场全面支持中英切换。
 - **矢量 SVG 参数化动画**：支持 `0.5x / 1x / 1.5x` 实时变速、`全部动 / 悬停动` 护眼模式与 `隐藏中文` 盲测。
-- **内置美音 / 英音发音**：全量 124 词均自带本地 `.m4a` 音频文件，即点即响。
+- **内置美音 / 英音发音**：全量 286 词均自带本地 `.m4a` 音频文件，即点即响。
 - **四大交互学习闭环**：
   - 🌈 **语义光谱排序**：按速度、力度、停留时长或自然强度一键重排近义词。
   - 🎬 **同句替换剧场**：同一句英文动态切换动词，动画与语义差别同步呈现。

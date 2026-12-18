@@ -107,20 +107,15 @@ export interface UiStrings {
   supportDodoTip: string;
   footerSummary: (total: number, scenes: number) => string;
   footerCoffeeLink: string;
-  upcomingBadge: string;
-  upcomingTitle: string;
-  upcomingSubtitle: string;
-  upcomingCatAll: (n: number) => string;
-  upcomingCatFood: string;
-  upcomingCatHome: string;
-  upcomingCatLife: string;
-  upcomingPlannedBadge: (n: number) => string;
-  upcomingVoteBtn: string;
-  upcomingVotedBtn: string;
-  upcomingCtaHeadline: string;
-  upcomingCtaDesc: string;
-  upcomingCtaVotedSummary: (n: number) => string;
-  upcomingCtaBtn: string;
+  homeCatAll: (n: number) => string;
+  homeCatCore: string;
+  homeCatFood: string;
+  homeCatHome: string;
+  homeCatLife: string;
+  supportCtaBadge: string;
+  supportCtaHeadline: string;
+  supportCtaDesc: string;
+  supportCtaBtn: string;
 }
 
 export const UI_TEXT: Record<UiLang, UiStrings> = {
@@ -137,14 +132,14 @@ export const UI_TEXT: Record<UiLang, UiStrings> = {
     heroTitleHighlight: '看小动画',
     heroTitleSuffix: '分清每个词！',
     heroDesc:
-      '以生活场景为入口：走进「怎么走」「手部动作」「各种看」「动态介词」「表情」「天气」「吃喝」「说话」「姿态」与「物理变化」，用小动画、语义光谱、同句替换剧场和 1 分钟测验，把近义词变成一眼就懂的画面感。',
+      '以生活场景为入口：涵盖基础动作、烹饪酱料、咖啡点单、居家穿搭、理发、看病体感与开车工具等 22 大真实场景，用小动画、语义光谱、同句替换剧场和 1 分钟测验，把近义词变成一眼就懂的画面感。',
     progressTitle: '探索进度',
     wordsUnit: '词',
     activeScenesCount: (n) => `全部 ${n} 个生活场景已上线`,
     reviewCount: (n) => `复习 ${n} 词`,
-    homeSectionTitle: '10 大动画场景 · 随时开逛',
+    homeSectionTitle: '22 大动画场景 · 随时开逛',
     homeSectionSubtitle: '点击任意场景进入动画词墙，支持倍速慢放、并排对比与小测验',
-    homeAllDoneBadge: '10 大场景全量解锁',
+    homeAllDoneBadge: '22 大场景全量解锁',
     sceneWordCountBadge: (n) => `${n} 个精选动作词`,
     bestScoreBadge: (score) => `最佳 ${score}%`,
     sceneCardFeatureNote: '含同句替换剧场 & 对比台',
@@ -240,22 +235,16 @@ export const UI_TEXT: Record<UiLang, UiStrings> = {
     footerSummary: (total, scenes) =>
       `EasyWords · 公益共享的动态英语词汇图鉴（${scenes} 大场景 ${total} 个动图词已全部就位）`,
     footerCoffeeLink: '☕ 喜欢这个小工具？支持作者',
-    upcomingBadge: '实用进阶预告',
-    upcomingTitle: '更多实用生活场景 · 敬请期待',
-    upcomingSubtitle:
-      '涵盖烹饪做法、各种酱料、点咖啡、看病症状与居家生活等高频痛点，给你最想优先上线的场景点个催更！',
-    upcomingCatAll: (n) => `全部 ${n} 个`,
-    upcomingCatFood: '🍳 饮食与烹饪',
-    upcomingCatHome: '🏠 居家与穿搭',
-    upcomingCatLife: '🚗 健康与出行',
-    upcomingPlannedBadge: (n) => `规划 ${n} 词`,
-    upcomingVoteBtn: '🙋 想看这个',
-    upcomingVotedBtn: '已催更 ✓',
-    upcomingCtaHeadline: '想先解锁「各种酱的区别」还是「烹饪做法」？',
-    upcomingCtaDesc:
-      'EasyWords 坚持免费公益共享、不设付费墙。如果你觉得这些生活进阶场景很有用，欢迎请作者喝杯咖啡，帮我们加速画出更多实用动图！',
-    upcomingCtaVotedSummary: (n) => `你已催更 ${n} 个场景 ✨`,
-    upcomingCtaBtn: '☕ 请作者喝杯咖啡，加速更新',
+    homeCatAll: (n) => `全部 ${n} 个`,
+    homeCatCore: '✨ 基础动作',
+    homeCatFood: '🍳 美食与咖啡',
+    homeCatHome: '🏠 居家与穿搭',
+    homeCatLife: '🚗 看病与出行',
+    supportCtaBadge: '公益共享 · 22 大场景全免费开放',
+    supportCtaHeadline: '22 个高频场景、286 个动画单词已全部上线！',
+    supportCtaDesc:
+      '从各种酱汁的区别、烹饪火候到理发、看病和开车——EasyWords 坚持免费公益共享、不设付费墙。如果这些小动画帮到了你或孩子，欢迎请作者喝杯咖啡，支持我们持续打磨更多实用场景！',
+    supportCtaBtn: '☕ 请作者喝杯咖啡，支持公益维护',
   },
   en: {
     brandSubtitle: 'See the motion, feel every nuance',
@@ -270,15 +259,15 @@ export const UI_TEXT: Record<UiLang, UiStrings> = {
     heroTitleHighlight: 'watch words move',
     heroTitleSuffix: ' and click instantly!',
     heroDesc:
-      'Explore 10 everyday scenes — Walking, Hands, Looking, Prepositions, Expressions, Weather, Eating, Speaking, Postures, and Physics — with looping vector animations, semantic spectra, minimal-pair sentence theaters, and 1-minute quizzes.',
+      'Explore 22 real-life scenes — core actions, cooking & sauces, café orders, cleaning & clothes, haircuts, health symptoms, driving, screen gestures & DIY tools — with looping vector animations, semantic spectra, sentence theaters, and 1-minute quizzes.',
     progressTitle: 'Explored',
     wordsUnit: 'words',
     activeScenesCount: (n) => `All ${n} scenes live & animated`,
     reviewCount: (n) => `Review ${n}`,
-    homeSectionTitle: '10 Animated Scenes · Explore Now',
+    homeSectionTitle: '22 Animated Scenes · Explore Now',
     homeSectionSubtitle:
       'Pick any scene for slow-motion playback, side-by-side comparison, and quick quizzes',
-    homeAllDoneBadge: 'All 10 Scenes Unlocked',
+    homeAllDoneBadge: 'All 22 Scenes Unlocked',
     sceneWordCountBadge: (n) => `${n} animated words`,
     bestScoreBadge: (score) => `Best ${score}%`,
     sceneCardFeatureNote: 'Minimal-Pair Theater & Compare Lab',
@@ -375,21 +364,15 @@ export const UI_TEXT: Record<UiLang, UiStrings> = {
     footerSummary: (total, scenes) =>
       `EasyWords · Open Visual English Atlas (${scenes} scenes · ${total} animated words live)`,
     footerCoffeeLink: '☕ Enjoying EasyWords? Support the creator',
-    upcomingBadge: 'Coming Soon · Practical Packs',
-    upcomingTitle: 'More Practical Life Scenes · Coming Soon',
-    upcomingSubtitle:
-      'Cooking methods, sauces & dips, coffee ordering, doctor visits, and everyday tech — vote for the packs you want animated next!',
-    upcomingCatAll: (n) => `All ${n}`,
-    upcomingCatFood: '🍳 Food & Cooking',
-    upcomingCatHome: '🏠 Home & Style',
-    upcomingCatLife: '🚗 Health & Life',
-    upcomingPlannedBadge: (n) => `${n} words planned`,
-    upcomingVoteBtn: '🙋 Vote Next',
-    upcomingVotedBtn: 'Voted ✓',
-    upcomingCtaHeadline: 'Want Sauces & Condiments or Cooking Methods next?',
-    upcomingCtaDesc:
-      'EasyWords stays 100% free with zero paywalls. If these upcoming practical packs look helpful for you or your kids, buy me a coffee to speed up the next release!',
-    upcomingCtaVotedSummary: (n) => `You voted for ${n} pack(s) ✨`,
-    upcomingCtaBtn: '☕ Buy Me a Coffee to Speed Up',
+    homeCatAll: (n) => `All ${n}`,
+    homeCatCore: '✨ Core Actions',
+    homeCatFood: '🍳 Food & Café',
+    homeCatHome: '🏠 Home & Style',
+    homeCatLife: '🚗 Health & Life',
+    supportCtaBadge: 'Free & Open · All 22 Scenes Live',
+    supportCtaHeadline: '22 Real-Life Scenes · 286 Animated Words Ready!',
+    supportCtaDesc:
+      'From sauces and cooking heat to haircuts, doctor visits, driving, and DIY tools — EasyWords stays 100% free with zero paywalls. Buy me a coffee if these animations helped you or your kids!',
+    supportCtaBtn: '☕ Buy Me a Coffee to Support EasyWords',
   },
 };

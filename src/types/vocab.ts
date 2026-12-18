@@ -8,9 +8,22 @@ export type ActiveSceneId =
   | 'eating'
   | 'speaking'
   | 'postures'
-  | 'physics';
+  | 'physics'
+  | 'cooking'
+  | 'sauces'
+  | 'prep'
+  | 'textures'
+  | 'coffee'
+  | 'cleaning'
+  | 'clothes'
+  | 'haircuts'
+  | 'health'
+  | 'driving'
+  | 'gestures'
+  | 'diy';
 
 export type SceneId = ActiveSceneId;
+export type SceneCategory = 'core' | 'food' | 'home' | 'life';
 
 export type UiLang = 'zh' | 'en';
 export type AccentType = 'en-US' | 'en-GB';
@@ -31,6 +44,7 @@ export interface WordItem {
   meaningCn: string;
   meaningEn: string;
   nuanceTipCn: string;
+  nuanceTipEn?: string;
   spectrumScore: number; // 1 to 100 for semantic spectrum sorting
   tags: string[];
   dimensions: [WordDimension, WordDimension, WordDimension];
@@ -44,12 +58,14 @@ export interface MinimalPairOption {
   wordId: string;
   conjugated: string;
   feelingCn: string;
+  feelingEn?: string;
   fullSentence: string;
 }
 
 export interface MinimalPairGroup {
   id: string;
   titleCn: string;
+  titleEn?: string;
   before: string;
   after: string;
   options: MinimalPairOption[];
@@ -62,6 +78,7 @@ export interface ComparePreset {
 
 export interface SceneMeta {
   id: SceneId;
+  category?: SceneCategory;
   status: 'active' | 'coming-soon';
   titleEn: string;
   titleCn: string;

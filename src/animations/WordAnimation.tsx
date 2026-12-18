@@ -10,6 +10,10 @@ import { EatingAnimator } from './EatingAnimator';
 import { SpeakingAnimator } from './SpeakingAnimator';
 import { PosturesAnimator } from './PosturesAnimator';
 import { PhysicsAnimator } from './PhysicsAnimator';
+import { CulinaryAnimator } from './CulinaryAnimator';
+import { FlavorAnimator } from './FlavorAnimator';
+import { HomeStyleAnimator } from './HomeStyleAnimator';
+import { LifeTechAnimator } from './LifeTechAnimator';
 
 interface WordAnimationProps {
   sceneId: ActiveSceneId;
@@ -60,6 +64,30 @@ export const WordAnimation: React.FC<WordAnimationProps> = ({
     case 'physics':
       return (
         <PhysicsAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
+      );
+    case 'cooking':
+    case 'prep':
+      return (
+        <CulinaryAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
+      );
+    case 'sauces':
+    case 'textures':
+    case 'coffee':
+      return (
+        <FlavorAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
+      );
+    case 'cleaning':
+    case 'clothes':
+    case 'haircuts':
+      return (
+        <HomeStyleAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
+      );
+    case 'health':
+    case 'driving':
+    case 'gestures':
+    case 'diy':
+      return (
+        <LifeTechAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
       );
   }
 };

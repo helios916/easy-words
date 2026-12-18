@@ -1,10 +1,18 @@
 import { ALL_ACTIVE_WORDS } from '../data';
 import { AccentType } from '../types/vocab';
 
+function normalizeLookupKey(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 const LOCAL_WORD_SLUGS = new Map<string, string>();
 for (const w of ALL_ACTIVE_WORDS) {
-  LOCAL_WORD_SLUGS.set(w.word.trim().toLowerCase(), w.id);
-  LOCAL_WORD_SLUGS.set(w.id.trim().toLowerCase(), w.id);
+  LOCAL_WORD_SLUGS.set(normalizeLookupKey(w.word), w.id);
+  LOCAL_WORD_SLUGS.set(normalizeLookupKey(w.id), w.id);
 }
 
 let currentAudio: HTMLAudioElement | null = null;
@@ -183,7 +191,7 @@ export function speakText(
 
   stopSpeaking();
 
-  const normalized = cleaned.toLowerCase();
+  const normalized = normalizeLookupKey(cleaned);
   const localSlug =
     LOCAL_WORD_SLUGS.get(normalized) ??
     LOCAL_WORD_SLUGS.get(normalized.replace(/\s+/g, '-'));

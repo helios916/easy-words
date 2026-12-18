@@ -33,7 +33,7 @@ export const SUPPORT_CONFIG: SupportConfig = {
   projectName: 'EasyWords',
   tagline: '公益共享 · 让每个英语单词都能动起来',
   projectStory:
-    'EasyWords 坚持免费开放给每一位英语学习者、小朋友和老师使用，不设付费墙、不插广告。如果你觉得这些会动的小词卡片帮到了你，欢迎请作者喝杯咖啡，鼓励我们继续画完剩下的 4 个生活场景！',
+    'EasyWords 坚持免费开放给每一位英语学习者、小朋友和老师使用，不设付费墙、不插广告。目前已全量解锁 22 个高频生活场景、286 个动图单词与双语词卡——如果你觉得这些会动的小词卡片帮到了你，欢迎请作者喝杯咖啡！',
   coffeeAmountHint: '一杯咖啡 · 随心支持',
   domestic: {
     enabled: true,
