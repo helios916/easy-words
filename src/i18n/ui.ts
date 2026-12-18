@@ -107,6 +107,20 @@ export interface UiStrings {
   supportDodoTip: string;
   footerSummary: (total: number, scenes: number) => string;
   footerCoffeeLink: string;
+  upcomingBadge: string;
+  upcomingTitle: string;
+  upcomingSubtitle: string;
+  upcomingCatAll: (n: number) => string;
+  upcomingCatFood: string;
+  upcomingCatHome: string;
+  upcomingCatLife: string;
+  upcomingPlannedBadge: (n: number) => string;
+  upcomingVoteBtn: string;
+  upcomingVotedBtn: string;
+  upcomingCtaHeadline: string;
+  upcomingCtaDesc: string;
+  upcomingCtaVotedSummary: (n: number) => string;
+  upcomingCtaBtn: string;
 }
 
 export const UI_TEXT: Record<UiLang, UiStrings> = {
@@ -226,6 +240,22 @@ export const UI_TEXT: Record<UiLang, UiStrings> = {
     footerSummary: (total, scenes) =>
       `EasyWords · 公益共享的动态英语词汇图鉴（${scenes} 大场景 ${total} 个动图词已全部就位）`,
     footerCoffeeLink: '☕ 喜欢这个小工具？支持作者',
+    upcomingBadge: '实用进阶预告',
+    upcomingTitle: '更多实用生活场景 · 敬请期待',
+    upcomingSubtitle:
+      '涵盖烹饪做法、各种酱料、点咖啡、看病症状与居家生活等高频痛点，给你最想优先上线的场景点个催更！',
+    upcomingCatAll: (n) => `全部 ${n} 个`,
+    upcomingCatFood: '🍳 饮食与烹饪',
+    upcomingCatHome: '🏠 居家与穿搭',
+    upcomingCatLife: '🚗 健康与出行',
+    upcomingPlannedBadge: (n) => `规划 ${n} 词`,
+    upcomingVoteBtn: '🙋 想看这个',
+    upcomingVotedBtn: '已催更 ✓',
+    upcomingCtaHeadline: '想先解锁「各种酱的区别」还是「烹饪做法」？',
+    upcomingCtaDesc:
+      'EasyWords 坚持免费公益共享、不设付费墙。如果你觉得这些生活进阶场景很有用，欢迎请作者喝杯咖啡，帮我们加速画出更多实用动图！',
+    upcomingCtaVotedSummary: (n) => `你已催更 ${n} 个场景 ✨`,
+    upcomingCtaBtn: '☕ 请作者喝杯咖啡，加速更新',
   },
   en: {
     brandSubtitle: 'See the motion, feel every nuance',
@@ -345,5 +375,21 @@ export const UI_TEXT: Record<UiLang, UiStrings> = {
     footerSummary: (total, scenes) =>
       `EasyWords · Open Visual English Atlas (${scenes} scenes · ${total} animated words live)`,
     footerCoffeeLink: '☕ Enjoying EasyWords? Support the creator',
+    upcomingBadge: 'Coming Soon · Practical Packs',
+    upcomingTitle: 'More Practical Life Scenes · Coming Soon',
+    upcomingSubtitle:
+      'Cooking methods, sauces & dips, coffee ordering, doctor visits, and everyday tech — vote for the packs you want animated next!',
+    upcomingCatAll: (n) => `All ${n}`,
+    upcomingCatFood: '🍳 Food & Cooking',
+    upcomingCatHome: '🏠 Home & Style',
+    upcomingCatLife: '🚗 Health & Life',
+    upcomingPlannedBadge: (n) => `${n} words planned`,
+    upcomingVoteBtn: '🙋 Vote Next',
+    upcomingVotedBtn: 'Voted ✓',
+    upcomingCtaHeadline: 'Want Sauces & Condiments or Cooking Methods next?',
+    upcomingCtaDesc:
+      'EasyWords stays 100% free with zero paywalls. If these upcoming practical packs look helpful for you or your kids, buy me a coffee to speed up the next release!',
+    upcomingCtaVotedSummary: (n) => `You voted for ${n} pack(s) ✨`,
+    upcomingCtaBtn: '☕ Buy Me a Coffee to Speed Up',
   },
 };

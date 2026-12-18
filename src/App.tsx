@@ -114,6 +114,7 @@ export const App: React.FC = () => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onOpenReview={() => setReviewOpen(true)}
+            onOpenSupport={() => setSupportOpen(true)}
           />
         ) : (
           <SceneView

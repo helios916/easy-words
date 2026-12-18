@@ -2,6 +2,7 @@ import { UserProgress, UserSettings } from '../types/vocab';
 
 const SETTINGS_KEY = 'easywords_settings_v1';
 const PROGRESS_KEY = 'easywords_progress_v1';
+const UPCOMING_VOTES_KEY = 'easywords_upcoming_votes_v1';
 
 export const DEFAULT_SETTINGS: UserSettings = {
   uiLang: 'zh',
@@ -56,6 +57,25 @@ export function loadProgress(): UserProgress {
 export function saveProgress(progress: UserProgress): void {
   try {
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function loadUpcomingVotes(): string[] {
+  try {
+    const raw = localStorage.getItem(UPCOMING_VOTES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveUpcomingVotes(ids: string[]): void {
+  try {
+    localStorage.setItem(UPCOMING_VOTES_KEY, JSON.stringify(ids));
   } catch {
     // ignore storage errors
   }
