@@ -1,21 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { Pause, Play, Scale, Volume2, X } from 'lucide-react';
 import { getSceneMeta, getWordById } from '../data';
-import { AccentType, SpeedOption, WordItem } from '../types/vocab';
+import { AccentType, SpeedOption, UiLang, WordItem } from '../types/vocab';
 import { WordAnimation } from '../animations/WordAnimation';
 import { speakText } from '../utils/speech';
+import { UI_TEXT } from '../i18n/ui';
+import { tDim, tNuance } from '../i18n/enContent';
 
 interface CompareModalProps {
   wordIds: string[];
+  uiLang: UiLang;
   accent: AccentType;
   onClose: () => void;
 }
 
 export const CompareModal: React.FC<CompareModalProps> = ({
   wordIds,
+  uiLang,
   accent,
   onClose,
 }) => {
+  const t = UI_TEXT[uiLang];
   const words = wordIds
     .map((id) => getWordById(id))
     .filter((w): w is WordItem => Boolean(w));
@@ -49,7 +54,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#857C73]">
               <Scale className="h-4 w-4" style={{ color: scene.accentHex }} />
-              近义词并排对比台
+              {t.compareModalLabel}
             </div>
             <h2 className="font-display text-xl sm:text-2xl font-bold text-[#2C2825]">
               {words.map((w) => w.word).join('  vs  ')}
@@ -78,14 +83,14 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               className="inline-flex items-center gap-1 rounded-full border border-[#E5DEC9] bg-white px-3 py-1.5 text-xs font-bold text-[#2C2825] hover:bg-[#FAF8F3]"
             >
               {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-              {paused ? '继续同步播' : '同步暂停'}
+              {paused ? t.syncResume : t.syncPause}
             </button>
           </div>
         </div>
 
         <button
           onClick={onClose}
-          aria-label="关闭对比台"
+          aria-label="Close"
           className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3EFE6] text-[#575049] transition hover:bg-[#E5DEC9] hover:text-[#2C2825]"
         >
           <X className="h-5 w-5" />
@@ -127,17 +132,17 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                   <button
                     onClick={() => speakText(w.word, accent)}
                     className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F1E8] text-[#2C2825] transition hover:bg-[#2C2825] hover:text-white"
-                    title="发音"
+                    title={t.speakBtnTitle}
                   >
                     <Volume2 className="h-4 w-4" />
                   </button>
                 </div>
 
                 <div className="mt-1.5 text-base font-extrabold text-[#2C2825]">
-                  {w.meaningCn}
+                  {uiLang === 'zh' ? w.meaningCn : w.meaningEn}
                 </div>
                 <p className="mt-1 text-xs font-semibold leading-relaxed text-[#6B635B]">
-                  {w.nuanceTipCn}
+                  {tNuance(w, uiLang)}
                 </p>
 
                 {/* Dimension bars */}
@@ -145,7 +150,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                   {w.dimensions.map((dim) => (
                     <div key={dim.label}>
                       <div className="flex justify-between text-[11px] font-bold text-[#575049]">
-                        <span>{dim.label}</span>
+                        <span>{tDim(dim.label, uiLang)}</span>
                         <span>{dim.value}%</span>
                       </div>
                       <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F2EDE3]">
@@ -175,7 +180,9 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                     <Volume2 className="h-3 w-3" />
                   </button>
                 </div>
-                <p className="mt-1 text-[11px] font-semibold text-[#857C73]">{w.exampleCn}</p>
+                {uiLang === 'zh' && (
+                  <p className="mt-1 text-[11px] font-semibold text-[#857C73]">{w.exampleCn}</p>
+                )}
               </div>
             </div>
           ))}

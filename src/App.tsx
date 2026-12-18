@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ALL_ACTIVE_WORDS } from './data';
+import { ALL_ACTIVE_WORDS, SCENES_META } from './data';
 import { ActiveSceneId, UserProgress, UserSettings, WordItem } from './types/vocab';
 import { loadProgress, loadSettings, saveProgress, saveSettings } from './utils/storage';
 import { Header } from './components/Header';
@@ -10,6 +10,7 @@ import { CompareModal } from './components/CompareModal';
 import { QuizModal } from './components/QuizModal';
 import { ReviewModal } from './components/ReviewModal';
 import { SupportModal } from './components/SupportModal';
+import { UI_TEXT } from './i18n/ui';
 
 export const App: React.FC = () => {
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
@@ -25,6 +26,8 @@ export const App: React.FC = () => {
   } | null>(null);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
+
+  const t = UI_TEXT[settings.uiLang];
 
   useEffect(() => {
     saveSettings(settings);
@@ -91,6 +94,8 @@ export const App: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#2C2825]">
       <Header
+        uiLang={settings.uiLang}
+        onToggleUiLang={(uiLang) => updateSettings({ uiLang })}
         onGoHome={() => setActiveSceneId(null)}
         accent={settings.accent}
         onToggleAccent={(accent) => updateSettings({ accent })}
@@ -102,6 +107,7 @@ export const App: React.FC = () => {
       <div className="flex-1">
         {activeSceneId === null ? (
           <HomeView
+            uiLang={settings.uiLang}
             progress={progress}
             onSelectScene={(id) => {
               setActiveSceneId(id);
@@ -129,12 +135,12 @@ export const App: React.FC = () => {
       {/* Gentle Footer */}
       <footer className="border-t border-[#EDE8DE] bg-[#FAF6EE] py-5 text-center text-xs font-semibold text-[#857C73]">
         <div className="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>EasyWords · 公益共享的动态英语词汇图鉴（{ALL_ACTIVE_WORDS.length} 个动图词已就位）</span>
+          <span>{t.footerSummary(ALL_ACTIVE_WORDS.length, SCENES_META.length)}</span>
           <button
             onClick={() => setSupportOpen(true)}
             className="font-bold text-[#9F4A17] hover:underline"
           >
-            ☕ 喜欢这个小工具？支持作者画完更多场景
+            {t.footerCoffeeLink}
           </button>
         </div>
       </footer>
@@ -143,6 +149,7 @@ export const App: React.FC = () => {
       {detailWord && (
         <WordDetailModal
           word={detailWord}
+          uiLang={settings.uiLang}
           accent={settings.accent}
           isLearned={progress.learnedWordIds.includes(detailWord.id)}
           onToggleLearned={toggleLearned}
@@ -154,6 +161,7 @@ export const App: React.FC = () => {
       {compareWordIds && compareWordIds.length >= 2 && (
         <CompareModal
           wordIds={compareWordIds}
+          uiLang={settings.uiLang}
           accent={settings.accent}
           onClose={() => setCompareWordIds(null)}
         />
@@ -162,6 +170,7 @@ export const App: React.FC = () => {
       {quizConfig && (
         <QuizModal
           sceneId={quizConfig.sceneId}
+          uiLang={settings.uiLang}
           customWords={quizConfig.customWords}
           customTitle={quizConfig.customTitle}
           accent={settings.accent}
@@ -174,6 +183,7 @@ export const App: React.FC = () => {
       {reviewOpen && (
         <ReviewModal
           mistakeIds={progress.mistakeWordIds}
+          uiLang={settings.uiLang}
           accent={settings.accent}
           onRemoveMistake={removeMistake}
           onOpenWordDetail={(w) => setDetailWord(w)}
@@ -182,14 +192,16 @@ export const App: React.FC = () => {
             setQuizConfig({
               sceneId,
               customWords: words,
-              customTitle: '易混词本专项巩固测验',
+              customTitle: t.reviewQuizTitle,
             });
           }}
           onClose={() => setReviewOpen(false)}
         />
       )}
 
-      {supportOpen && <SupportModal onClose={() => setSupportOpen(false)} />}
+      {supportOpen && (
+        <SupportModal uiLang={settings.uiLang} onClose={() => setSupportOpen(false)} />
+      )}
     </div>
   );
 };

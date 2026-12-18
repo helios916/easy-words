@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Clapperboard, Lightbulb, Volume2, X } from 'lucide-react';
 import { getSceneMeta, getTheaterById, getWordById } from '../data';
-import { AccentType, SpeedOption, WordItem } from '../types/vocab';
+import { AccentType, SpeedOption, UiLang, WordItem } from '../types/vocab';
 import { WordAnimation } from '../animations/WordAnimation';
 import { speakText } from '../utils/speech';
+import { UI_TEXT } from '../i18n/ui';
+import { tDim, tNuance, tTag, tTheaterFeeling, tTheaterTitle } from '../i18n/enContent';
 
 interface WordDetailModalProps {
   word: WordItem;
+  uiLang: UiLang;
   accent: AccentType;
   isLearned: boolean;
   onToggleLearned: (wordId: string) => void;
@@ -16,12 +19,14 @@ interface WordDetailModalProps {
 
 export const WordDetailModal: React.FC<WordDetailModalProps> = ({
   word,
+  uiLang,
   accent,
   isLearned,
   onToggleLearned,
   onSelectWord,
   onClose,
 }) => {
+  const t = UI_TEXT[uiLang];
   const scene = getSceneMeta(word.sceneId)!;
   const theater = getTheaterById(word.theaterGroupId);
 
@@ -55,7 +60,7 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
         {/* Close */}
         <button
           onClick={onClose}
-          aria-label="关闭详情"
+          aria-label="Close"
           className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3EFE6] text-[#575049] transition hover:bg-[#E5DEC9] hover:text-[#2C2825]"
         >
           <X className="h-5 w-5" />
@@ -102,7 +107,7 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
                   key={tag}
                   className="rounded-full bg-[#F3EFE6] px-2.5 py-0.5 text-xs font-bold text-[#6B635B]"
                 >
-                  {tag}
+                  {tTag(tag, uiLang)}
                 </span>
               ))}
             </div>
@@ -114,8 +119,14 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
               <span className="text-sm font-bold text-[#857C73]">{word.phonetic}</span>
             </div>
 
-            <div className="mt-1 text-xl font-extrabold text-[#2C2825]">{word.meaningCn}</div>
-            <p className="mt-1 text-sm font-semibold text-[#6B635B]">{word.meaningEn}</p>
+            {uiLang === 'zh' ? (
+              <>
+                <div className="mt-1 text-xl font-extrabold text-[#2C2825]">{word.meaningCn}</div>
+                <p className="mt-1 text-sm font-semibold text-[#6B635B]">{word.meaningEn}</p>
+              </>
+            ) : (
+              <p className="mt-1.5 text-base font-bold text-[#3F3A36]">{word.meaningEn}</p>
+            )}
 
             {/* Audio & Mastered actions */}
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -124,14 +135,14 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DEC9] bg-white px-3 py-1.5 text-xs font-bold text-[#2C2825] shadow-2xs transition hover:bg-[#FAF8F3]"
               >
                 <Volume2 className="h-3.5 w-3.5 text-[#3B9EE8]" />
-                美音
+                {t.accentUS}
               </button>
               <button
                 onClick={() => speakText(word.word, 'en-GB')}
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DEC9] bg-white px-3 py-1.5 text-xs font-bold text-[#2C2825] shadow-2xs transition hover:bg-[#FAF8F3]"
               >
                 <Volume2 className="h-3.5 w-3.5 text-[#8A6BE8]" />
-                英音
+                {t.accentUK}
               </button>
               <button
                 onClick={() => onToggleLearned(word.id)}
@@ -142,7 +153,7 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
                 }`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                {isLearned ? '已掌握' : '标记已掌握'}
+                {isLearned ? t.masteredLabel : t.markMastered}
               </button>
             </div>
           </div>
@@ -152,22 +163,24 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
         <div className="mt-5 rounded-2xl border border-[#F5DFC6] bg-[#FFF8F0] p-4">
           <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#B84B14]">
             <Lightbulb className="h-4 w-4" />
-            细微差别一看就懂
+            {t.nuanceHeading}
           </div>
           <p className="mt-1 text-sm font-semibold leading-relaxed text-[#4A433C]">
-            {word.nuanceTipCn}
+            {tNuance(word, uiLang)}
           </p>
         </div>
 
         {/* 3 Dimension Bars + Collocations */}
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-[#EDE8DE] bg-white p-4">
-            <div className="text-xs font-extrabold text-[#857C73] mb-2.5">动作特征刻度</div>
+            <div className="text-xs font-extrabold text-[#857C73] mb-2.5">
+              {t.dimensionsHeading}
+            </div>
             <div className="space-y-2.5">
               {word.dimensions.map((dim) => (
                 <div key={dim.label}>
                   <div className="flex justify-between text-xs font-bold text-[#4A433C]">
-                    <span>{dim.label}</span>
+                    <span>{tDim(dim.label, uiLang)}</span>
                     <span>{dim.value}%</span>
                   </div>
                   <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#F2EDE3]">
@@ -186,7 +199,7 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
 
           <div className="rounded-2xl border border-[#EDE8DE] bg-white p-4 flex flex-col justify-between">
             <div>
-              <div className="text-xs font-extrabold text-[#857C73]">地道例句 & 常见搭配</div>
+              <div className="text-xs font-extrabold text-[#857C73]">{t.examplesHeading}</div>
               <div className="mt-2 rounded-xl bg-[#FAF8F3] p-3">
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-sm font-bold text-[#2C2825] leading-snug">
@@ -195,12 +208,14 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
                   <button
                     onClick={() => speakText(word.exampleEn, accent)}
                     className="shrink-0 rounded-full bg-white p-1.5 text-[#575049] shadow-2xs hover:text-[#2C2825]"
-                    title="朗读例句"
+                    title={t.speakExampleTitle}
                   >
                     <Volume2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-semibold text-[#6B635B]">{word.exampleCn}</p>
+                {uiLang === 'zh' && (
+                  <p className="mt-1 text-xs font-semibold text-[#6B635B]">{word.exampleCn}</p>
+                )}
               </div>
             </div>
 
@@ -223,11 +238,9 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#2C2825]">
                 <Clapperboard className="h-4 w-4 text-[#F27D42]" />
-                {theater.titleCn}
+                {tTheaterTitle(theater, uiLang)}
               </div>
-              <span className="text-[11px] font-bold text-[#857C73]">
-                点击下面不同动词，看小动画和句子画面怎么变！
-              </span>
+              <span className="text-[11px] font-bold text-[#857C73]">{t.theaterHint}</span>
             </div>
 
             <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -268,14 +281,15 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
                   <button
                     onClick={() => speakText(activeTheaterOpt.fullSentence, accent)}
                     className="shrink-0 rounded-full bg-white p-2 text-[#2C2825] shadow-2xs transition hover:bg-[#2C2825] hover:text-white"
-                    title="朗读剧场句子"
+                    title={t.speakSentenceTitle}
                   >
                     <Volume2 className="h-4 w-4" />
                   </button>
                 </div>
 
                 <p className="mt-2 text-xs sm:text-sm font-semibold text-[#575049]">
-                  🎬 画面感：{activeTheaterOpt.feelingCn}
+                  {t.theaterFeelingPrefix}
+                  {tTheaterFeeling(activeTheaterOpt, uiLang)}
                 </p>
 
                 {/* Verb switcher pills */}

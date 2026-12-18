@@ -14,13 +14,17 @@ import {
   AccentType,
   ActiveSceneId,
   QuizQuestionType,
+  UiLang,
   WordItem,
 } from '../types/vocab';
 import { WordAnimation } from '../animations/WordAnimation';
 import { speakText } from '../utils/speech';
+import { UI_TEXT } from '../i18n/ui';
+import { tNuance } from '../i18n/enContent';
 
 interface QuizModalProps {
   sceneId: ActiveSceneId;
+  uiLang: UiLang;
   customWords?: WordItem[];
   customTitle?: string;
   accent: AccentType;
@@ -58,14 +62,16 @@ function maskWordInSentence(sentence: string, word: string): string {
   if (regex.test(sentence)) {
     return sentence.replace(regex, '______');
   }
-  return `（请选出对应动作）${sentence}`;
+  return `______ — ${sentence}`;
 }
 
 function buildQuestions(
   pool: WordItem[],
   allSceneWords: WordItem[],
-  modeChoice: QuizQuestionType
+  modeChoice: QuizQuestionType,
+  uiLang: UiLang
 ): QuizQuestion[] {
+  const t = UI_TEXT[uiLang];
   const selectedTargets = shuffle(pool).slice(0, Math.min(8, pool.length));
   const modes: SingleQuestionMode[] = ['anim-to-word', 'audio-to-anim', 'context-to-anim'];
 
@@ -78,9 +84,9 @@ function buildQuestions(
     const qMode: SingleQuestionMode =
       modeChoice === 'mixed' ? modes[idx % modes.length] : modeChoice;
 
-    let promptText = '看下面这个小动画，它对应哪个英文词？';
+    let promptText = t.quizPromptAnim;
     if (qMode === 'audio-to-anim') {
-      promptText = '听发音，点击下面最符合这个单词含义的动画卡片！';
+      promptText = t.quizPromptAudio;
     } else if (qMode === 'context-to-anim') {
       promptText = maskWordInSentence(target.exampleEn, target.word);
     }
@@ -91,6 +97,7 @@ function buildQuestions(
 
 export const QuizModal: React.FC<QuizModalProps> = ({
   sceneId,
+  uiLang,
   customWords,
   customTitle,
   accent,
@@ -98,8 +105,10 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   onOpenSupport,
   onClose,
 }) => {
+  const t = UI_TEXT[uiLang];
   const scene = getSceneMeta(sceneId)!;
-  const scenePool = customWords && customWords.length >= 4 ? customWords : WORDS_BY_SCENE[sceneId];
+  const scenePool =
+    customWords && customWords.length >= 4 ? customWords : WORDS_BY_SCENE[sceneId];
   const distractorPool = WORDS_BY_SCENE[sceneId];
 
   const [stage, setStage] = useState<'pick' | 'play' | 'done'>('pick');
@@ -120,7 +129,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   }, [onClose]);
 
   const startQuiz = (mode: QuizQuestionType) => {
-    const qs = buildQuestions(scenePool, distractorPool, mode);
+    const qs = buildQuestions(scenePool, distractorPool, mode, uiLang);
     setSelectedMode(mode);
     setQuestions(qs);
     setIndex(0);
@@ -179,7 +188,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
       >
         <button
           onClick={onClose}
-          aria-label="关闭测验"
+          aria-label="Close"
           className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3EFE6] text-[#575049] transition hover:bg-[#E5DEC9]"
         >
           <X className="h-5 w-5" />
@@ -192,36 +201,37 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               className="inline-block rounded-full px-3 py-1 text-xs font-extrabold"
               style={{ backgroundColor: scene.softBgHex, color: scene.badgeTextHex }}
             >
-              {customTitle ?? `${scene.titleEn} · ${scene.titleCn}`}
+              {customTitle ??
+                (uiLang === 'zh' ? `${scene.titleEn} · ${scene.titleCn}` : scene.titleEn)}
             </span>
             <h2 className="mt-3 font-display text-2xl font-bold text-[#2C2825]">
-              选择 1 分钟互动测验模式
+              {t.quizModeTitle}
             </h2>
             <p className="mt-1 text-sm font-semibold text-[#6B635B]">
-              共 {Math.min(8, scenePool.length)} 题，答错的词会自动收进你的「易混词本」方便随时复习。
+              {t.quizModeSubtitle(Math.min(8, scenePool.length))}
             </p>
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {[
                 {
                   id: 'mixed' as QuizQuestionType,
-                  title: '🎲 混合大挑战（推荐）',
-                  desc: '动画、听音、语境三种题型交替，记得最牢！',
+                  title: t.quizMixedTitle,
+                  desc: t.quizMixedDesc,
                 },
                 {
                   id: 'anim-to-word' as QuizQuestionType,
-                  title: '🎬 看动画选单词',
-                  desc: '只看无字小动画，4 选 1 匹配英语原词。',
+                  title: t.quizAnimTitle,
+                  desc: t.quizAnimDesc,
                 },
                 {
                   id: 'audio-to-anim' as QuizQuestionType,
-                  title: '🔊 听发音找动画',
-                  desc: '锻炼“声音 → 画面”母语直觉，小朋友也超爱！',
+                  title: t.quizAudioTitle,
+                  desc: t.quizAudioDesc,
                 },
                 {
                   id: 'context-to-anim' as QuizQuestionType,
-                  title: '📝 读例句选动作',
-                  desc: '看懂英文句子里的语气，选出最贴切的动画。',
+                  title: t.quizContextTitle,
+                  desc: t.quizContextDesc,
                 },
               ].map((item) => (
                 <button
@@ -245,13 +255,11 @@ export const QuizModal: React.FC<QuizModalProps> = ({
             {/* Progress & Streak */}
             <div className="flex items-center justify-between gap-3 pr-10">
               <div className="flex items-center gap-2 text-xs font-extrabold text-[#6B635B]">
-                <span>
-                  第 {index + 1} / {questions.length} 题
-                </span>
+                <span>{t.quizQuestionCounter(index + 1, questions.length)}</span>
                 {streak >= 2 && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF2EB] px-2.5 py-0.5 text-[#F27D42]">
                     <Sparkles className="h-3 w-3" />
-                    连对 {streak} 题！
+                    {t.quizStreak(streak)}
                   </span>
                 )}
               </div>
@@ -296,7 +304,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                     style={{ backgroundColor: scene.accentHex }}
                   >
                     <Volume2 className="h-5 w-5" />
-                    再听一遍发音
+                    {t.quizReplayAudio}
                   </button>
                 </div>
               )}
@@ -304,13 +312,16 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               {currentQ.mode === 'context-to-anim' && (
                 <div className="rounded-3xl border border-[#EDE8DE] bg-white p-5">
                   <div className="text-xs font-extrabold text-[#857C73]">
-                    哪个小动画最贴合下面这句话？
+                    {t.quizPromptContext}
                   </div>
                   <p className="mt-2 font-display text-lg sm:text-xl font-bold text-[#2C2825]">
                     {currentQ.promptText}
                   </p>
                   <p className="mt-1 text-xs font-semibold text-[#857C73]">
-                    中文提示：{currentQ.target.exampleCn}
+                    {t.quizContextHint}
+                    {uiLang === 'zh'
+                      ? currentQ.target.exampleCn
+                      : currentQ.target.meaningEn}
                   </p>
                 </div>
               )}
@@ -343,7 +354,9 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                     >
                       <div className="font-display text-xl font-bold">{opt.word}</div>
                       {chosenId !== null && (
-                        <div className="mt-1 text-xs font-bold">{opt.meaningCn}</div>
+                        <div className="mt-1 text-xs font-bold">
+                          {uiLang === 'zh' ? opt.meaningCn : opt.meaningEn}
+                        </div>
                       )}
                     </button>
                   );
@@ -375,10 +388,9 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                       <div className="h-24 w-32">
                         <WordAnimation sceneId={opt.sceneId} wordId={opt.id} speed={1} />
                       </div>
-                      {/* Zero spoilers before answering */}
                       {chosenId !== null && (
                         <div className="mt-1 text-xs font-extrabold text-[#2C2825]">
-                          {opt.word} · {opt.meaningCn}
+                          {opt.word} · {uiLang === 'zh' ? opt.meaningCn : opt.meaningEn}
                         </div>
                       )}
                     </button>
@@ -399,11 +411,16 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                   <div>
                     <div className="text-sm font-extrabold text-[#2C2825]">
                       {chosenId === currentQ.target.id
-                        ? '太棒了！完全正确'
-                        : `正确答案是：${currentQ.target.word}（${currentQ.target.meaningCn}）`}
+                        ? t.quizCorrectMsg
+                        : t.quizWrongMsg(
+                            currentQ.target.word,
+                            uiLang === 'zh'
+                              ? currentQ.target.meaningCn
+                              : currentQ.target.meaningEn
+                          )}
                     </div>
                     <p className="mt-0.5 text-xs font-semibold text-[#6B635B]">
-                      {currentQ.target.nuanceTipCn}
+                      {tNuance(currentQ.target, uiLang)}
                     </p>
                   </div>
                 </div>
@@ -413,7 +430,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                   className="shrink-0 rounded-full px-5 py-2 text-xs font-extrabold text-white shadow-xs transition hover:brightness-105"
                   style={{ backgroundColor: scene.accentHex }}
                 >
-                  {index + 1 < questions.length ? '下一题 →' : '查看成绩'}
+                  {index + 1 < questions.length ? t.quizNext : t.quizSeeResults}
                 </button>
               </div>
             )}
@@ -427,13 +444,13 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               <Award className="h-9 w-9" />
             </div>
             <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#2C2825]">
-              测验完成！答对 {correctIds.length} / {questions.length} 题
+              {t.quizDoneTitle(correctIds.length, questions.length)}
             </h2>
             <p className="mt-1 text-sm font-semibold text-[#6B635B]">
-              正确率 {Math.round((correctIds.length / questions.length) * 100)}%
-              {mistakeIds.length > 0
-                ? `，有 ${mistakeIds.length} 个易混词已加入「易混词本」`
-                : '，你已经完全拿捏这一组词的细微差别啦！'}
+              {t.quizDoneSummary(
+                Math.round((correctIds.length / questions.length) * 100),
+                mistakeIds.length
+              )}
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -443,13 +460,13 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                 style={{ backgroundColor: scene.accentHex }}
               >
                 <RotateCcw className="h-4 w-4" />
-                再来一局
+                {t.quizRetry}
               </button>
               <button
                 onClick={onClose}
                 className="rounded-full border border-[#E5DEC9] bg-white px-5 py-2.5 text-sm font-bold text-[#2C2825] hover:bg-[#FAF8F3]"
               >
-                返回场景继续逛
+                {t.quizBackScene}
               </button>
             </div>
 
@@ -462,7 +479,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9F4A17] hover:underline"
               >
                 <Coffee className="h-3.5 w-3.5" />
-                喜欢这个免费公益学词工具？请作者喝杯咖啡
+                {t.quizCoffeePrompt}
               </button>
             </div>
           </div>

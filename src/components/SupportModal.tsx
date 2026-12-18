@@ -1,13 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { Coffee, ExternalLink, Globe, Heart, QrCode, X } from 'lucide-react';
 import { SUPPORT_CONFIG } from '../config/support';
+import { UiLang } from '../types/vocab';
+import { UI_TEXT } from '../i18n/ui';
 
 interface SupportModalProps {
+  uiLang: UiLang;
   onClose: () => void;
 }
 
-export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
-  const [tab, setTab] = useState<'domestic' | 'overseas'>('domestic');
+export const SupportModal: React.FC<SupportModalProps> = ({ uiLang, onClose }) => {
+  const t = UI_TEXT[uiLang];
+  const [tab, setTab] = useState<'domestic' | 'overseas'>(
+    uiLang === 'en' ? 'overseas' : 'domestic'
+  );
+
+  useEffect(() => {
+    setTab(uiLang === 'en' ? 'overseas' : 'domestic');
+  }, [uiLang]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -34,7 +44,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
       >
         <button
           onClick={onClose}
-          aria-label="关闭支持弹窗"
+          aria-label="Close"
           className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3EFE6] text-[#575049] transition hover:bg-[#E5DEC9]"
         >
           <X className="h-5 w-5" />
@@ -47,16 +57,18 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
           <div>
             <div className="inline-flex items-center gap-1 text-xs font-extrabold text-[#B84B14]">
               <Heart className="h-3.5 w-3.5 fill-[#F27D42] text-[#F27D42]" />
-              {SUPPORT_CONFIG.tagline}
+              {t.supportTagline}
             </div>
             <h2 className="font-display text-2xl font-bold text-[#2C2825]">
-              请 {SUPPORT_CONFIG.projectName} 喝杯咖啡
+              {t.supportTitlePrefix}
+              {SUPPORT_CONFIG.projectName}
+              {t.supportTitleSuffix}
             </h2>
           </div>
         </div>
 
         <p className="mt-4 rounded-2xl bg-white p-4 text-sm font-semibold leading-relaxed text-[#575049] border border-[#EDE8DE]">
-          {SUPPORT_CONFIG.projectStory}
+          {t.supportStory}
         </p>
 
         {/* Channel Switcher */}
@@ -69,7 +81,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
                 : 'text-[#6B635B] hover:text-[#2C2825]'
             }`}
           >
-            💚 微信支付（国内）
+            {t.supportTabWechat}
           </button>
           <button
             onClick={() => setTab('overseas')}
@@ -79,7 +91,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
                 : 'text-[#6B635B] hover:text-[#2C2825]'
             }`}
           >
-            🌍 Dodo Payments（海外）
+            {t.supportTabDodo}
           </button>
         </div>
 
@@ -87,9 +99,9 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
         {tab === 'domestic' ? (
           <div className="mt-4 space-y-3 rounded-2xl border border-[#EDE8DE] bg-white p-4">
             <div className="flex items-center justify-between text-xs font-bold text-[#857C73]">
-              <span>微信赞赏码</span>
+              <span>{t.supportWechatTitle}</span>
               <span className="rounded-full bg-[#EBF9F2] px-2.5 py-0.5 text-[#1F7A54]">
-                {SUPPORT_CONFIG.coffeeAmountHint}
+                {t.supportCoffeeHint}
               </span>
             </div>
 
@@ -109,11 +121,11 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
               <div className="flex flex-col items-center pt-1">
                 <img
                   src={domestic.qrImageUrl}
-                  alt="微信支付赞赏二维码"
+                  alt="WeChat Pay QR"
                   className="max-h-64 w-auto rounded-2xl border border-[#EDE8DE] bg-white object-contain shadow-xs"
                 />
                 <span className="mt-2 text-xs font-bold text-[#6B635B]">
-                  {domestic.qrTip}
+                  {t.supportWechatTip}
                 </span>
               </div>
             )}
@@ -121,13 +133,6 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
             {!hasDomestic && (
               <div className="rounded-2xl border border-dashed border-[#E5DEC9] bg-[#FAF8F3] p-4 text-center">
                 <QrCode className="mx-auto h-8 w-8 text-[#9E958C]" />
-                <div className="mt-2 text-xs font-extrabold text-[#2C2825]">
-                  尚未配置收款链接 / 赞赏码
-                </div>
-                <p className="mt-1 text-[11px] font-semibold leading-relaxed text-[#857C73]">
-                  上线前只需打开 <code className="rounded bg-[#EDE8DE] px-1">src/config/support.ts</code>，
-                  填入收款链接或二维码图片路径即可生效。
-                </p>
               </div>
             )}
           </div>
@@ -136,14 +141,14 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
             <div className="flex items-center justify-between text-xs font-bold text-[#857C73]">
               <span className="inline-flex items-center gap-1.5">
                 <Globe className="h-3.5 w-3.5" />
-                海外支持通道（Dodo Payments）
+                {t.supportDodoTitle}
               </span>
               <span className="rounded-full bg-[#FFF2EB] px-2.5 py-0.5 text-[#B84B14]">
-                全球银行卡 / Apple Pay
+                {t.supportDodoBadge}
               </span>
             </div>
 
-            {hasOverseas ? (
+            {hasOverseas && (
               <div className="space-y-3">
                 {overseas.dodoUrl && (
                   <a
@@ -152,7 +157,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
                     rel="noopener noreferrer"
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2C2825] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-[#3F3A36]"
                   >
-                    {overseas.dodoLabel}
+                    {t.supportDodoBtn}
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 )}
@@ -161,48 +166,14 @@ export const SupportModal: React.FC<SupportModalProps> = ({ onClose }) => {
                   <div className="flex flex-col items-center pt-1">
                     <img
                       src={overseas.dodoQrImageUrl}
-                      alt="Dodo Payments 支付二维码"
+                      alt="Dodo Payments QR"
                       className="h-52 w-52 rounded-2xl border border-[#EDE8DE] bg-white p-2 object-contain shadow-xs"
                     />
                     <span className="mt-2 text-xs font-bold text-[#6B635B]">
-                      {overseas.dodoQrTip}
+                      {t.supportDodoTip}
                     </span>
                   </div>
                 )}
-
-                {overseas.kofiUrl && (
-                  <a
-                    href={overseas.kofiUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#29ABE0] px-4 py-3 text-sm font-extrabold text-white transition hover:brightness-105"
-                  >
-                    {overseas.kofiLabel}
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
-
-                {overseas.bmcUrl && (
-                  <a
-                    href={overseas.bmcUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FFDD00] px-4 py-3 text-sm font-extrabold text-[#2C2825] transition hover:brightness-95"
-                  >
-                    {overseas.bmcLabel}
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-[#E5DEC9] bg-[#FAF8F3] p-4 text-center">
-                <Coffee className="mx-auto h-8 w-8 text-[#9E958C]" />
-                <div className="mt-2 text-xs font-extrabold text-[#2C2825]">
-                  尚未配置海外打赏链接
-                </div>
-                <p className="mt-1 text-[11px] font-semibold leading-relaxed text-[#857C73]">
-                  可在 <code className="rounded bg-[#EDE8DE] px-1">src/config/support.ts</code> 中配置海外支付链接。
-                </p>
               </div>
             )}
           </div>

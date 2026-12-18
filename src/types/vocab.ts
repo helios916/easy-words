@@ -4,15 +4,15 @@ export type ActiveSceneId =
   | 'looking'
   | 'prepositions'
   | 'expressions'
-  | 'weather';
-
-export type SceneId =
-  | ActiveSceneId
+  | 'weather'
   | 'eating'
   | 'speaking'
   | 'postures'
   | 'physics';
 
+export type SceneId = ActiveSceneId;
+
+export type UiLang = 'zh' | 'en';
 export type AccentType = 'en-US' | 'en-GB';
 export type SpeedOption = 0.5 | 1 | 1.5;
 export type PlayMode = 'all' | 'hover';
@@ -82,6 +82,7 @@ export interface SceneMeta {
 export type QuizQuestionType = 'mixed' | 'anim-to-word' | 'audio-to-anim' | 'context-to-anim';
 
 export interface UserSettings {
+  uiLang: UiLang;
   accent: AccentType;
   speed: SpeedOption;
   playMode: PlayMode;

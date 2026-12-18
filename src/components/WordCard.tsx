@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Plus, Volume2 } from 'lucide-react';
-import { AccentType, PlayMode, SpeedOption, WordItem } from '../types/vocab';
+import { AccentType, PlayMode, SpeedOption, UiLang, WordItem } from '../types/vocab';
 import { WordAnimation } from '../animations/WordAnimation';
 import { speakText } from '../utils/speech';
+import { UI_TEXT } from '../i18n/ui';
 
 interface WordCardProps {
   word: WordItem;
+  uiLang: UiLang;
   accentHex: string;
   softBgHex: string;
   accent: AccentType;
@@ -20,6 +22,7 @@ interface WordCardProps {
 
 export const WordCard: React.FC<WordCardProps> = ({
   word,
+  uiLang,
   accentHex,
   softBgHex,
   accent,
@@ -31,6 +34,7 @@ export const WordCard: React.FC<WordCardProps> = ({
   onOpenDetail,
   onToggleCompare,
 }) => {
+  const t = UI_TEXT[uiLang];
   const [isHovered, setIsHovered] = useState(false);
   const [peekMeaning, setPeekMeaning] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -45,7 +49,7 @@ export const WordCard: React.FC<WordCardProps> = ({
   }, []);
 
   const shouldPause = playMode === 'hover' && !isHovered;
-  const showChinese = !hideChinese || peekMeaning;
+  const showMeaning = !hideChinese || peekMeaning;
 
   const handleSpeak = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -98,17 +102,17 @@ export const WordCard: React.FC<WordCardProps> = ({
               : 'bg-[#F6F3EC] text-[#6B635B] hover:bg-[#ECE6DA] hover:text-[#2C2825]'
           }`}
           style={isSelectedForCompare ? { backgroundColor: accentHex } : undefined}
-          title="加入并排对比台"
+          title={t.compareTitle}
         >
           {isSelectedForCompare ? (
             <>
               <Check className="h-3 w-3" />
-              已选对比
+              {t.compareSelectedBtn(1)}
             </>
           ) : (
             <>
               <Plus className="h-3 w-3" />
-              对比
+              {t.compareBtn}
             </>
           )}
         </button>
@@ -117,7 +121,7 @@ export const WordCard: React.FC<WordCardProps> = ({
           {isLearned && (
             <span
               className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#EBF9F2] text-[#1F7A54]"
-              title="已掌握"
+              title={t.learnedLabel}
             >
               <Check className="h-3.5 w-3.5 stroke-[2.6]" />
             </span>
@@ -125,13 +129,13 @@ export const WordCard: React.FC<WordCardProps> = ({
           <button
             type="button"
             onClick={handleSpeak}
-            aria-label={`朗读 ${word.word}`}
+            aria-label={`${t.speakBtnTitle}: ${word.word}`}
             className={`inline-flex h-7 w-7 items-center justify-center rounded-full transition ${
               isSpeaking
                 ? 'scale-110 bg-[#2C2825] text-white ring-4 ring-[#FFE7C7]'
                 : 'bg-[#F6F3EC] text-[#575049] hover:bg-[#2C2825] hover:text-white'
             }`}
-            title="点击发音"
+            title={t.speakBtnTitle}
           >
             <Volume2 className={`h-3.5 w-3.5 ${isSpeaking ? 'animate-pulse' : ''}`} />
           </button>
@@ -153,7 +157,7 @@ export const WordCard: React.FC<WordCardProps> = ({
         </div>
         {playMode === 'hover' && !isHovered && (
           <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold text-[#857C73]">
-            悬停播放
+            {t.hoverToPlay}
           </span>
         )}
       </div>
@@ -166,7 +170,7 @@ export const WordCard: React.FC<WordCardProps> = ({
         <div className="mt-0.5 text-xs font-semibold text-[#9E958C]">{word.phonetic}</div>
 
         <div
-          className="mt-1.5 min-h-[24px] flex items-center justify-center"
+          className="mt-1.5 min-h-[28px] flex items-center justify-center"
           onClick={(e) => {
             if (hideChinese) {
               e.stopPropagation();
@@ -174,11 +178,17 @@ export const WordCard: React.FC<WordCardProps> = ({
             }
           }}
         >
-          {showChinese ? (
-            <span className="text-sm font-bold text-[#4A433C]">{word.meaningCn}</span>
+          {showMeaning ? (
+            uiLang === 'zh' ? (
+              <span className="text-sm font-bold text-[#4A433C]">{word.meaningCn}</span>
+            ) : (
+              <span className="line-clamp-2 text-xs font-bold leading-snug text-[#575049]">
+                {word.meaningEn}
+              </span>
+            )
           ) : (
             <span className="inline-flex items-center rounded-full bg-[#F3EFE6] px-2.5 py-0.5 text-xs font-bold text-[#9E958C] transition hover:bg-[#EAE3D5]">
-              点击偷看释义
+              {t.tapToPeek}
             </span>
           )}
         </div>

@@ -406,3 +406,248 @@
   35% { opacity: 0.9; }
   100% { transform: scale(2.1); opacity: 0; }
 }
+
+
+/* ==================== EATING KEYFRAMES ==================== */
+@keyframes eat-blow {
+  0%, 100% { transform: translateX(0px); opacity: 0.35; }
+  50% { transform: translateX(10px); opacity: 1; }
+}
+@keyframes eat-steam {
+  0%, 100% { transform: translateY(2px); opacity: 0.4; }
+  50% { transform: translateY(-4px); opacity: 0.9; }
+}
+@keyframes eat-sip {
+  0%, 100% { transform: translateY(6px); opacity: 0.3; }
+  50% { transform: translateY(-2px); opacity: 1; }
+}
+@keyframes eat-lick {
+  0%, 100% { transform: rotate(8deg) translateY(3px); }
+  50% { transform: rotate(-12deg) translateY(-4px); }
+}
+@keyframes eat-nibble {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-5px); }
+}
+@keyframes eat-bite-top {
+  0%, 100% { transform: translateY(-8px) rotate(-8deg); }
+  50% { transform: translateY(2px) rotate(4deg); }
+}
+@keyframes eat-bite-bot {
+  0%, 100% { transform: translateY(8px) rotate(8deg); }
+  50% { transform: translateY(-2px) rotate(-4deg); }
+}
+@keyframes eat-chew {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.06, 0.95); }
+}
+@keyframes eat-crunch {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(0.92) rotate(-3deg); }
+  75% { transform: scale(1.05) rotate(2deg); }
+}
+@keyframes eat-crumb {
+  0% { opacity: 0; transform: translate(0, 0); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(0, 16px); }
+}
+@keyframes eat-slurp {
+  0%, 100% { transform: translateY(4px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes eat-swallow {
+  0% { transform: translateY(-10px); opacity: 0; }
+  25% { opacity: 1; }
+  85% { transform: translateY(34px); opacity: 1; }
+  100% { transform: translateY(40px); opacity: 0; }
+}
+@keyframes eat-gulp-bottle {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(-28deg); }
+}
+@keyframes eat-devour-burger {
+  0%, 20% { transform: translateX(0px) scale(1); opacity: 1; }
+  70%, 100% { transform: translateX(-34px) scale(0.35); opacity: 0; }
+}
+
+/* ==================== SPEAKING KEYFRAMES ==================== */
+@keyframes speak-soft-wave {
+  0%, 100% { opacity: 0.3; transform: translateX(0px); }
+  50% { opacity: 1; transform: translateX(5px); }
+}
+@keyframes speak-mumble {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(2px) scaleX(0.92); }
+}
+@keyframes speak-stutter-mouth {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.7, 1.15); }
+}
+@keyframes speak-stutter-dots {
+  0%, 100% { opacity: 0.45; transform: translateX(0px); }
+  50% { opacity: 1; transform: translateX(4px); }
+}
+@keyframes speak-bubble {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes speak-chat-1 {
+  0%, 45%, 100% { transform: translateY(0px) scale(1); opacity: 0.65; }
+  20% { transform: translateY(-4px) scale(1.06); opacity: 1; }
+}
+@keyframes speak-chat-2 {
+  0%, 50%, 100% { transform: translateY(0px) scale(1); opacity: 0.65; }
+  75% { transform: translateY(-4px) scale(1.06); opacity: 1; }
+}
+@keyframes speak-argue {
+  0%, 100% { transform: scale(0.92) rotate(-4deg); }
+  50% { transform: scale(1.14) rotate(4deg); }
+}
+@keyframes speak-loud-wave {
+  0%, 100% { opacity: 0.35; transform: translateX(-2px); }
+  50% { opacity: 1; transform: translateX(6px); }
+}
+@keyframes speak-yell-shake {
+  0%, 100% { transform: translateX(0px); }
+  25% { transform: translateX(-2.5px); }
+  75% { transform: translateX(2.5px); }
+}
+
+/* ==================== POSTURES KEYFRAMES ==================== */
+@keyframes posture-nod {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(12deg) translateY(5px); }
+}
+@keyframes posture-shrug {
+  0%, 100% { transform: translateY(0px); }
+  45%, 65% { transform: translateY(-8px); }
+}
+@keyframes posture-lean {
+  0%, 100% { transform: rotate(0deg); }
+  50%, 75% { transform: rotate(16deg); }
+}
+@keyframes posture-sway {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes posture-bow {
+  0%, 15%, 100% { transform: rotate(0deg); }
+  50%, 70% { transform: rotate(42deg); }
+}
+@keyframes posture-stretch {
+  0%, 100% { transform: scale(1, 0.96) translateY(2px); }
+  50% { transform: scale(1.03, 1.08) translateY(-6px); }
+}
+@keyframes posture-kneel {
+  0%, 15%, 100% { transform: translateY(-6px); }
+  50%, 75% { transform: translateY(3px); }
+}
+@keyframes posture-crouch {
+  0%, 100% { transform: scaleY(1); }
+  50%, 70% { transform: scaleY(0.76); }
+}
+@keyframes posture-spin {
+  0% { transform: scaleX(1); }
+  25% { transform: scaleX(0.25); }
+  50% { transform: scaleX(-1); }
+  75% { transform: scaleX(0.25); }
+  100% { transform: scaleX(1); }
+}
+@keyframes posture-hop {
+  0%, 100% { transform: translateY(6px); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes posture-jump {
+  0%, 15%, 100% { transform: translateY(10px); }
+  52% { transform: translateY(-22px); }
+}
+@keyframes posture-leap {
+  0%, 10% { transform: translate(-36px, 16px) rotate(-8deg); }
+  50% { transform: translate(0px, -22px) rotate(0deg); }
+  90%, 100% { transform: translate(36px, 16px) rotate(8deg); }
+}
+
+/* ==================== PHYSICS KEYFRAMES ==================== */
+@keyframes phys-float {
+  0%, 100% { transform: translateY(-3px) rotate(-3deg); }
+  50% { transform: translateY(4px) rotate(3deg); }
+}
+@keyframes phys-sink {
+  0% { transform: translateY(-10px); opacity: 0.9; }
+  75%, 100% { transform: translateY(40px); opacity: 1; }
+}
+@keyframes phys-roll-x {
+  0% { transform: translateX(-42px); }
+  100% { transform: translateX(42px); }
+}
+@keyframes phys-roll-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes phys-bounce {
+  0%, 100% { transform: translateY(0px) scaleY(0.84) scaleX(1.12); }
+  45% { transform: translateY(-42px) scaleY(1.04) scaleX(0.96); }
+}
+@keyframes phys-bend {
+  0%, 100% { opacity: 1; }
+  45%, 65% { opacity: 0; }
+}
+@keyframes phys-bend-arc {
+  0%, 100% { opacity: 0; }
+  45%, 65% { opacity: 1; }
+}
+@keyframes phys-fold {
+  0%, 15%, 100% { transform: scaleX(1); }
+  55%, 75% { transform: scaleX(-1); }
+}
+@keyframes phys-tear-left {
+  0%, 15%, 100% { transform: translate(0, 0) rotate(0deg); }
+  55%, 75% { transform: translate(-10px, 3px) rotate(-6deg); }
+}
+@keyframes phys-tear-right {
+  0%, 15%, 100% { transform: translate(0, 0) rotate(0deg); }
+  55%, 75% { transform: translate(10px, 5px) rotate(6deg); }
+}
+@keyframes phys-slice-knife {
+  0%, 100% { transform: translateY(-10px); }
+  50% { transform: translateY(34px); }
+}
+@keyframes phys-slice-piece {
+  0%, 40%, 100% { transform: translateX(0px); }
+  65%, 85% { transform: translateX(10px) rotate(5deg); }
+}
+@keyframes phys-crack {
+  0%, 15% { stroke-dashoffset: 90; }
+  65%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 90; }
+}
+@keyframes phys-smash-hammer {
+  0%, 100% { transform: translateY(-6px); }
+  45% { transform: translateY(40px); }
+}
+@keyframes phys-shard-1 {
+  0%, 15%, 100% { transform: translate(0, 0) rotate(0deg); }
+  60% { transform: translate(-18px, -16px) rotate(-25deg); }
+}
+@keyframes phys-shard-2 {
+  0%, 15%, 100% { transform: translate(0, 0) rotate(0deg); }
+  60% { transform: translate(18px, -16px) rotate(25deg); }
+}
+@keyframes phys-shard-3 {
+  0%, 15%, 100% { transform: translate(0, 0) rotate(0deg); }
+  60% { transform: translate(-16px, 14px) rotate(-20deg); }
+}
+@keyframes phys-shard-4 {
+  0%, 15%, 100% { transform: translate(0, 0) rotate(0deg); }
+  60% { transform: translate(16px, 14px) rotate(20deg); }
+}
+@keyframes phys-melt {
+  0%, 10% { transform: scale(1, 1); }
+  75%, 90% { transform: scale(1.2, 0.22); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes phys-puddle {
+  0%, 10% { transform: scale(0.5); }
+  75%, 90% { transform: scale(1.15); }
+  100% { transform: scale(0.5); }
+}

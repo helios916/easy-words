@@ -1,12 +1,15 @@
 import React, { useEffect } from 'react';
 import { BookMarked, Check, Target, Trash2, Volume2, X } from 'lucide-react';
 import { getSceneMeta, getWordById } from '../data';
-import { AccentType, ActiveSceneId, WordItem } from '../types/vocab';
+import { AccentType, ActiveSceneId, UiLang, WordItem } from '../types/vocab';
 import { WordAnimation } from '../animations/WordAnimation';
 import { speakText } from '../utils/speech';
+import { UI_TEXT } from '../i18n/ui';
+import { tNuance } from '../i18n/enContent';
 
 interface ReviewModalProps {
   mistakeIds: string[];
+  uiLang: UiLang;
   accent: AccentType;
   onRemoveMistake: (wordId: string) => void;
   onOpenWordDetail: (word: WordItem) => void;
@@ -16,12 +19,14 @@ interface ReviewModalProps {
 
 export const ReviewModal: React.FC<ReviewModalProps> = ({
   mistakeIds,
+  uiLang,
   accent,
   onRemoveMistake,
   onOpenWordDetail,
   onStartMistakeQuiz,
   onClose,
 }) => {
+  const t = UI_TEXT[uiLang];
   const words = mistakeIds
     .map((id) => getWordById(id))
     .filter((w): w is WordItem => Boolean(w));
@@ -45,7 +50,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
       >
         <button
           onClick={onClose}
-          aria-label="关闭易混词本"
+          aria-label="Close"
           className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3EFE6] text-[#575049] transition hover:bg-[#E5DEC9]"
         >
           <X className="h-5 w-5" />
@@ -55,10 +60,10 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#F27D42]">
               <BookMarked className="h-4 w-4" />
-              易混词复习本
+              {t.reviewTitle}
             </div>
             <h2 className="font-display text-2xl font-bold text-[#2C2825]">
-              待巩固动作词 ({words.length})
+              {t.reviewSubtitle(words.length)}
             </h2>
           </div>
 
@@ -68,7 +73,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
               className="inline-flex items-center gap-1.5 rounded-full bg-[#F27D42] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:brightness-105"
             >
               <Target className="h-4 w-4" />
-              针对错词开练
+              {t.reviewPracticeBtn}
             </button>
           )}
         </div>
@@ -79,11 +84,9 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
               <Check className="h-6 w-6" />
             </div>
             <h3 className="mt-3 font-display text-lg font-bold text-[#2C2825]">
-              目前没有遗留错词！
+              {t.reviewEmptyTitle}
             </h3>
-            <p className="mt-1 text-sm font-semibold text-[#6B635B]">
-              去任意场景参加 1 分钟小测验，答错或拿不准的词会自动收到这里。
-            </p>
+            <p className="mt-1 text-sm font-semibold text-[#6B635B]">{t.reviewEmptyDesc}</p>
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -117,7 +120,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
                             speakText(w.word, accent);
                           }}
                           className="rounded-full bg-[#F5F1E8] p-1.5 text-[#575049] hover:text-[#2C2825]"
-                          title="朗读"
+                          title={t.speakBtnTitle}
                         >
                           <Volume2 className="h-3.5 w-3.5" />
                         </button>
@@ -127,15 +130,17 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
                             onRemoveMistake(w.id);
                           }}
                           className="rounded-full bg-[#F5F1E8] p-1.5 text-[#857C73] hover:bg-[#FEE2E2] hover:text-[#DC2626]"
-                          title="我已掌握，移出错词本"
+                          title={t.reviewRemoveTitle}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>
-                    <div className="text-xs font-bold text-[#4A433C]">{w.meaningCn}</div>
+                    <div className="text-xs font-bold text-[#4A433C]">
+                      {uiLang === 'zh' ? w.meaningCn : w.meaningEn}
+                    </div>
                     <p className="mt-0.5 line-clamp-2 text-[11px] font-semibold text-[#857C73]">
-                      {w.nuanceTipCn}
+                      {tNuance(w, uiLang)}
                     </p>
                   </div>
                 </div>

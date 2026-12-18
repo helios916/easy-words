@@ -4,6 +4,7 @@ const SETTINGS_KEY = 'easywords_settings_v1';
 const PROGRESS_KEY = 'easywords_progress_v1';
 
 export const DEFAULT_SETTINGS: UserSettings = {
+  uiLang: 'zh',
   accent: 'en-US',
   speed: 1,
   playMode: 'all',

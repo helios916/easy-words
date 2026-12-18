@@ -6,6 +6,10 @@ import { LookingAnimator } from './LookingAnimator';
 import { PrepositionAnimator } from './PrepositionAnimator';
 import { ExpressionsAnimator } from './ExpressionsAnimator';
 import { WeatherAnimator } from './WeatherAnimator';
+import { EatingAnimator } from './EatingAnimator';
+import { SpeakingAnimator } from './SpeakingAnimator';
+import { PosturesAnimator } from './PosturesAnimator';
+import { PhysicsAnimator } from './PhysicsAnimator';
 
 interface WordAnimationProps {
   sceneId: ActiveSceneId;
@@ -40,6 +44,22 @@ export const WordAnimation: React.FC<WordAnimationProps> = ({
     case 'weather':
       return (
         <WeatherAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
+      );
+    case 'eating':
+      return (
+        <EatingAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
+      );
+    case 'speaking':
+      return (
+        <SpeakingAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
+      );
+    case 'postures':
+      return (
+        <PosturesAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
+      );
+    case 'physics':
+      return (
+        <PhysicsAnimator wordId={wordId} speed={speed} paused={paused} className={className} />
       );
   }
 };
