@@ -33,20 +33,110 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
 }
 
+const NOVELTY_VOICE_RE =
+  /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i;
+
+const PREFERRED_VOICES: Record<AccentType, string[]> = {
+  'en-US': [
+    'samantha',
+    'ava',
+    'allison',
+    'susan',
+    'alex',
+    'nicky',
+    'aaron',
+    'microsoft aria',
+    'microsoft jenny',
+    'microsoft guy',
+    'microsoft zira',
+    'microsoft david',
+    'google us english',
+  ],
+  'en-GB': [
+    'daniel',
+    'serena',
+    'kate',
+    'martha',
+    'arthur',
+    'oliver',
+    'microsoft sonia',
+    'microsoft libby',
+    'microsoft ryan',
+    'microsoft hazel',
+    'microsoft george',
+    'google uk english female',
+    'google uk english male',
+  ],
+};
+
+function normalizeLang(lang: string): string {
+  return lang.replace(/_/g, '-').toLowerCase();
+}
+
+function scoreVoice(voice: SpeechSynthesisVoice, accent: AccentType): number {
+  const voiceLang = normalizeLang(voice.lang);
+  const targetLang = normalizeLang(accent);
+  const nameLower = voice.name.toLowerCase();
+
+  if (!voiceLang.startsWith('en')) return -1;
+
+  let score = 0;
+
+  // Prefer exact requested accent over other English locales
+  if (voiceLang === targetLang) {
+    score += 100;
+  } else if (voiceLang.startsWith('en-')) {
+    score += 20;
+  }
+
+  // Prefer local human voices (instant playback, reliable offline & in mainland China)
+  if (voice.localService) {
+    score += 50;
+  }
+
+  // Ranked natural voice preference list
+  const prefs = PREFERRED_VOICES[accent];
+  const prefIdx = prefs.findIndex((p) => nameLower.includes(p));
+  if (prefIdx !== -1) {
+    score += 40 + (prefs.length - prefIdx) * 2;
+  }
+
+  // Bonus for enhanced/premium/natural system voices
+  if (/enhanced|premium|natural/i.test(voice.name)) {
+    score += 15;
+  }
+
+  if (voice.default) {
+    score += 5;
+  }
+
+  return score;
+}
+
 function pickVoice(accent: AccentType): SpeechSynthesisVoice | undefined {
   const voices = cachedVoices.length > 0 ? cachedVoices : refreshVoices();
   if (voices.length === 0) return undefined;
 
-  const exact = voices.find(
-    (v) => v.lang.toLowerCase() === accent.toLowerCase() && v.localService
-  );
-  if (exact) return exact;
+  const englishVoices = voices.filter((v) => normalizeLang(v.lang).startsWith('en'));
+  if (englishVoices.length === 0) return undefined;
 
-  const langMatch = voices.find((v) => v.lang.toLowerCase() === accent.toLowerCase());
-  if (langMatch) return langMatch;
+  const naturalVoices = englishVoices.filter((v) => !NOVELTY_VOICE_RE.test(v.name));
+  const pool = naturalVoices.length > 0 ? naturalVoices : englishVoices;
 
-  const prefix = accent.split('-')[0].toLowerCase();
-  return voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
+  let best: SpeechSynthesisVoice | undefined;
+  let bestScore = -1;
+  for (const voice of pool) {
+    const s = scoreVoice(voice, accent);
+    if (s > bestScore) {
+      bestScore = s;
+      best = voice;
+    }
+  }
+  return best;
+}
+
+export function getPreferredVoiceName(accent: AccentType): string | null {
+  return pickVoice(accent)?.name ?? null;
 }
 
 export function isSpeechSupported(): boolean {
@@ -73,7 +163,8 @@ function stopLocalAudio(): void {
 function speakWithSpeechSynthesis(
   text: string,
   accent: AccentType,
-  rate: number
+  rate: number,
+  waitAfterCancel = false
 ): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
@@ -89,7 +180,7 @@ function speakWithSpeechSynthesis(
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = accent;
       utterance.rate = rate;
-      utterance.pitch = 1.02;
+      utterance.pitch = 1.0;
 
       const voice = pickVoice(accent);
       if (voice) {
@@ -107,11 +198,11 @@ function speakWithSpeechSynthesis(
       synth.speak(utterance);
     };
 
-    if (wasBusy) {
+    if (wasBusy || waitAfterCancel) {
       pendingSpeakTimer = window.setTimeout(() => {
         pendingSpeakTimer = null;
         runSpeak();
-      }, 25);
+      }, 30);
     } else {
       runSpeak();
     }
@@ -162,7 +253,8 @@ function playAudioUrl(
   }
 }
 
-export function stopSpeaking(): void {
+export function stopSpeaking(): boolean {
+  let cancelledSpeech = false;
   if (pendingSpeakTimer !== null) {
     window.clearTimeout(pendingSpeakTimer);
     pendingSpeakTimer = null;
@@ -174,11 +266,13 @@ export function stopSpeaking(): void {
       activeUtterance = null;
       if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
         window.speechSynthesis.cancel();
+        cancelledSpeech = true;
       }
     } catch {
       // ignore
     }
   }
+  return cancelledSpeech;
 }
 
 export function speakText(
@@ -189,30 +283,31 @@ export function speakText(
   const cleaned = text.trim();
   if (!cleaned) return;
 
-  stopSpeaking();
+  const wasCancelled = stopSpeaking();
 
   const normalized = normalizeLookupKey(cleaned);
   const localSlug =
     LOCAL_WORD_SLUGS.get(normalized) ??
     LOCAL_WORD_SLUGS.get(normalized.replace(/\s+/g, '-'));
 
-  const playRemoteOrTts = () => {
+  const speakFallback = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      speakWithSpeechSynthesis(cleaned, accent, rate, wasCancelled);
+      return;
+    }
     const youdaoType = accent === 'en-GB' ? 1 : 2;
     const remoteUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(
       cleaned
     )}&type=${youdaoType}`;
-
-    playAudioUrl(remoteUrl, rate, () => {
-      speakWithSpeechSynthesis(cleaned, accent, rate);
-    });
+    playAudioUrl(remoteUrl, rate, () => {});
   };
 
   if (localSlug) {
     const dir = accent === 'en-GB' ? 'uk' : 'us';
     const localUrl = `/audio/${dir}/${localSlug}.m4a`;
-    playAudioUrl(localUrl, rate, playRemoteOrTts);
+    playAudioUrl(localUrl, rate, speakFallback);
     return;
   }
 
-  playRemoteOrTts();
+  speakWithSpeechSynthesis(cleaned, accent, rate, wasCancelled);
 }
