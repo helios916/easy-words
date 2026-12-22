@@ -24,3 +24,8 @@ docs/*-visual/
 tsconfig.tsbuildinfo
 /content.json
 /eb3-contract-review*
+*.docx
+*.doc
+/typst-showcase-*
+/canva-sample-*.png
+/promo/
