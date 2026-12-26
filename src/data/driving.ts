@@ -36,6 +36,20 @@ export const DRIVING_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Tires losing grip and sliding sideways on wet pavement.',
         fullSentence: 'When braking too fast on ice, the car started to skid.',
       },
+      {
+        wordId: "tailgate",
+        conjugated: "tailgated",
+        feelingCn: "紧贴着前车车尾开，非常危险！",
+        feelingEn: "Dangerously close bumper-to-bumper following.",
+        fullSentence: "A red SUV dangerously tailgated the blue sedan.",
+      },
+      {
+        wordId: "stall",
+        conjugated: "stalled",
+        feelingCn: "引擎猛抖两下冒缕烟，突然熄火不动了。",
+        feelingEn: "Engine sputters, shakes, and cuts out mid-drive.",
+        fullSentence: "The manual car stalled briefly on the steep hill.",
+      },
     ],
   },
   {
@@ -80,6 +94,20 @@ export const DRIVING_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Pressing the horn "beep-beep!" to warn others.',
         fullSentence: 'When the car ahead didn’t notice the green light, Leo honked lightly.',
       },
+      {
+        wordId: "signal",
+        conjugated: "signaled",
+        feelingCn: "提前闪起黄色转向灯，让周围司机一目了然。",
+        feelingEn: "Blinking the indicator clearly before moving.",
+        fullSentence: "She signaled left early before turning.",
+      },
+      {
+        wordId: "carpool",
+        conjugated: "carpooled",
+        feelingCn: "几位同事朋友挤一辆车，省油又热闹！",
+        feelingEn: "Sharing one ride together to save fuel and time.",
+        fullSentence: "Three friends carpooled together to save gas.",
+      },
     ],
   },
   {
@@ -109,6 +137,20 @@ export const DRIVING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '最考验车技！把车倒着塞进前后两辆路边车中间的窄车位。',
         feelingEn: 'Backing smoothly between two curb-side parked cars.',
         fullSentence: 'To fit between the two cars, Maya had to parallel park carefully.',
+      },
+      {
+        wordId: "pull-over",
+        conjugated: "pulled over",
+        feelingCn: "打灯减速稳稳靠到路肩停车。",
+        feelingEn: "Guiding the car calmly off the lane onto the shoulder.",
+        fullSentence: "The driver calmly pulled over onto the shoulder.",
+      },
+      {
+        wordId: "detour",
+        conjugated: "took a detour",
+        feelingCn: "前方修路封道，跟着黄牌改走绕行线路。",
+        feelingEn: "Looping along a signed alternate route.",
+        fullSentence: "Because of construction, we took a detour downtown.",
       },
     ],
   },
@@ -378,5 +420,227 @@ export const DRIVING_WORDS: WordItem[] = [
     exampleEn: 'Drive slowly on icy winter mornings so your tires don’t skid.',
     exampleCn: '冬天早晨路面结冰时开慢点，免得轮胎打滑。',
     theaterGroupId: 'drive-speed',
+  },
+  {
+    "id": "pull-over",
+    "word": "pull over",
+    "phonetic": "/ˌpʊl ˈoʊ.vər/",
+    "pos": "phr. v.",
+    "sceneId": "driving",
+    "meaningCn": "靠边停车",
+    "meaningEn": "to steer smoothly off the main road onto the shoulder and stop safely",
+    "nuanceTipCn": "看到警灯闪、接电话或车子异常时，打右转灯缓慢靠边停稳。",
+    "nuanceTipEn": "Ease to the side of the road and come to a safe stop.",
+    "exampleEn": "Please pull over near the bus stop so I can grab my bag.",
+    "exampleCn": "麻烦在公交站旁靠边停一下，我拿个包。",
+    "collocations": [
+      "pull over safely",
+      "roadside shoulder",
+      "signal and pull over"
+    ],
+    "spectrumScore": 28,
+    "dimensions": [
+      {
+        "label": "安全谨慎",
+        "value": 95
+      },
+      {
+        "label": "转向幅度",
+        "value": 45
+      },
+      {
+        "label": "减速制动",
+        "value": 75
+      }
+    ],
+    "tags": [
+      "停车掉头"
+    ],
+    "theaterGroupId": "drive-park"
+  },
+  {
+    "id": "tailgate",
+    "word": "tailgate",
+    "phonetic": "/ˈteɪl.ɡeɪt/",
+    "pos": "v.",
+    "sceneId": "driving",
+    "meaningCn": "跟车过近（贴屁股）",
+    "meaningEn": "to drive dangerously close right behind the vehicle ahead",
+    "nuanceTipCn": "非常危险的不文明驾驶习惯，前车一急刹根本来不及反应！",
+    "nuanceTipEn": "Driving way too close right behind the car in front.",
+    "exampleEn": "Never tailgate a truck—leave plenty of braking distance.",
+    "exampleCn": "千万别贴着大货车尾巴开，要留足刹车距离。",
+    "collocations": [
+      "stop tailgating",
+      "safe distance",
+      "close behind"
+    ],
+    "spectrumScore": 82,
+    "dimensions": [
+      {
+        "label": "安全警示",
+        "value": 96
+      },
+      {
+        "label": "紧急程度",
+        "value": 85
+      },
+      {
+        "label": "车速变化",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "控速安全"
+    ],
+    "theaterGroupId": "drive-speed"
+  },
+  {
+    "id": "stall",
+    "word": "stall",
+    "phonetic": "/stɔːl/",
+    "pos": "v.",
+    "sceneId": "driving",
+    "meaningCn": "熄火；抛锚",
+    "meaningEn": "when a car engine suddenly sputters and dies unexpectedly",
+    "nuanceTipCn": "开手动挡离合没抬好或车况故障时，车身猛抖一下突然停住。",
+    "nuanceTipEn": "When the engine suddenly sputters, shakes, and shuts off.",
+    "exampleEn": "The old manual car stalled twice going up the steep hill.",
+    "exampleCn": "那辆老手动挡爬陡坡时连着熄了两次火。",
+    "collocations": [
+      "engine stalled",
+      "stall on a hill",
+      "sputter and die"
+    ],
+    "spectrumScore": 68,
+    "dimensions": [
+      {
+        "label": "突然爆发",
+        "value": 78
+      },
+      {
+        "label": "安全警示",
+        "value": 82
+      },
+      {
+        "label": "操控平稳",
+        "value": 15
+      }
+    ],
+    "tags": [
+      "控速安全"
+    ],
+    "theaterGroupId": "drive-speed"
+  },
+  {
+    "id": "signal",
+    "word": "signal",
+    "phonetic": "/ˈsɪɡ.nəl/",
+    "pos": "v.",
+    "sceneId": "driving",
+    "meaningCn": "打转向灯",
+    "meaningEn": "to blink the left or right indicator light before turning or changing lanes",
+    "nuanceTipCn": "每次转弯、并线或靠边前一定要提前打灯提醒周围车辆。",
+    "nuanceTipEn": "Blink your indicator light to tell others where you’ll turn.",
+    "exampleEn": "Always signal early before merging onto the highway.",
+    "exampleCn": "并入高速前一定要提前打转向灯示意。",
+    "collocations": [
+      "turn signal",
+      "signal left",
+      "blink the indicator"
+    ],
+    "spectrumScore": 30,
+    "dimensions": [
+      {
+        "label": "安全谨慎",
+        "value": 96
+      },
+      {
+        "label": "车流配合",
+        "value": 95
+      },
+      {
+        "label": "转向幅度",
+        "value": 30
+      }
+    ],
+    "tags": [
+      "转向变道"
+    ],
+    "theaterGroupId": "drive-lane"
+  },
+  {
+    "id": "carpool",
+    "word": "carpool",
+    "phonetic": "/ˈkɑːr.puːl/",
+    "pos": "v./n.",
+    "sceneId": "driving",
+    "meaningCn": "拼车出行",
+    "meaningEn": "to share one car ride together with coworkers, neighbors, or friends",
+    "nuanceTipCn": "多人同乘一辆车通勤省油省钱，还能走高速 HOV 拼车专用道。",
+    "nuanceTipEn": "Share one vehicle with others to cut traffic and fuel.",
+    "exampleEn": "We carpool to the office every Tuesday and Thursday.",
+    "exampleCn": "我们每周二和周四拼车去公司上班。",
+    "collocations": [
+      "carpool lane",
+      "morning carpool",
+      "share a ride"
+    ],
+    "spectrumScore": 24,
+    "dimensions": [
+      {
+        "label": "车流配合",
+        "value": 90
+      },
+      {
+        "label": "放松程度",
+        "value": 80
+      },
+      {
+        "label": "便捷高效",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "转向变道"
+    ],
+    "theaterGroupId": "drive-lane"
+  },
+  {
+    "id": "detour",
+    "word": "detour",
+    "phonetic": "/ˈdiː.tʊər/",
+    "pos": "n./v.",
+    "sceneId": "driving",
+    "meaningCn": "绕行；改道",
+    "meaningEn": "a longer alternate route used when the main road is closed or busy",
+    "nuanceTipCn": "前方施工封路时跟着黄色菱形绕行牌走备用路线。",
+    "nuanceTipEn": "Taking a signed alternate loop around a closed road.",
+    "exampleEn": "Road work forced us to take a ten-minute detour through town.",
+    "exampleCn": "修路迫使我们多花十分钟绕行穿过小镇。",
+    "collocations": [
+      "take a detour",
+      "detour sign",
+      "road closed"
+    ],
+    "spectrumScore": 56,
+    "dimensions": [
+      {
+        "label": "转向幅度",
+        "value": 72
+      },
+      {
+        "label": "方向反转",
+        "value": 45
+      },
+      {
+        "label": "安全警示",
+        "value": 78
+      }
+    ],
+    "tags": [
+      "停车掉头"
+    ],
+    "theaterGroupId": "drive-park"
   },
 ];

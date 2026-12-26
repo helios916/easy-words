@@ -53,11 +53,11 @@ export const LifeTechAnimator: React.FC<AnimatorProps> = ({
       case 'numb':
         return (
           <g>
-            <rect x="58" y="46" width="44" height="48" rx="14" fill="#D5DCE4" stroke={OUTLINE} strokeWidth="3" opacity="0.7" />
-            <circle cx="68" cy="62" r="2" fill="#8A96A3" />
-            <circle cx="80" cy="72" r="2" fill="#8A96A3" />
-            <circle cx="92" cy="62" r="2" fill="#8A96A3" />
-            <circle cx="74" cy="82" r="2" fill="#8A96A3" />
+            <rect x="58" y="46" width="44" height="48" rx="14" fill="#D5DCE4" stroke={OUTLINE} strokeWidth="3" opacity="0.75" style={anim('ew-pulse', 2.0)} />
+            <circle cx="68" cy="62" r="2.5" fill="#8A96A3" />
+            <circle cx="80" cy="72" r="2.5" fill="#8A96A3" />
+            <circle cx="92" cy="62" r="2.5" fill="#8A96A3" />
+            <circle cx="74" cy="82" r="2.5" fill="#8A96A3" />
           </g>
         );
       case 'tingle':
@@ -164,6 +164,39 @@ export const LifeTechAnimator: React.FC<AnimatorProps> = ({
             <circle cx="80" cy="68" r="32" fill="none" stroke="#E6536C" strokeWidth="3" style={{ transformOrigin: '80px 68px', ...anim('ew-ripple', 0.75) }} />
           </g>
         );
+      // HEALTH (+4)
+      case 'cramp':
+        return (
+          <g>
+            <path d="M40 68 Q60 44 80 68 Q100 92 120 68" fill="none" stroke="#E6536C" strokeWidth="14" strokeLinecap="round" style={anim('ew-shake-x', 0.45)} />
+            <path d="M62 42 L74 52 M98 42 L86 52" stroke="#E53935" strokeWidth="3.5" strokeLinecap="round" />
+          </g>
+        );
+      case 'nausea':
+        return buddyHead(
+          <>
+            <path d="M66 64 Q72 58 76 64 M84 64 Q88 58 94 64" fill="none" stroke={OUTLINE} strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M66 80 Q73 74 80 80 Q87 86 94 80" fill="none" stroke={OUTLINE} strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx="80" cy="68" r="34" fill="none" stroke="#7DC95E" strokeWidth="3" strokeDasharray="5 5" style={anim('ew-spin', 3.5, 'linear')} />
+          </>
+        );
+      case 'rash':
+        return (
+          <g>
+            <rect x="44" y="44" width="72" height="48" rx="18" fill="#FFE0C2" stroke={OUTLINE} strokeWidth="3" />
+            {[[64, 62], [78, 56], [92, 68], [72, 78], [86, 76]].map(([cx, cy], i) => (
+              <circle key={i} cx={cx} cy={cy} r="5" fill="#E6536C" style={anim('ew-pulse', 1.1 + i * 0.15)} />
+            ))}
+          </g>
+        );
+      case 'sprain':
+        return (
+          <g>
+            <path d="M72 28 L72 78 Q72 96 106 96" fill="none" stroke="#FFE0C2" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M72 28 L72 78 Q72 96 106 96" fill="none" stroke={OUTLINE} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="72" cy="84" r="14" fill="#FF6B81" opacity="0.6" style={anim('ew-pulse', 1.0)} />
+          </g>
+        );
 
       // DRIVING (12)
       case 'yield':
@@ -264,6 +297,52 @@ export const LifeTechAnimator: React.FC<AnimatorProps> = ({
             {carTop('#E85A4F', anim('ew-skid', 1.2))}
           </g>
         );
+      // DRIVING (+6)
+      case 'pull-over':
+        return (
+          <g>
+            <line x1="20" y1="98" x2="140" y2="98" stroke="#CBD3DC" strokeWidth="4" />
+            <rect x="46" y="64" width="54" height="24" rx="7" fill="#3A7BD5" stroke={OUTLINE} strokeWidth="3" style={anim('ew-bob-big', 1.8)} />
+          </g>
+        );
+      case 'tailgate':
+        return (
+          <g>
+            <rect x="86" y="64" width="44" height="24" rx="7" fill="#BFC7D1" stroke={OUTLINE} strokeWidth="3" />
+            <rect x="36" y="64" width="44" height="24" rx="7" fill="#E85A4F" stroke={OUTLINE} strokeWidth="3" style={anim('ew-slide-right', 0.9)} />
+          </g>
+        );
+      case 'stall':
+        return (
+          <g>
+            <rect x="48" y="66" width="60" height="26" rx="8" fill="#68727D" stroke={OUTLINE} strokeWidth="3" style={anim('ew-shake-x', 0.5)} />
+            <circle cx="94" cy="48" r="7" fill="#CBD3DC" style={anim('ew-rise-fade', 1.3)} />
+            <circle cx="106" cy="40" r="5" fill="#DCE2E8" style={anim('ew-rise-fade', 1.6)} />
+          </g>
+        );
+      case 'signal':
+        return (
+          <g>
+            <rect x="46" y="56" width="68" height="32" rx="9" fill="#3A7BD5" stroke={OUTLINE} strokeWidth="3" />
+            <circle cx="110" cy="72" r="8" fill="#FFCA3A" stroke={OUTLINE} strokeWidth="2.4" style={anim('ew-pop', 0.7)} />
+          </g>
+        );
+      case 'carpool':
+        return (
+          <g>
+            <rect x="40" y="58" width="80" height="34" rx="10" fill="#34B37E" stroke={OUTLINE} strokeWidth="3" />
+            {[58, 80, 102].map((cx) => (
+              <circle key={cx} cx={cx} cy="50" r="8" fill="#FFE0C2" stroke={OUTLINE} strokeWidth="2.4" />
+            ))}
+          </g>
+        );
+      case 'detour':
+        return (
+          <g>
+            <polygon points="80,22 128,70 80,118 32,70" fill="#FFCA3A" stroke={OUTLINE} strokeWidth="3.5" strokeLinejoin="round" />
+            <path d="M58 70 L98 70 M86 58 L100 70 L86 82" fill="none" stroke={OUTLINE} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" style={anim('ew-bob', 1.2)} />
+          </g>
+        );
 
       // GESTURES (12)
       case 'hover':
@@ -342,6 +421,48 @@ export const LifeTechAnimator: React.FC<AnimatorProps> = ({
       case 'zoom':
         return phoneFrame(
           <rect x="64" y="50" width="32" height="32" rx="6" fill="#EC6B92" stroke={OUTLINE} strokeWidth="2.5" style={{ transformOrigin: '80px 66px', ...anim('ew-pulse', 1.2) }} />
+        );
+      // GESTURES (+6)
+      case 'double-tap':
+        return phoneFrame(
+          <g>
+            <circle cx="80" cy="66" r="20" fill="none" stroke="#5C6BC0" strokeWidth="3" style={{ transformOrigin: '80px 66px', ...anim('ew-ripple', 0.9) }} />
+            <circle cx="80" cy="66" r="10" fill="#EC6B92" stroke={OUTLINE} strokeWidth="2.4" style={{ transformOrigin: '80px 66px', ...anim('ew-pop', 0.9) }} />
+          </g>
+        );
+      case 'bookmark':
+        return (
+          <g style={anim('ew-bob', 1.6)}>
+            <path d="M56 26 L104 26 L104 106 L80 86 L56 106 Z" fill="#FFCA3A" stroke={OUTLINE} strokeWidth="3" strokeLinejoin="round" />
+          </g>
+        );
+      case 'paste':
+        return (
+          <g>
+            <rect x="48" y="34" width="64" height="72" rx="8" fill="#FFFDF9" stroke={OUTLINE} strokeWidth="3" />
+            <rect x="62" y="24" width="36" height="16" rx="4" fill="#5C6BC0" stroke={OUTLINE} strokeWidth="2.6" />
+            <rect x="60" y="54" width="40" height="34" rx="4" fill="#C7D6FC" stroke={OUTLINE} strokeWidth="2.2" style={anim('ew-pop', 1.3)} />
+          </g>
+        );
+      case 'undo':
+        return (
+          <g style={{ transformOrigin: '80px 66px', ...anim('ew-wiggle', 1.4) }}>
+            <path d="M52 54 L94 54 A22 22 0 1 1 94 98 L68 98" fill="none" stroke="#5C6BC0" strokeWidth="6" strokeLinecap="round" />
+            <polyline points="66,40 48,54 66,68" fill="none" stroke="#5C6BC0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        );
+      case 'filter':
+        return (
+          <g>
+            <polygon points="36,34 124,34 92,74 92,106 68,94 68,74" fill="#8C9EFF" stroke={OUTLINE} strokeWidth="3" strokeLinejoin="round" />
+            <circle cx="80" cy="48" r="5" fill="#FFCA3A" style={anim('ew-drip', 1.2)} />
+          </g>
+        );
+      case 'fullscreen':
+        return (
+          <g style={{ transformOrigin: '80px 66px', ...anim('ew-pulse', 1.5) }}>
+            <path d="M40 52 L40 34 L58 34 M102 34 L120 34 L120 52 M40 80 L40 98 L58 98 M102 98 L120 98 L120 80" fill="none" stroke="#5C6BC0" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
         );
 
       // DIY (12)
@@ -437,7 +558,6 @@ export const LifeTechAnimator: React.FC<AnimatorProps> = ({
           </g>
         );
       case 'hammer':
-      default:
         return (
           <g>
             <rect x="34" y="88" width="92" height="16" rx="4" fill="#D9A875" stroke={OUTLINE} strokeWidth="3" />
@@ -446,6 +566,63 @@ export const LifeTechAnimator: React.FC<AnimatorProps> = ({
               <line x1="74" y1="42" x2="114" y2="72" stroke="#8C5A3C" strokeWidth="6" strokeLinecap="round" />
               <rect x="58" y="30" width="34" height="18" rx="4" fill="#5A636E" stroke={OUTLINE} strokeWidth="3" />
             </g>
+          </g>
+        );
+      // DIY (+6)
+      case 'wrench':
+        return (
+          <g style={{ transformOrigin: '80px 66px', ...anim('ew-wiggle', 1.1) }}>
+            <path d="M52 94 L102 44" stroke="#BFC7D1" strokeWidth="14" strokeLinecap="round" />
+            <path d="M52 94 L102 44" stroke={OUTLINE} strokeWidth="3" strokeLinecap="round" />
+            <circle cx="108" cy="38" r="14" fill="#BFC7D1" stroke={OUTLINE} strokeWidth="3" />
+            <rect x="104" y="26" width="12" height="14" fill="#FDF5EC" transform="rotate(45 110 33)" />
+          </g>
+        );
+      case 'bolt':
+        return (
+          <g>
+            <polygon points="80,28 106,42 106,58 80,72 54,58 54,42" fill="#BFC7D1" stroke={OUTLINE} strokeWidth="3" strokeLinejoin="round" />
+            <rect x="70" y="68" width="20" height="36" rx="4" fill="#8A96A3" stroke={OUTLINE} strokeWidth="3" style={anim('ew-bob', 1.4)} />
+          </g>
+        );
+      case 'paint':
+        return (
+          <g>
+            <rect x="44" y="68" width="72" height="34" rx="6" fill="#E85A4F" opacity="0.25" />
+            <g style={anim('ew-slide-x', 1.3)}>
+              <rect x="54" y="36" width="52" height="24" rx="8" fill="#E85A4F" stroke={OUTLINE} strokeWidth="3" />
+              <line x1="80" y1="60" x2="80" y2="96" stroke="#8C5A3C" strokeWidth="5" strokeLinecap="round" />
+            </g>
+          </g>
+        );
+      case 'caulk':
+        return (
+          <g>
+            <line x1="28" y1="92" x2="132" y2="92" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" />
+            <line x1="28" y1="92" x2="132" y2="92" stroke="#CBD3DC" strokeWidth="2.5" />
+            <g style={{ transformOrigin: '60px 44px', ...anim('ew-slide-x', 1.6) }}>
+              <rect x="40" y="36" width="48" height="22" rx="6" fill="#3B9EE8" stroke={OUTLINE} strokeWidth="2.8" />
+              <polygon points="88,42 108,58 88,54" fill="#FFFFFF" stroke={OUTLINE} strokeWidth="2.2" />
+            </g>
+          </g>
+        );
+      case 'file':
+        return (
+          <g>
+            <rect x="30" y="84" width="100" height="18" rx="4" fill="#D9A875" stroke={OUTLINE} strokeWidth="3" />
+            <g style={anim('ew-slide-x', 0.8)}>
+              <rect x="44" y="66" width="64" height="14" rx="3" fill="#8A96A3" stroke={OUTLINE} strokeWidth="2.6" />
+              <rect x="108" y="62" width="22" height="22" rx="6" fill="#F27D42" stroke={OUTLINE} strokeWidth="2.6" />
+            </g>
+          </g>
+        );
+      case 'solder':
+      default:
+        return (
+          <g>
+            <rect x="34" y="84" width="92" height="18" rx="4" fill="#52C46E" stroke={OUTLINE} strokeWidth="3" />
+            <line x1="118" y1="28" x2="80" y2="76" stroke="#BFC7D1" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="78" cy="78" r="7" fill="#FFCA3A" stroke="#E85A4F" strokeWidth="2.5" style={anim('ew-spark', 0.6)} />
           </g>
         );
     }

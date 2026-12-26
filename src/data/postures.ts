@@ -25,6 +25,13 @@ export const POSTURES_THEATERS: MinimalPairGroup[] = [
         feelingCn: '弯下上半身深深鞠躬，表达敬意、感谢或谢幕。',
         fullSentence: 'After the concert, Leo bowed politely.',
       },
+      {
+        wordId: "balance",
+        conjugated: "balanced",
+        feelingCn: "张开双臂轻轻微调，稳稳立在中心线上不倾倒。",
+        feelingEn: "Holding arms out wide to stay steady on the line.",
+        fullSentence: "She balanced calmly on the beam.",
+      },
     ],
   },
   {
@@ -56,6 +63,34 @@ export const POSTURES_THEATERS: MinimalPairGroup[] = [
         conjugated: 'stretched up',
         feelingCn: '高举双臂伸展全身，把筋骨彻底拉开！',
         fullSentence: 'In the garden, Maya stretched up toward the morning sun.',
+      },
+      {
+        wordId: "slouch",
+        conjugated: "slouched",
+        feelingCn: "肩膀垮下去、背懒洋洋弯成一条松弛弧线。",
+        feelingEn: "Drooping low with slumped shoulders and back.",
+        fullSentence: "He slouched lazily in the soft chair.",
+      },
+      {
+        wordId: "squat",
+        conjugated: "squatted",
+        feelingCn: "双膝深弯把重心稳稳降到靠近地面的位置。",
+        feelingEn: "Controlled deep knee bend holding a strong base.",
+        fullSentence: "She squatted low to lift the box.",
+      },
+      {
+        wordId: "lie",
+        conjugated: "lay",
+        feelingCn: "整个人水平舒展地平躺下来彻底放松。",
+        feelingEn: "Stretched out flat horizontally for total rest.",
+        fullSentence: "He lay flat on the sunny grass.",
+      },
+      {
+        wordId: "hunch",
+        conjugated: "hunched",
+        feelingCn: "肩膀往耳朵缩、上背紧紧拱成一道弯弓。",
+        feelingEn: "Curving tight and small over your desk or from cold.",
+        fullSentence: "She hunched tightly against the chill.",
       },
     ],
   },
@@ -94,6 +129,13 @@ export const POSTURES_THEATERS: MinimalPairGroup[] = [
         conjugated: 'swayed',
         feelingCn: '像海草或听音乐一样左右轻柔摆动身体。',
         fullSentence: 'The playful kid swayed gently to the music.',
+      },
+      {
+        wordId: "duck",
+        conjugated: "ducked",
+        feelingCn: "看见横杆或飞球瞬间猛地矮身压低头躲过去！",
+        feelingEn: "Fast reflexive dip downward to dodge overhead.",
+        fullSentence: "He ducked quickly under the branch.",
       },
     ],
   },
@@ -351,5 +393,227 @@ export const POSTURES_WORDS: WordItem[] = [
     exampleEn: 'The deer leaped effortlessly over the fallen tree trunk.',
     exampleCn: '小鹿轻盈地一跃，越过了倒下的树干。',
     theaterGroupId: 'posture-jump',
+  },
+  {
+    "id": "slouch",
+    "word": "slouch",
+    "phonetic": "/slaʊtʃ/",
+    "pos": "v.",
+    "sceneId": "postures",
+    "meaningCn": "驼背瘫坐；没精打采",
+    "meaningEn": "to sit, stand, or walk with drooping shoulders and a curved lazy back",
+    "nuanceTipCn": "坐着玩手机时不知不觉肩膀耷拉、脊背塌成一条弧线。",
+    "nuanceTipEn": "Drooping shoulders and collapsing the back lazily.",
+    "exampleEn": "Sit up straight and stop slouching over your laptop!",
+    "exampleCn": "坐直一点，别再瘫着驼背凑在电脑前啦！",
+    "collocations": [
+      "slouch in a chair",
+      "don’t slouch",
+      "lazy slouch"
+    ],
+    "spectrumScore": 26,
+    "dimensions": [
+      {
+        "label": "放松度",
+        "value": 88
+      },
+      {
+        "label": "自信气场",
+        "value": 22
+      },
+      {
+        "label": "弯曲度",
+        "value": 75
+      }
+    ],
+    "tags": [
+      "下蹲低姿"
+    ],
+    "theaterGroupId": "posture-low"
+  },
+  {
+    "id": "squat",
+    "word": "squat",
+    "phonetic": "/skwɒt/",
+    "pos": "v.",
+    "sceneId": "postures",
+    "meaningCn": "深蹲；稳蹲",
+    "meaningEn": "to bend both knees deeply and lower your hips close to the ground",
+    "nuanceTipCn": "健身做深蹲或蹲下来给小朋友系鞋带、稳稳把重心压低。",
+    "nuanceTipEn": "Deep two-knee bend lowering hips steadily near the floor.",
+    "exampleEn": "Squat down carefully instead of bending your back to lift the box.",
+    "exampleCn": "搬箱子时要先稳稳蹲下来，别直接弯腰伤背。",
+    "collocations": [
+      "deep squat",
+      "squat down",
+      "hold a squat"
+    ],
+    "spectrumScore": 54,
+    "dimensions": [
+      {
+        "label": "重心降低",
+        "value": 94
+      },
+      {
+        "label": "稳定性",
+        "value": 88
+      },
+      {
+        "label": "体力消耗",
+        "value": 78
+      }
+    ],
+    "tags": [
+      "下蹲低姿"
+    ],
+    "theaterGroupId": "posture-low"
+  },
+  {
+    "id": "lie",
+    "word": "lie",
+    "phonetic": "/laɪ/",
+    "pos": "v.",
+    "sceneId": "postures",
+    "meaningCn": "平躺",
+    "meaningEn": "to rest flat horizontally on a bed, sofa, or sunny patch of grass",
+    "nuanceTipCn": "累了一天整个人横着平摊在沙发或草地上放空休息。",
+    "nuanceTipEn": "Resting completely flat horizontally to recharge.",
+    "exampleEn": "We love to lie on the grass and watch white clouds float by.",
+    "exampleCn": "我们喜欢平躺在草地上看着白云慢慢飘过。",
+    "collocations": [
+      "lie down",
+      "lie flat",
+      "past: lay"
+    ],
+    "spectrumScore": 16,
+    "dimensions": [
+      {
+        "label": "放松度",
+        "value": 99
+      },
+      {
+        "label": "重心降低",
+        "value": 98
+      },
+      {
+        "label": "体力消耗",
+        "value": 5
+      }
+    ],
+    "tags": [
+      "伸展摆动"
+    ],
+    "theaterGroupId": "posture-low"
+  },
+  {
+    "id": "hunch",
+    "word": "hunch",
+    "phonetic": "/hʌntʃ/",
+    "pos": "v.",
+    "sceneId": "postures",
+    "meaningCn": "弓背缩肩",
+    "meaningEn": "to curve your back forward and raise your shoulders tightly around your neck",
+    "nuanceTipCn": "天特别冷缩成一团，或埋头赶作业时紧张地弓着背。",
+    "nuanceTipEn": "Pulling shoulders up tight and rounding the upper back.",
+    "exampleEn": "He hunched over his notebook in the chilly library.",
+    "exampleCn": "在微凉的图书馆里，他缩着肩膀弓背埋头记笔记。",
+    "collocations": [
+      "hunch over",
+      "hunch shoulders",
+      "cold hunch"
+    ],
+    "spectrumScore": 38,
+    "dimensions": [
+      {
+        "label": "弯曲度",
+        "value": 90
+      },
+      {
+        "label": "放松度",
+        "value": 20
+      },
+      {
+        "label": "寒冷反应",
+        "value": 76
+      }
+    ],
+    "tags": [
+      "下蹲低姿"
+    ],
+    "theaterGroupId": "posture-low"
+  },
+  {
+    "id": "duck",
+    "word": "duck",
+    "phonetic": "/dʌk/",
+    "pos": "v.",
+    "sceneId": "postures",
+    "meaningCn": "猛地低头闪避",
+    "meaningEn": "to drop your head or body swiftly downward to dodge something coming at you",
+    "nuanceTipCn": "迎面飞来一个球或要过矮门框时，“嗖！”一下飞快矮身躲开。",
+    "nuanceTipEn": "Quick snap downward to dodge a low beam or flying ball.",
+    "exampleEn": "Duck! That low tree branch is right in front of your face.",
+    "exampleCn": "快低头！前面那根矮树枝正对着你脸呢！",
+    "collocations": [
+      "duck down",
+      "duck your head",
+      "quick duck"
+    ],
+    "spectrumScore": 74,
+    "dimensions": [
+      {
+        "label": "突然爆发",
+        "value": 94
+      },
+      {
+        "label": "速度感",
+        "value": 90
+      },
+      {
+        "label": "重心降低",
+        "value": 84
+      }
+    ],
+    "tags": [
+      "下蹲低姿"
+    ],
+    "theaterGroupId": "posture-jump"
+  },
+  {
+    "id": "balance",
+    "word": "balance",
+    "phonetic": "/ˈbæl.əns/",
+    "pos": "v.",
+    "sceneId": "postures",
+    "meaningCn": "保持平衡",
+    "meaningEn": "to keep your body steady and upright without tipping over left or right",
+    "nuanceTipCn": "像杂技演员走钢丝或单脚站立时左右微晃但稳稳不倒！",
+    "nuanceTipEn": "Staying steadily centered upright without tipping over.",
+    "exampleEn": "She held her arms out wide to balance on the wooden beam.",
+    "exampleCn": "她张开双臂在木头平衡木上稳稳保持平衡。",
+    "collocations": [
+      "keep balance",
+      "lose balance",
+      "balance on one foot"
+    ],
+    "spectrumScore": 62,
+    "dimensions": [
+      {
+        "label": "稳定性",
+        "value": 96
+      },
+      {
+        "label": "控制感",
+        "value": 95
+      },
+      {
+        "label": "专注度",
+        "value": 90
+      }
+    ],
+    "tags": [
+      "伸展摆动"
+    ],
+    "theaterGroupId": "posture-signal"
   },
 ];

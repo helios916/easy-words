@@ -14,6 +14,7 @@ import { CulinaryAnimator } from './CulinaryAnimator';
 import { FlavorAnimator } from './FlavorAnimator';
 import { HomeStyleAnimator } from './HomeStyleAnimator';
 import { LifeTechAnimator } from './LifeTechAnimator';
+import { CORE_EXPANDED_WORD_IDS, CoreExpandedAnimator } from './CoreExpandedAnimator';
 
 interface WordAnimationProps {
   sceneId: ActiveSceneId;
@@ -30,6 +31,17 @@ export const WordAnimation: React.FC<WordAnimationProps> = ({
   paused = false,
   className = '',
 }) => {
+  if (CORE_EXPANDED_WORD_IDS.has(wordId)) {
+    return (
+      <CoreExpandedAnimator
+        wordId={wordId}
+        speed={speed}
+        paused={paused}
+        className={className}
+      />
+    );
+  }
+
   switch (sceneId) {
     case 'walking':
       return <WalkingAnimator wordId={wordId} speed={speed} paused={paused} className={className} />;

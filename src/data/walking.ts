@@ -37,6 +37,13 @@ export const WALKING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '有点不好意思或试探性地侧着身子慢慢蹭进来。',
         fullSentence: 'She sidled into the room.',
       },
+      {
+        wordId: "stumble",
+        conjugated: "stumbled",
+        feelingCn: "踢到障碍物往前猛一倾斜，差点摔个跟头！",
+        feelingEn: "Tripping awkwardly and nearly losing balance.",
+        fullSentence: "He stumbled into the room after tripping.",
+      },
     ],
   },
   {
@@ -86,6 +93,27 @@ export const WALKING_THEATERS: MinimalPairGroup[] = [
         conjugated: 'skipped',
         feelingCn: '开心极了，一路轻快地蹦蹦跳跳向前走。',
         fullSentence: 'He skipped down the street.',
+      },
+      {
+        wordId: "crawl",
+        conjugated: "crawled",
+        feelingCn: "贴近地面手脚并用慢慢向前爬行。",
+        feelingEn: "Moving close to the ground on hands and knees.",
+        fullSentence: "The baby crawled across the soft rug.",
+      },
+      {
+        wordId: "pace",
+        conjugated: "paced",
+        feelingCn: "焦急或思考时在同一小段路上来回折返走。",
+        feelingEn: "Walking nervously back and forth on one line.",
+        fullSentence: "She paced down the quiet hallway.",
+      },
+      {
+        wordId: "trudge",
+        conjugated: "trudged",
+        feelingCn: "筋疲力尽或顶着泥雪，每一步都沉重缓慢。",
+        feelingEn: "Exhausted, heavy steps slogging uphill.",
+        fullSentence: "He trudged slowly through the heavy snow.",
       },
     ],
   },
@@ -459,5 +487,153 @@ export const WALKING_WORDS: WordItem[] = [
     exampleEn: 'The runner sprinted across the finish line.',
     exampleCn: '那名跑者全速冲刺过了终点线。',
     theaterGroupId: 'walk-rush',
+  },
+  {
+    "id": "crawl",
+    "word": "crawl",
+    "phonetic": "/krɔːl/",
+    "pos": "v.",
+    "sceneId": "walking",
+    "meaningCn": "爬行；缓慢蠕动",
+    "meaningEn": "to move forward on hands and knees close to the floor",
+    "nuanceTipCn": "婴儿在地上爬，或大人钻进矮帐篷时手脚并用慢吞吞移动。",
+    "nuanceTipEn": "Moving low on hands and knees like a baby or explorer.",
+    "exampleEn": "The baby learned to crawl across the living room rug.",
+    "exampleCn": "宝宝学会在客厅地毯上向前爬行了。",
+    "collocations": [
+      "crawl on knees",
+      "crawl into bed",
+      "crawl forward"
+    ],
+    "spectrumScore": 12,
+    "dimensions": [
+      {
+        "label": "速度",
+        "value": 15
+      },
+      {
+        "label": "重心降低",
+        "value": 98
+      },
+      {
+        "label": "体力消耗",
+        "value": 55
+      }
+    ],
+    "tags": [
+      "日常"
+    ],
+    "theaterGroupId": "walk-street"
+  },
+  {
+    "id": "stumble",
+    "word": "stumble",
+    "phonetic": "/ˈstʌm.bəl/",
+    "pos": "v.",
+    "sceneId": "walking",
+    "meaningCn": "绊倒；踉跄",
+    "meaningEn": "to trip slightly over something and almost fall forward while walking",
+    "nuanceTipCn": "走路没看路踢到石头或台阶，身子往前一栽差点摔倒。",
+    "nuanceTipEn": "Catching your foot and lurching clumsily mid-step.",
+    "exampleEn": "He stumbled over a loose brick on the dark sidewalk.",
+    "exampleCn": "他在昏暗的人行道上被松动的砖头绊了个踉跄。",
+    "collocations": [
+      "stumble over",
+      "trip and stumble",
+      "stumble forward"
+    ],
+    "spectrumScore": 40,
+    "dimensions": [
+      {
+        "label": "不对称度",
+        "value": 92
+      },
+      {
+        "label": "突然爆发",
+        "value": 78
+      },
+      {
+        "label": "稳定性",
+        "value": 15
+      }
+    ],
+    "tags": [
+      "吃力/情绪"
+    ],
+    "theaterGroupId": "walk-enter"
+  },
+  {
+    "id": "pace",
+    "word": "pace",
+    "phonetic": "/peɪs/",
+    "pos": "v.",
+    "sceneId": "walking",
+    "meaningCn": "来回踱步",
+    "meaningEn": "to walk back and forth repeatedly in a small area when nervous or thinking",
+    "nuanceTipCn": "等面试结果或打电话想事情时，焦虑地在原地转来转去走。",
+    "nuanceTipEn": "Walking back and forth anxiously along the same short line.",
+    "exampleEn": "She paced across the hallway while waiting for the exam score.",
+    "exampleCn": "她在走廊里来回踱步，焦急地等考试成绩。",
+    "collocations": [
+      "pace back and forth",
+      "pace nervously",
+      "pace the floor"
+    ],
+    "spectrumScore": 46,
+    "dimensions": [
+      {
+        "label": "情绪色彩",
+        "value": 82
+      },
+      {
+        "label": "随意度",
+        "value": 40
+      },
+      {
+        "label": "速度",
+        "value": 48
+      }
+    ],
+    "tags": [
+      "吃力/情绪"
+    ],
+    "theaterGroupId": "walk-street"
+  },
+  {
+    "id": "trudge",
+    "word": "trudge",
+    "phonetic": "/trʌdʒ/",
+    "pos": "v.",
+    "sceneId": "walking",
+    "meaningCn": "艰难跋涉；沉重拖走",
+    "meaningEn": "to walk slowly with heavy, exhausted steps through snow, mud, or fatigue",
+    "nuanceTipCn": "顶着风雪或累极了时，每迈一步都像腿上绑着铅块一样沉重。",
+    "nuanceTipEn": "Heavy, exhausting steps slogging through snow or mud.",
+    "exampleEn": "We trudged home uphill through ankle-deep wet snow.",
+    "exampleCn": "我们顶着没过脚踝的湿雪，沉重地一步步走上坡回家。",
+    "collocations": [
+      "trudge through snow",
+      "trudge home",
+      "weary trudge"
+    ],
+    "spectrumScore": 24,
+    "dimensions": [
+      {
+        "label": "速度",
+        "value": 22
+      },
+      {
+        "label": "体力消耗",
+        "value": 95
+      },
+      {
+        "label": "抬脚高度",
+        "value": 20
+      }
+    ],
+    "tags": [
+      "吃力/情绪"
+    ],
+    "theaterGroupId": "walk-street"
   },
 ];

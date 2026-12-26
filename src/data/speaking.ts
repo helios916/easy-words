@@ -25,6 +25,13 @@ export const SPEAKING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '紧张或结巴了，开头那个音反复卡壳说不出来！',
         fullSentence: 'Ben stuttered nervously when giving the answer.',
       },
+      {
+        wordId: "murmur",
+        conjugated: "murmured",
+        feelingCn: "轻柔连贯、像小溪一样低低的说话声。",
+        feelingEn: "Soft, gentle low speech—calm and pleasant.",
+        fullSentence: "She murmured a gentle thank-you.",
+      },
     ],
   },
   {
@@ -57,6 +64,27 @@ export const SPEAKING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '意见不合，互不相让地争吵了起来！',
         fullSentence: 'The two neighbors argued loudly over the fence.',
       },
+      {
+        wordId: "blurt",
+        conjugated: "blurted out",
+        feelingCn: "没经过大脑刹不住车，一下脱口说漏嘴！",
+        feelingEn: "Bursting a secret out suddenly before thinking.",
+        fullSentence: "He blurted out the secret surprise.",
+      },
+      {
+        wordId: "praise",
+        conjugated: "praised",
+        feelingCn: "满脸笑意送上亮晶晶的星星夸奖！",
+        feelingEn: "Warm, encouraging words celebrating effort.",
+        fullSentence: "The coach praised the hardworking team.",
+      },
+      {
+        wordId: "interrupt",
+        conjugated: "interrupted",
+        feelingCn: "对方话没说完，一个新气泡直接抢在前面插进来。",
+        feelingEn: "Cutting in boldly mid-sentence before they finish.",
+        fullSentence: "Sorry, he interrupted mid-sentence.",
+      },
     ],
   },
   {
@@ -82,6 +110,20 @@ export const SPEAKING_THEATERS: MinimalPairGroup[] = [
         conjugated: 'yelled',
         feelingCn: '情绪瞬间爆发、嗓门拉到最大地嘶吼或大叫！',
         fullSentence: 'The coach yelled from the sideline.',
+      },
+      {
+        wordId: "scold",
+        conjugated: "scolded",
+        feelingCn: "板着脸语气严厉地指出错误一顿训斥。",
+        feelingEn: "Firm, angry words calling out a mistake.",
+        fullSentence: "Mom scolded him for the messy wall.",
+      },
+      {
+        wordId: "boast",
+        conjugated: "boasted",
+        feelingCn: "得意洋洋举起大喇叭一个劲儿炫耀自己！",
+        feelingEn: "Talking loudly and proudly to show off wins.",
+        fullSentence: "He boasted loudly about winning.",
       },
     ],
   },
@@ -297,5 +339,227 @@ export const SPEAKING_WORDS: WordItem[] = [
     exampleEn: 'Wait for me! she yelled as the elevator doors started closing.',
     exampleCn: '“等等我！”电梯门开始关上时她大叫了一声。',
     theaterGroupId: 'speak-loud',
+  },
+  {
+    "id": "murmur",
+    "word": "murmur",
+    "phonetic": "/ˈmɜːr.mər/",
+    "pos": "v.",
+    "sceneId": "speaking",
+    "meaningCn": "轻声低语；喃喃",
+    "meaningEn": "to speak in a very soft, low, continuous gentle voice",
+    "nuanceTipCn": "比 mumble（含糊不清）更温柔悦耳，比如在图书馆里轻声说谢谢。",
+    "nuanceTipEn": "Soft, low, gentle voice flowing quietly like a brook.",
+    "exampleEn": "She murmured a quiet thank-you while everyone was sleeping.",
+    "exampleCn": "趁大家都睡着，她轻声低语道了句谢谢。",
+    "collocations": [
+      "murmur softly",
+      "low murmur",
+      "gentle murmur"
+    ],
+    "spectrumScore": 22,
+    "dimensions": [
+      {
+        "label": "音量大小",
+        "value": 22
+      },
+      {
+        "label": "柔和度",
+        "value": 94
+      },
+      {
+        "label": "友好温度",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "轻声/卡壳"
+    ],
+    "theaterGroupId": "speak-soft"
+  },
+  {
+    "id": "blurt",
+    "word": "blurt",
+    "phonetic": "/blɜːrt/",
+    "pos": "v.",
+    "sceneId": "speaking",
+    "meaningCn": "脱口而出；说漏嘴",
+    "meaningEn": "to say something suddenly without thinking first—often a secret!",
+    "nuanceTipCn": "忍了半天一着急“啊！”一下把惊喜派对说漏嘴了。",
+    "nuanceTipEn": "Accidentally blurting a secret out before thinking.",
+    "exampleEn": "Leo blurted out the surprise party plan before dinner.",
+    "exampleCn": "利奥晚饭前没忍住，一下把惊喜派对说漏嘴了！",
+    "collocations": [
+      "blurt out a secret",
+      "without thinking",
+      "accidentally blurt"
+    ],
+    "spectrumScore": 74,
+    "dimensions": [
+      {
+        "label": "突然爆发",
+        "value": 96
+      },
+      {
+        "label": "控制感",
+        "value": 12
+      },
+      {
+        "label": "情绪爆发",
+        "value": 82
+      }
+    ],
+    "tags": [
+      "日常对话"
+    ],
+    "theaterGroupId": "speak-social"
+  },
+  {
+    "id": "scold",
+    "word": "scold",
+    "phonetic": "/skoʊld/",
+    "pos": "v.",
+    "sceneId": "speaking",
+    "meaningCn": "责骂；严厉训斥",
+    "meaningEn": "to speak angrily and firmly to someone because they did something wrong",
+    "nuanceTipCn": "家长老师板着脸把犯错的小朋友严厉教育一顿。",
+    "nuanceTipEn": "Angry, firm lecture correcting someone’s mistake.",
+    "exampleEn": "Mom scolded him gently for drawing on the living room wall.",
+    "exampleCn": "妈妈因为他往客厅墙上画画而严厉批评了他。",
+    "collocations": [
+      "scold someone",
+      "harsh scold",
+      "get scolded"
+    ],
+    "spectrumScore": 78,
+    "dimensions": [
+      {
+        "label": "情绪冲突",
+        "value": 86
+      },
+      {
+        "label": "音量大小",
+        "value": 76
+      },
+      {
+        "label": "友好温度",
+        "value": 12
+      }
+    ],
+    "tags": [
+      "大声情绪"
+    ],
+    "theaterGroupId": "speak-loud"
+  },
+  {
+    "id": "praise",
+    "word": "praise",
+    "phonetic": "/preɪz/",
+    "pos": "v.",
+    "sceneId": "speaking",
+    "meaningCn": "夸奖；赞扬",
+    "meaningEn": "to express warm admiration and approval for a great job or kindness",
+    "nuanceTipCn": "看到孩子主动收拾玩具，开心竖大拇指夸一句“做得真棒！”。",
+    "nuanceTipEn": "Warm words cheering someone’s effort or great job.",
+    "exampleEn": "The coach praised the whole team for never giving up.",
+    "exampleCn": "教练表扬了全队坚持到底、从不放弃。",
+    "collocations": [
+      "praise warmly",
+      "full of praise",
+      "high praise"
+    ],
+    "spectrumScore": 60,
+    "dimensions": [
+      {
+        "label": "开心正能量",
+        "value": 98
+      },
+      {
+        "label": "友好温度",
+        "value": 96
+      },
+      {
+        "label": "气氛感染",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "日常对话"
+    ],
+    "theaterGroupId": "speak-social"
+  },
+  {
+    "id": "interrupt",
+    "word": "interrupt",
+    "phonetic": "/ˌɪn.təˈrʌpt/",
+    "pos": "v.",
+    "sceneId": "speaking",
+    "meaningCn": "打断（插嘴）",
+    "meaningEn": "to start speaking before the other person has finished their sentence",
+    "nuanceTipCn": "对方话说一半突然抢过去插嘴，对话气泡直接压在前面！",
+    "nuanceTipEn": "Jumping straight in before someone finishes talking.",
+    "exampleEn": "Sorry to interrupt, but the meeting starts in two minutes.",
+    "exampleCn": "不好意思打断一下，会议两分钟后就要开始了。",
+    "collocations": [
+      "sorry to interrupt",
+      "interrupt someone",
+      "don’t interrupt"
+    ],
+    "spectrumScore": 64,
+    "dimensions": [
+      {
+        "label": "互动来回",
+        "value": 90
+      },
+      {
+        "label": "突然度",
+        "value": 85
+      },
+      {
+        "label": "情绪冲突",
+        "value": 52
+      }
+    ],
+    "tags": [
+      "日常对话"
+    ],
+    "theaterGroupId": "speak-social"
+  },
+  {
+    "id": "boast",
+    "word": "boast",
+    "phonetic": "/boʊst/",
+    "pos": "v.",
+    "sceneId": "speaking",
+    "meaningCn": "吹嘘；炫耀",
+    "meaningEn": "to talk with excessive pride about your own achievements or things",
+    "nuanceTipCn": "带着大喇叭得意洋洋地夸自己有多厉害，常含略微调侃或贬义。",
+    "nuanceTipEn": "Bragging loudly and proudly about your own big wins.",
+    "exampleEn": "He loves to boast about winning the chess game in five moves.",
+    "exampleCn": "他总爱炫耀自己五步棋就赢了那盘国际象棋。",
+    "collocations": [
+      "boast about",
+      "loud boast",
+      "stop boasting"
+    ],
+    "spectrumScore": 76,
+    "dimensions": [
+      {
+        "label": "自信气场",
+        "value": 92
+      },
+      {
+        "label": "音量大小",
+        "value": 78
+      },
+      {
+        "label": "戏剧情绪",
+        "value": 85
+      }
+    ],
+    "tags": [
+      "大声情绪"
+    ],
+    "theaterGroupId": "speak-loud"
   },
 ];

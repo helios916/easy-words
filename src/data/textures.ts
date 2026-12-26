@@ -43,6 +43,20 @@ export const TEXTURES_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Over-soaked and limp — lost all its crunch!',
         fullSentence: 'When cereal sits in milk too long, it turns wet and soggy.',
       },
+      {
+        wordId: "stale",
+        conjugated: "stale bread",
+        feelingCn: "放久变干硬、失去新鲜松软的面包。",
+        feelingEn: "Dry, rock-hard bread that sat out too long.",
+        fullSentence: "Skip the stale bread and grab a fresh roll.",
+      },
+      {
+        wordId: "crumbly",
+        conjugated: "crumbly shortbread",
+        feelingCn: "松散干爽，一掰就掉满细碎饼干渣。",
+        feelingEn: "Breaks easily into small, buttery dry crumbs.",
+        fullSentence: "I love the buttery snap of crumbly shortbread.",
+      },
     ],
   },
   {
@@ -87,6 +101,13 @@ export const TEXTURES_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Too oily and heavy — leaves shine on your fingers.',
         fullSentence: 'Nobody finished the fries because they felt way too greasy.',
       },
+      {
+        wordId: "mushy",
+        conjugated: "mushy peas",
+        feelingCn: "一按就塌、软烂到失去原本形状的糊状感。",
+        feelingEn: "Overly soft and pulpy, losing all firmness.",
+        fullSentence: "Boil it less so you don’t end up with mushy peas.",
+      },
     ],
   },
   {
@@ -123,6 +144,27 @@ export const TEXTURES_THEATERS: MinimalPairGroup[] = [
         feelingCn: '辣椒和香料感扑面而来，嘴巴热辣辣冒汗！',
         feelingEn: 'Hot and peppery with a warming chili kick.',
         fullSentence: 'The chili noodles tasted fiery and spicy to everyone at the table.',
+      },
+      {
+        wordId: "fizzy",
+        conjugated: "fizzy soda",
+        feelingCn: "无数小气泡不断往上冒，入口嘶嘶跳动！",
+        feelingEn: "Lively bubbles popping and tingling on your tongue.",
+        fullSentence: "Nothing beats an ice-cold fizzy soda in summer.",
+      },
+      {
+        wordId: "bitter",
+        conjugated: "bitter dark chocolate",
+        feelingCn: "不带甜味、像黑巧或浓咖那样清醒锐利的苦味。",
+        feelingEn: "Sharp, unsweetened bite of 90% dark cacao.",
+        fullSentence: "Some people enjoy the sharp bite of bitter dark chocolate.",
+      },
+      {
+        wordId: "sour",
+        conjugated: "sour lemon",
+        feelingCn: "酸到让人瞬间眯眼皱脸的强烈柠檬酸味！",
+        feelingEn: "Sharp, puckering acidity straight from a lemon.",
+        fullSentence: "The kid made a funny face after tasting sour lemon.",
       },
     ],
   },
@@ -436,5 +478,227 @@ export const TEXTURES_WORDS: WordItem[] = [
     exampleEn: 'Careful — that red curry looks mild, but it is surprisingly spicy!',
     exampleCn: '小心——那份红咖喱看着挺温和，其实出乎意料地辣！',
     theaterGroupId: 'tex-taste',
+  },
+  {
+    "id": "stale",
+    "word": "stale",
+    "phonetic": "/steɪl/",
+    "pos": "adj.",
+    "sceneId": "textures",
+    "meaningCn": "不新鲜的；干硬的",
+    "meaningEn": "no longer fresh; hard, dry, or flat from sitting out too long",
+    "nuanceTipCn": "面包放久变硬咬不动、薯片受潮不脆了，都可以用 stale。",
+    "nuanceTipEn": "Old bread or snacks that turned rock-hard or lost freshness.",
+    "exampleEn": "This baguette has gone stale—we can use it for toast crumbs.",
+    "exampleCn": "这根法棍放硬不新鲜了，正好打成面包糠。",
+    "collocations": [
+      "stale bread",
+      "go stale",
+      "stale chips"
+    ],
+    "spectrumScore": 38,
+    "dimensions": [
+      {
+        "label": "酥脆硬度",
+        "value": 88
+      },
+      {
+        "label": "湿润顺滑",
+        "value": 10
+      },
+      {
+        "label": "愉悦满足",
+        "value": 15
+      }
+    ],
+    "tags": [
+      "酥脆嚼劲"
+    ],
+    "theaterGroupId": "tex-crisp"
+  },
+  {
+    "id": "mushy",
+    "word": "mushy",
+    "phonetic": "/ˈmʊʃ.i/",
+    "pos": "adj.",
+    "sceneId": "textures",
+    "meaningCn": "软烂糊状的",
+    "meaningEn": "overly soft and pulpy, having lost its firm shape",
+    "nuanceTipCn": "常含贬义：比如菜煮过头烂成糊、香蕉熟过头软塌塌。",
+    "nuanceTipEn": "Too soft and pulpy—often from overcooking veggies or rice.",
+    "exampleEn": "If you boil peas too long, they turn soft and mushy.",
+    "exampleCn": "豌豆煮太久就会变得软烂发糊。",
+    "collocations": [
+      "mushy peas",
+      "mushy banana",
+      "turn mushy"
+    ],
+    "spectrumScore": 18,
+    "dimensions": [
+      {
+        "label": "湿润顺滑",
+        "value": 88
+      },
+      {
+        "label": "软糯质感",
+        "value": 95
+      },
+      {
+        "label": "酥脆硬度",
+        "value": 5
+      }
+    ],
+    "tags": [
+      "软嫩顺滑"
+    ],
+    "theaterGroupId": "tex-rich"
+  },
+  {
+    "id": "crumbly",
+    "word": "crumbly",
+    "phonetic": "/ˈkrʌm.bli/",
+    "pos": "adj.",
+    "sceneId": "textures",
+    "meaningCn": "易掉渣碎的",
+    "meaningEn": "breaking easily into lots of tiny dry crumbs when touched or bitten",
+    "nuanceTipCn": "和 flaky（一层层起酥）不同，crumbly 是干燥松散、一捏碎成渣。",
+    "nuanceTipEn": "Breaks into tiny dry crumbs rather than airy flaky layers.",
+    "exampleEn": "The shortbread cookie is rich, buttery, and wonderfully crumbly.",
+    "exampleCn": "这块黄油曲奇香浓酥松，轻轻一咬直掉渣。",
+    "collocations": [
+      "crumbly cookie",
+      "crumbly cheese",
+      "fall into crumbs"
+    ],
+    "spectrumScore": 72,
+    "dimensions": [
+      {
+        "label": "酥脆度",
+        "value": 75
+      },
+      {
+        "label": "颗粒感",
+        "value": 88
+      },
+      {
+        "label": "软糯质感",
+        "value": 25
+      }
+    ],
+    "tags": [
+      "酥脆嚼劲"
+    ],
+    "theaterGroupId": "tex-crisp"
+  },
+  {
+    "id": "fizzy",
+    "word": "fizzy",
+    "phonetic": "/ˈfɪz.i/",
+    "pos": "adj.",
+    "sceneId": "textures",
+    "meaningCn": "冒气泡的；嘶嘶作响的",
+    "meaningEn": "full of lively tiny gas bubbles that pop and tingle on the tongue",
+    "nuanceTipCn": "描述汽水、气泡水或香槟入口那一阵跳跃的微小气泡感。",
+    "nuanceTipEn": "Packed with lively popping bubbles that tingle on your tongue.",
+    "exampleEn": "I love an ice-cold fizzy soda on a sunny afternoon.",
+    "exampleCn": "大太阳午后来一杯冒着小气泡的冰汽水太爽了。",
+    "collocations": [
+      "fizzy drink",
+      "fizzy bubbles",
+      "sparkling and fizzy"
+    ],
+    "spectrumScore": 80,
+    "dimensions": [
+      {
+        "label": "气泡跳动",
+        "value": 98
+      },
+      {
+        "label": "清爽度",
+        "value": 92
+      },
+      {
+        "label": "爆发瞬间",
+        "value": 75
+      }
+    ],
+    "tags": [
+      "味道风味"
+    ],
+    "theaterGroupId": "tex-taste"
+  },
+  {
+    "id": "bitter",
+    "word": "bitter",
+    "phonetic": "/ˈbɪt.ər/",
+    "pos": "adj.",
+    "sceneId": "textures",
+    "meaningCn": "苦涩的",
+    "meaningEn": "having a sharp, unsweet taste like dark cocoa or strong espresso",
+    "nuanceTipCn": "不加糖的黑巧、浓浓缩或苦瓜那种醒神微涩的味觉。",
+    "nuanceTipEn": "Sharp, intense, unsweet flavor like 90% dark chocolate.",
+    "exampleEn": "This ninety-percent dark chocolate is pleasantly bitter.",
+    "exampleCn": "这块 90% 黑巧克力带着令人回甘的微苦。",
+    "collocations": [
+      "bitter coffee",
+      "dark and bitter",
+      "bitter taste"
+    ],
+    "spectrumScore": 66,
+    "dimensions": [
+      {
+        "label": "风味刺激",
+        "value": 88
+      },
+      {
+        "label": "甜度",
+        "value": 10
+      },
+      {
+        "label": "鲜香厚度",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "味道风味"
+    ],
+    "theaterGroupId": "tex-taste"
+  },
+  {
+    "id": "sour",
+    "word": "sour",
+    "phonetic": "/saʊər/",
+    "pos": "adj.",
+    "sceneId": "textures",
+    "meaningCn": "酸得皱眉的",
+    "meaningEn": "having a sharp, biting acidic taste like straight lemon juice",
+    "nuanceTipCn": "比 tangy（酸爽开胃）更猛烈，直接咬柠檬那种酸到眯眼的感觉！",
+    "nuanceTipEn": "Sharp biting acidity strong enough to make you pucker up.",
+    "exampleEn": "One lick of the raw lemon made the baby pull a sour face.",
+    "exampleCn": "宝宝舔了一口生柠檬，瞬间酸得眯眼皱鼻子。",
+    "collocations": [
+      "sour lemon",
+      "sour candy",
+      "turn sour"
+    ],
+    "spectrumScore": 78,
+    "dimensions": [
+      {
+        "label": "酸爽明亮",
+        "value": 98
+      },
+      {
+        "label": "风味刺激",
+        "value": 92
+      },
+      {
+        "label": "甜度",
+        "value": 12
+      }
+    ],
+    "tags": [
+      "味道风味"
+    ],
+    "theaterGroupId": "tex-taste"
   },
 ];

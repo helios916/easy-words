@@ -50,6 +50,13 @@ export const SAUCES_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Flavor bath used to soak raw meat before cooking.',
         fullSentence: 'The chef soaked the chicken in an herbal marinade.',
       },
+      {
+        wordId: "syrup",
+        conjugated: "warm maple syrup",
+        feelingCn: "丝滑琥珀色、淋在松饼上闪闪发光的甜糖浆！",
+        feelingEn: "Glossy golden maple syrup poured slowly over pancakes.",
+        fullSentence: "The chef drizzled warm maple syrup over the pancakes.",
+      },
     ],
   },
   {
@@ -94,6 +101,13 @@ export const SAUCES_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Chunky sweet-sour chopped pickle condiment.',
         fullSentence: 'On her hot dog, Maya spooned crunchy pickle relish for extra flavor.',
       },
+      {
+        wordId: "bbq-sauce",
+        conjugated: "smoky BBQ sauce",
+        feelingCn: "浓稠微甜、充满炭烤烟熏香气的烧烤酱。",
+        feelingEn: "Thick, smoky, sweet-and-tangy barbecue glaze.",
+        fullSentence: "On her burger, Maya brushed smoky BBQ sauce for extra flavor.",
+      },
     ],
   },
   {
@@ -137,6 +151,34 @@ export const SAUCES_THEATERS: MinimalPairGroup[] = [
         feelingCn: '热油泼出红亮香气的中式辣椒油，拌面点睛之笔！',
         feelingEn: 'Fiery red aromatic infused chili oil.',
         fullSentence: 'Tonight’s noodles taste amazing thanks to the crispy chili oil on top.',
+      },
+      {
+        wordId: "soy-sauce",
+        conjugated: "salty soy sauce",
+        feelingCn: "咸鲜清亮、一滴提鲜的深褐色酱油。",
+        feelingEn: "Classic salty dark soy sauce for dipping and stir-fries.",
+        fullSentence: "Tonight’s dumplings taste amazing thanks to the salty soy sauce on top.",
+      },
+      {
+        wordId: "hot-sauce",
+        conjugated: "fiery hot sauce",
+        feelingCn: "甩几滴就酸辣过瘾的红瓶辣汁！",
+        feelingEn: "Fiery vinegary chili drops shaken right onto the dish.",
+        fullSentence: "Tonight’s tacos taste amazing thanks to the fiery hot sauce on top.",
+      },
+      {
+        wordId: "guacamole",
+        conjugated: "fresh guacamole",
+        feelingCn: "绵密翠绿、自带青柠清香的墨西哥牛油果酱！",
+        feelingEn: "Creamy-chunky mashed avocado dip with zesty lime.",
+        fullSentence: "Tonight’s chips taste amazing thanks to the fresh guacamole on top.",
+      },
+      {
+        wordId: "hummus",
+        conjugated: "olive-oil hummus",
+        feelingCn: "细腻坚果香、淋着橄榄油的中东鹰嘴豆泥。",
+        feelingEn: "Smooth chickpea and tahini spread topped with olive oil.",
+        fullSentence: "Tonight’s pita tastes amazing thanks to the olive-oil hummus on top.",
       },
     ],
   },
@@ -494,5 +536,227 @@ export const SAUCES_WORDS: WordItem[] = [
     exampleEn: 'A spoonful of crispy chili oil turns plain noodles into a feast.',
     exampleCn: '一勺香脆红油就能让一碗白面条瞬间香气四溢。',
     theaterGroupId: 'sauce-global',
+  },
+  {
+    "id": "soy-sauce",
+    "word": "soy sauce",
+    "phonetic": "/ˈsɔɪ sɔːs/",
+    "pos": "n.",
+    "sceneId": "sauces",
+    "meaningCn": "酱油",
+    "meaningEn": "a salty dark brown fermented liquid used in Asian cooking and dipping",
+    "nuanceTipCn": "咸鲜提味的灵魂底料，点蘸寿司饺子或炒菜上色都离不开。",
+    "nuanceTipEn": "Salty, savory umami liquid essential for sushi dipping and stir-fries.",
+    "exampleEn": "Dip the sushi lightly in soy sauce before eating.",
+    "exampleCn": "吃寿司前轻轻蘸一点酱油。",
+    "collocations": [
+      "light soy sauce",
+      "dark soy sauce",
+      "dip in soy sauce"
+    ],
+    "spectrumScore": 48,
+    "dimensions": [
+      {
+        "label": "咸香风味",
+        "value": 95
+      },
+      {
+        "label": "通用程度",
+        "value": 92
+      },
+      {
+        "label": "浓稠度",
+        "value": 15
+      }
+    ],
+    "tags": [
+      "异国风味"
+    ],
+    "theaterGroupId": "sauce-global"
+  },
+  {
+    "id": "hot-sauce",
+    "word": "hot sauce",
+    "phonetic": "/ˈhɒt sɔːs/",
+    "pos": "n.",
+    "sceneId": "sauces",
+    "meaningCn": "辣椒酱；辣汁",
+    "meaningEn": "a thin, fiery liquid condiment made from chili peppers and vinegar",
+    "nuanceTipCn": "通常指装在细玻璃瓶里的酸辣汁（如 Tabasco），甩几滴瞬间提辣！",
+    "nuanceTipEn": "Vinegar-bright fiery liquid shaken a few drops at a time.",
+    "exampleEn": "He shook a few drops of hot sauce onto his tacos.",
+    "exampleCn": "他往塔可上甩了几滴辣汁。",
+    "collocations": [
+      "shake hot sauce",
+      "spicy hot sauce",
+      "drops of hot sauce"
+    ],
+    "spectrumScore": 94,
+    "dimensions": [
+      {
+        "label": "热辣度",
+        "value": 95
+      },
+      {
+        "label": "酸辣刺激",
+        "value": 90
+      },
+      {
+        "label": "浓稠度",
+        "value": 20
+      }
+    ],
+    "tags": [
+      "异国风味"
+    ],
+    "theaterGroupId": "sauce-global"
+  },
+  {
+    "id": "bbq-sauce",
+    "word": "BBQ sauce",
+    "phonetic": "/ˌbiː.biːˈkjuː sɔːs/",
+    "pos": "n.",
+    "sceneId": "sauces",
+    "meaningCn": "烧烤酱",
+    "meaningEn": "a thick, smoky, sweet-and-tangy dark sauce brushed on grilled meat",
+    "nuanceTipCn": "浓稠带烟熏甜香，常用来刷烤肋排、汉堡或做炸鸡蘸酱。",
+    "nuanceTipEn": "Thick, smoky, sweet-tangy glaze ideal for ribs and burgers.",
+    "exampleEn": "Brush smoky BBQ sauce over the ribs during the last ten minutes.",
+    "exampleCn": "最后十分钟给排骨刷上烟熏烧烤酱。",
+    "collocations": [
+      "smoky BBQ sauce",
+      "brush BBQ sauce",
+      "honey BBQ"
+    ],
+    "spectrumScore": 74,
+    "dimensions": [
+      {
+        "label": "浓稠度",
+        "value": 85
+      },
+      {
+        "label": "甜度",
+        "value": 75
+      },
+      {
+        "label": "鲜香肉味",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "经典汉堡酱"
+    ],
+    "theaterGroupId": "sauce-burger"
+  },
+  {
+    "id": "guacamole",
+    "word": "guacamole",
+    "phonetic": "/ˌɡwɑː.kəˈmoʊ.li/",
+    "pos": "n.",
+    "sceneId": "sauces",
+    "meaningCn": "牛油果酱",
+    "meaningEn": "a creamy green Mexican dip made from mashed avocado, lime, and salt",
+    "nuanceTipCn": "以牛油果泥为基底，拌入青柠汁、番茄丁和洋葱，绵密清爽。",
+    "nuanceTipEn": "Chunky green avocado dip brightened with fresh lime juice.",
+    "exampleEn": "Scoop up the fresh guacamole with a warm tortilla chip.",
+    "exampleCn": "用温热的玉米片舀起新鲜牛油果酱。",
+    "collocations": [
+      "fresh guacamole",
+      "chips and guacamole",
+      "extra guacamole"
+    ],
+    "spectrumScore": 58,
+    "dimensions": [
+      {
+        "label": "浓稠度",
+        "value": 82
+      },
+      {
+        "label": "清爽度",
+        "value": 80
+      },
+      {
+        "label": "蘸酱适配",
+        "value": 95
+      }
+    ],
+    "tags": [
+      "异国风味"
+    ],
+    "theaterGroupId": "sauce-global"
+  },
+  {
+    "id": "hummus",
+    "word": "hummus",
+    "phonetic": "/ˈhʊm.əs/",
+    "pos": "n.",
+    "sceneId": "sauces",
+    "meaningCn": "鹰嘴豆泥",
+    "meaningEn": "a smooth Middle Eastern dip made from chickpeas, tahini, lemon, and olive oil",
+    "nuanceTipCn": "营养丰富的中东蘸酱，常见表面淋一圈橄榄油配皮塔饼蘸吃。",
+    "nuanceTipEn": "Velvety chickpea-and-sesame dip finished with olive oil.",
+    "exampleEn": "We dipped warm pita bread into the olive-oil hummus.",
+    "exampleCn": "我们用温热的皮塔饼蘸着橄榄油鹰嘴豆泥吃。",
+    "collocations": [
+      "classic hummus",
+      "pita and hummus",
+      "drizzle with olive oil"
+    ],
+    "spectrumScore": 44,
+    "dimensions": [
+      {
+        "label": "浓稠度",
+        "value": 80
+      },
+      {
+        "label": "香草坚果香",
+        "value": 78
+      },
+      {
+        "label": "蘸酱适配",
+        "value": 92
+      }
+    ],
+    "tags": [
+      "异国风味"
+    ],
+    "theaterGroupId": "sauce-global"
+  },
+  {
+    "id": "syrup",
+    "word": "syrup",
+    "phonetic": "/ˈsɪr.əp/",
+    "pos": "n.",
+    "sceneId": "sauces",
+    "meaningCn": "糖浆；枫糖浆",
+    "meaningEn": "a thick, sweet pouring liquid such as maple syrup for pancakes",
+    "nuanceTipCn": "最常见于早餐松饼与华夫饼上的琥珀色枫糖浆，或饮料里的风味糖浆。",
+    "nuanceTipEn": "Thick, glossy sweet liquid poured in a slow ribbon over pancakes.",
+    "exampleEn": "Warm maple syrup streamed down the stack of pancakes.",
+    "exampleCn": "温热的枫糖浆顺着松饼塔缓缓流下来。",
+    "collocations": [
+      "maple syrup",
+      "pour syrup",
+      "pancakes and syrup"
+    ],
+    "spectrumScore": 64,
+    "dimensions": [
+      {
+        "label": "甜度",
+        "value": 98
+      },
+      {
+        "label": "浓稠度",
+        "value": 86
+      },
+      {
+        "label": "光泽黏度",
+        "value": 92
+      }
+    ],
+    "tags": [
+      "经典汉堡酱"
+    ],
+    "theaterGroupId": "sauce-role"
   },
 ];

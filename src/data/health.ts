@@ -50,6 +50,13 @@ export const HEALTH_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Completely losing feeling — frozen or asleep.',
         fullSentence: 'I told the doctor that my fingers started to feel numb in the snow.',
       },
+      {
+        wordId: "cramp",
+        conjugated: "cramping",
+        feelingCn: "肌肉突然死死拧紧抽搐的剧烈疼痛。",
+        feelingEn: "Sudden tight, knotting spasm in a muscle.",
+        fullSentence: "He stopped running because his calf started cramping.",
+      },
     ],
   },
   {
@@ -101,6 +108,13 @@ export const HEALTH_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Sudden involuntary "hic!" jumps in your chest.',
         fullSentence: 'After eating too fast, Leo began to hiccup nonstop.',
       },
+      {
+        wordId: "nausea",
+        conjugated: "nausea",
+        feelingCn: "胃里一阵阵翻涌发沉、很不舒服的想吐感。",
+        feelingEn: "Uneasy, churning queasiness inside the stomach.",
+        fullSentence: "The bumpy boat ride left her feeling mild nausea.",
+      },
     ],
   },
   {
@@ -123,6 +137,20 @@ export const HEALTH_THEATERS: MinimalPairGroup[] = [
         feelingCn: '明显鼓起来肿成大包子，比平时粗了一圈！',
         feelingEn: 'Puffing up noticeably larger than normal.',
         fullSentence: 'After twisting it, his ankle started to swell up by evening.',
+      },
+      {
+        wordId: "rash",
+        conjugated: "a rash",
+        feelingCn: "皮肤上成片冒出来的小红点或过敏红斑。",
+        feelingEn: "Patch of red, irritated, itchy bumps on the skin.",
+        fullSentence: "The doctor checked a rash along his arm.",
+      },
+      {
+        wordId: "sprain",
+        conjugated: "sprained",
+        feelingCn: "关节猛然扭了一下，很快红肿发痛走不动路。",
+        feelingEn: "Painful joint twist that quickly swells up.",
+        fullSentence: "She iced her ankle after she sprained it on the stairs.",
       },
     ],
   },
@@ -436,5 +464,153 @@ export const HEALTH_WORDS: WordItem[] = [
     exampleEn: 'After hitting his thumb with the hammer, it throbbed with every heartbeat.',
     exampleCn: '大拇指被锤子砸到后，跟着每次心跳一跳一跳地疼。',
     theaterGroupId: 'health-pain',
+  },
+  {
+    "id": "cramp",
+    "word": "cramp",
+    "phonetic": "/kræmp/",
+    "pos": "n./v.",
+    "sceneId": "health",
+    "meaningCn": "抽筋；绞痛",
+    "meaningEn": "a sudden, tight, painful squeezing muscle spasm in the leg or stomach",
+    "nuanceTipCn": "跑步游泳时小腿突然绷紧痉挛，或吃坏肚子时一阵阵拧着痛。",
+    "nuanceTipEn": "Sudden tight knotting pain in a leg muscle or stomach.",
+    "exampleEn": "He stopped swimming because of a painful calf cramp.",
+    "exampleCn": "他因为小腿突然抽筋不得不停下来休息。",
+    "collocations": [
+      "leg cramp",
+      "stomach cramp",
+      "muscle cramp"
+    ],
+    "spectrumScore": 82,
+    "dimensions": [
+      {
+        "label": "痛感锐度",
+        "value": 90
+      },
+      {
+        "label": "突发程度",
+        "value": 92
+      },
+      {
+        "label": "深层酸胀",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "痛感麻痒"
+    ],
+    "theaterGroupId": "health-pain"
+  },
+  {
+    "id": "nausea",
+    "word": "nausea",
+    "phonetic": "/ˈnɔː.zi.ə/",
+    "pos": "n.",
+    "sceneId": "health",
+    "meaningCn": "恶心；反胃想吐",
+    "meaningEn": "an uneasy, swirling sick feeling in the stomach that makes you want to throw up",
+    "nuanceTipCn": "晕车、吃油腻或吃坏东西时胃里翻江倒海想吐的难受感觉。",
+    "nuanceTipEn": "Queasy, unsettled swirling sensation in the stomach.",
+    "exampleEn": "The winding mountain road gave her mild nausea.",
+    "exampleCn": "蜿蜒的山路让她有点晕车反胃。",
+    "collocations": [
+      "feel nausea",
+      "motion sickness",
+      "waves of nausea"
+    ],
+    "spectrumScore": 66,
+    "dimensions": [
+      {
+        "label": "眩晕失衡",
+        "value": 78
+      },
+      {
+        "label": "持续稳定",
+        "value": 75
+      },
+      {
+        "label": "体液反应",
+        "value": 55
+      }
+    ],
+    "tags": [
+      "症状反应"
+    ],
+    "theaterGroupId": "health-cold"
+  },
+  {
+    "id": "rash",
+    "word": "rash",
+    "phonetic": "/ræʃ/",
+    "pos": "n.",
+    "sceneId": "health",
+    "meaningCn": "皮疹；红疹子",
+    "meaningEn": "an area of red, bumpy, often itchy spots breaking out on the skin",
+    "nuanceTipCn": "过敏、晒伤或接触植物后皮肤冒出一大片小红点。",
+    "nuanceTipEn": "Clusters of red, bumpy, often itchy spots across skin.",
+    "exampleEn": "A red allergy rash appeared on his arms after the picnic.",
+    "exampleCn": "野餐回来后他手臂上起了一片红色过敏皮疹。",
+    "collocations": [
+      "allergic rash",
+      "itchy rash",
+      "develop a rash"
+    ],
+    "spectrumScore": 58,
+    "dimensions": [
+      {
+        "label": "外伤可见",
+        "value": 88
+      },
+      {
+        "label": "表皮刺激",
+        "value": 92
+      },
+      {
+        "label": "抓挠冲动",
+        "value": 85
+      }
+    ],
+    "tags": [
+      "外伤肿痛"
+    ],
+    "theaterGroupId": "health-bump"
+  },
+  {
+    "id": "sprain",
+    "word": "sprain",
+    "phonetic": "/spreɪn/",
+    "pos": "v./n.",
+    "sceneId": "health",
+    "meaningCn": "扭伤；崴脚",
+    "meaningEn": "to painfully twist a joint such as an ankle or wrist, tearing ligaments",
+    "nuanceTipCn": "下楼梯踩空或打球落地没稳住，“咔”一下把脚踝扭肿了。",
+    "nuanceTipEn": "Painful twisting injury to a joint like an ankle or wrist.",
+    "exampleEn": "She sprained her ankle stepping off the curb.",
+    "exampleCn": "她下马路牙子踩空，把脚踝扭伤了。",
+    "collocations": [
+      "sprained ankle",
+      "twist and sprain",
+      "sprained wrist"
+    ],
+    "spectrumScore": 80,
+    "dimensions": [
+      {
+        "label": "肿胀膨胀",
+        "value": 86
+      },
+      {
+        "label": "痛感锐度",
+        "value": 85
+      },
+      {
+        "label": "突发程度",
+        "value": 90
+      }
+    ],
+    "tags": [
+      "外伤肿痛"
+    ],
+    "theaterGroupId": "health-bump"
   },
 ];

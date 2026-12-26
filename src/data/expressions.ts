@@ -37,6 +37,20 @@ export const EXPRESSIONS_THEATERS: MinimalPairGroup[] = [
         feelingCn: '完全放飞！仰头哈哈放声大笑。',
         fullSentence: 'Emma roared with laughter at the funny joke.',
       },
+      {
+        wordId: "sneer",
+        conjugated: "sneered",
+        feelingCn: "一侧嘴角不屑地撇起，带着嘲讽与轻蔑。",
+        feelingEn: "Mocking, scornful half-smile curling one lip.",
+        fullSentence: "The rival sneered across the table.",
+      },
+      {
+        wordId: "beam",
+        conjugated: "beamed",
+        feelingCn: "笑容灿烂到整张脸像小太阳一样发光！",
+        feelingEn: "Warm, radiant smile glowing with pure pride.",
+        fullSentence: "The teacher beamed warmly at the class.",
+      },
     ],
   },
   {
@@ -69,6 +83,20 @@ export const EXPRESSIONS_THEATERS: MinimalPairGroup[] = [
         feelingCn: '一抽一搭地大哭起来，肩膀都在跟着抖。',
         fullSentence: 'The little boy sobbed when his balloon flew away.',
       },
+      {
+        wordId: "scowl",
+        conjugated: "scowled",
+        feelingCn: "眉毛狠狠拧紧嘴角下沉，写满不悦与怒气。",
+        feelingEn: "Deep stormy frown full of clear displeasure.",
+        fullSentence: "He scowled at the muddy footprints.",
+      },
+      {
+        wordId: "grimace",
+        conjugated: "grimaced",
+        feelingCn: "眼睛挤成 > < 嘴巴咧开，痛苦或嫌弃地拧脸。",
+        feelingEn: "Twisted scrunched face reacting to pain or cringe.",
+        fullSentence: "He grimaced after stepping on a toy.",
+      },
     ],
   },
   {
@@ -94,6 +122,20 @@ export const EXPRESSIONS_THEATERS: MinimalPairGroup[] = [
         conjugated: 'yawned',
         feelingCn: '太困了！张大嘴巴忍不住打了个哈欠。',
         fullSentence: 'Tom yawned during the morning meeting.',
+      },
+      {
+        wordId: "sigh",
+        conjugated: "sighed",
+        feelingCn: "长长呼出一口柔和的气，无奈或终于放松。",
+        feelingEn: "A long slow exhale showing relief or weariness.",
+        fullSentence: "She sighed quietly in relief.",
+      },
+      {
+        wordId: "gasp",
+        conjugated: "gasped",
+        feelingCn: "突然受惊或惊艳，睁大双眼倒吸一口气！",
+        feelingEn: "Sudden wide-eyed inhale of shock or wonder.",
+        fullSentence: "The audience gasped in amazement.",
       },
     ],
   },
@@ -351,5 +393,227 @@ export const EXPRESSIONS_WORDS: WordItem[] = [
     exampleEn: 'Everyone roared with laughter at the clown’s clumsy trick.',
     exampleCn: '看到小丑笨拙的魔术时，大家都捧腹爆笑起来。',
     theaterGroupId: 'expr-laugh',
+  },
+  {
+    "id": "sigh",
+    "word": "sigh",
+    "phonetic": "/saɪ/",
+    "pos": "v.",
+    "sceneId": "expressions",
+    "meaningCn": "叹气；松一口气",
+    "meaningEn": "to let out a long, deep audible breath from relief, boredom, or sadness",
+    "nuanceTipCn": "既可以是郁闷无奈的长叹，也可以是考完试终于松口气。",
+    "nuanceTipEn": "A long soft exhale of relief, tiredness, or quiet regret.",
+    "exampleEn": "She let out a soft sigh of relief when the bus finally arrived.",
+    "exampleCn": "看到公交车终于来了，她轻轻舒了一口气。",
+    "collocations": [
+      "sigh of relief",
+      "heavy sigh",
+      "deep sigh"
+    ],
+    "spectrumScore": 30,
+    "dimensions": [
+      {
+        "label": "声音强度",
+        "value": 32
+      },
+      {
+        "label": "放松程度",
+        "value": 72
+      },
+      {
+        "label": "情绪外放",
+        "value": 48
+      }
+    ],
+    "tags": [
+      "害羞/犯困"
+    ],
+    "theaterGroupId": "expr-subtle"
+  },
+  {
+    "id": "gasp",
+    "word": "gasp",
+    "phonetic": "/ɡɑːsp/",
+    "pos": "v.",
+    "sceneId": "expressions",
+    "meaningCn": "倒吸一口凉气",
+    "meaningEn": "to breathe in suddenly and sharply in shock, awe, or surprise",
+    "nuanceTipCn": "看到惊喜魔术或突然被吓一跳时，“嘶！”猛地吸一口气睁大眼。",
+    "nuanceTipEn": "Sudden sharp inhale with wide eyes from shock or awe.",
+    "exampleEn": "The crowd gasped when the magician vanished into thin air.",
+    "exampleCn": "魔术师凭空消失那一刻，全场观众倒吸一口凉气。",
+    "collocations": [
+      "gasp in surprise",
+      "gasp for air",
+      "sharp gasp"
+    ],
+    "spectrumScore": 78,
+    "dimensions": [
+      {
+        "label": "突然爆发",
+        "value": 95
+      },
+      {
+        "label": "张嘴幅度",
+        "value": 90
+      },
+      {
+        "label": "情绪强度",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "不开心/哭泣"
+    ],
+    "theaterGroupId": "expr-subtle"
+  },
+  {
+    "id": "sneer",
+    "word": "sneer",
+    "phonetic": "/snɪər/",
+    "pos": "v.",
+    "sceneId": "expressions",
+    "meaningCn": "冷笑；嗤笑",
+    "meaningEn": "to curl one side of your lip upward in a mocking or contemptuous look",
+    "nuanceTipCn": "比 smirk（得意坏笑）更不友善，带着明显的嘲讽和不屑。",
+    "nuanceTipEn": "An unkind, mocking curled lip looking down on someone.",
+    "exampleEn": "The rival sneered when our little paper rocket wobbled.",
+    "exampleCn": "我们的小纸火箭摇晃时，对手在一旁冷笑嗤之以鼻。",
+    "collocations": [
+      "sneer at someone",
+      "cold sneer",
+      "mocking sneer"
+    ],
+    "spectrumScore": 64,
+    "dimensions": [
+      {
+        "label": "嘴角歪斜",
+        "value": 92
+      },
+      {
+        "label": "攻击性",
+        "value": 82
+      },
+      {
+        "label": "友好温度",
+        "value": 10
+      }
+    ],
+    "tags": [
+      "微笑/暗笑"
+    ],
+    "theaterGroupId": "expr-laugh"
+  },
+  {
+    "id": "scowl",
+    "word": "scowl",
+    "phonetic": "/skaʊl/",
+    "pos": "v.",
+    "sceneId": "expressions",
+    "meaningCn": "拉长脸怒视",
+    "meaningEn": "to lower your brows and frown deeply with obvious anger or displeasure",
+    "nuanceTipCn": "比 frown（轻皱眉）更凶，整个眉眼和嘴角都明显向下沉。",
+    "nuanceTipEn": "Heavy, stormy furrowed brow showing serious annoyance.",
+    "exampleEn": "Dad scowled when he saw muddy footprints across the rug.",
+    "exampleCn": "爸爸看到地毯上的泥脚印，瞬间拉下脸生闷气。",
+    "collocations": [
+      "scowl angrily",
+      "dark scowl",
+      "scowl at"
+    ],
+    "spectrumScore": 76,
+    "dimensions": [
+      {
+        "label": "皱眉力度",
+        "value": 96
+      },
+      {
+        "label": "愤怒程度",
+        "value": 88
+      },
+      {
+        "label": "友好温度",
+        "value": 8
+      }
+    ],
+    "tags": [
+      "不开心/哭泣"
+    ],
+    "theaterGroupId": "expr-cry"
+  },
+  {
+    "id": "beam",
+    "word": "beam",
+    "phonetic": "/biːm/",
+    "pos": "v.",
+    "sceneId": "expressions",
+    "meaningCn": "眉开眼笑；笑容灿烂",
+    "meaningEn": "to smile widely and warmly so your whole face seems to glow with pride",
+    "nuanceTipCn": "像阳光一样发自内心绽放的明媚大笑，满脸都闪闪发光！",
+    "nuanceTipEn": "A radiant, glowing ear-to-ear smile filled with pride.",
+    "exampleEn": "The proud teacher beamed as her students finished the song.",
+    "exampleCn": "看着学生们唱完歌曲，老师欣慰地笑逐颜开。",
+    "collocations": [
+      "beam with pride",
+      "beam warmly",
+      "beaming smile"
+    ],
+    "spectrumScore": 72,
+    "dimensions": [
+      {
+        "label": "友好温度",
+        "value": 98
+      },
+      {
+        "label": "愉悦度",
+        "value": 96
+      },
+      {
+        "label": "亮度强度",
+        "value": 92
+      }
+    ],
+    "tags": [
+      "开怀大笑"
+    ],
+    "theaterGroupId": "expr-laugh"
+  },
+  {
+    "id": "grimace",
+    "word": "grimace",
+    "phonetic": "/ˈɡrɪm.əs/",
+    "pos": "v.",
+    "sceneId": "expressions",
+    "meaningCn": "五官扭曲；痛苦咧嘴",
+    "meaningEn": "to twist your face awkwardly in pain, disgust, or cringe",
+    "nuanceTipCn": "不小心踩到乐高、喝到超苦中药时整张脸挤成一团。",
+    "nuanceTipEn": "Twisting the whole face tightly from pain or disgust.",
+    "exampleEn": "He grimaced as he accidentally stepped on a tiny Lego brick.",
+    "exampleCn": "他不小心踩到一块乐高积木，疼得五官都皱在了一起。",
+    "collocations": [
+      "grimace in pain",
+      "wince and grimace",
+      "grimace sharply"
+    ],
+    "spectrumScore": 80,
+    "dimensions": [
+      {
+        "label": "情绪强度",
+        "value": 88
+      },
+      {
+        "label": "皱眉力度",
+        "value": 94
+      },
+      {
+        "label": "突然爆发",
+        "value": 84
+      }
+    ],
+    "tags": [
+      "不开心/哭泣"
+    ],
+    "theaterGroupId": "expr-cry"
   },
 ];

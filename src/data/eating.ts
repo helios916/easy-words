@@ -31,6 +31,20 @@ export const EATING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '一口接一口有节奏地开心嚼着吃。',
         fullSentence: 'The little rabbit munched the fresh carrot.',
       },
+      {
+        wordId: "taste",
+        conjugated: "tasted",
+        feelingCn: "轻轻舀一小口放嘴里细细感受咸淡味道。",
+        feelingEn: "Sampling a tiny spoonful to check the seasoning.",
+        fullSentence: "She tasted the warm soup first.",
+      },
+      {
+        wordId: "gnaw",
+        conjugated: "gnawed",
+        feelingCn: "咬住硬邦邦的骨头或玉米一点点来回啃磨。",
+        feelingEn: "Stubborn, repeated biting on something tough.",
+        fullSentence: "The puppy gnawed happily on a bone.",
+      },
     ],
   },
   {
@@ -63,6 +77,20 @@ export const EATING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '嘴唇嘟起对着热汤呼呼吹气降温。',
         fullSentence: 'Leo blew on the hot soup in his mug.',
       },
+      {
+        wordId: "gargle",
+        conjugated: "gargled",
+        feelingCn: "喉咙里鼓起一串清脆的水泡咕噜噜漱口。",
+        feelingEn: "Bubbling water playfully in the back of the throat.",
+        fullSentence: "She gargled with warm salt water.",
+      },
+      {
+        wordId: "spit",
+        conjugated: "spat",
+        feelingCn: "嘴唇一抿，“噗”地把籽或漱口水吐出去。",
+        feelingEn: "Quick forceful puff pushing a seed or liquid out.",
+        fullSentence: "He spat out the watermelon seeds.",
+      },
     ],
   },
   {
@@ -94,6 +122,20 @@ export const EATING_THEATERS: MinimalPairGroup[] = [
         conjugated: 'licked',
         feelingCn: '伸出舌头把嘴角和手指上的酱料舔干净。',
         fullSentence: 'After soccer practice, Sam licked the sauce off his fingers.',
+      },
+      {
+        wordId: "gobble",
+        conjugated: "gobbled",
+        feelingCn: "饿极了顾不上细嚼，飞快张大嘴连吞带咽！",
+        feelingEn: "Speedy, eager gulping down in record time.",
+        fullSentence: "The hungry kid gobbled up the pizza.",
+      },
+      {
+        wordId: "choke",
+        conjugated: "choked",
+        feelingCn: "吞太快卡住喉咙，憋得咳呛脸色发红。",
+        feelingEn: "Food stuck briefly, making you gasp and cough.",
+        fullSentence: "He nearly choked from eating too fast.",
       },
     ],
   },
@@ -351,5 +393,227 @@ export const EATING_WORDS: WordItem[] = [
     exampleEn: 'The hungry hikers devoured three whole pizzas in minutes.',
     exampleCn: '饿坏了的徒步者们几分钟就把三大张披萨风卷残云般吃光了。',
     theaterGroupId: 'eat-quick',
+  },
+  {
+    "id": "taste",
+    "word": "taste",
+    "phonetic": "/teɪst/",
+    "pos": "v.",
+    "sceneId": "eating",
+    "meaningCn": "品尝；尝一口",
+    "meaningEn": "to eat or drink a tiny amount on a spoon to check the flavor",
+    "nuanceTipCn": "做汤快出锅时拿勺子舀一小口试试咸淡味道对不对。",
+    "nuanceTipEn": "Sampling a small spoonful carefully to judge flavor.",
+    "exampleEn": "Taste the soup first to see if it needs a pinch of salt.",
+    "exampleCn": "先尝一口汤，看看要不要再加一小撮盐。",
+    "collocations": [
+      "taste the soup",
+      "have a taste",
+      "taste test"
+    ],
+    "spectrumScore": 18,
+    "dimensions": [
+      {
+        "label": "每口分量",
+        "value": 20
+      },
+      {
+        "label": "优雅程度",
+        "value": 85
+      },
+      {
+        "label": "专注度",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "细品轻吃"
+    ],
+    "theaterGroupId": "eat-bite"
+  },
+  {
+    "id": "gobble",
+    "word": "gobble",
+    "phonetic": "/ˈɡɒb.əl/",
+    "pos": "v.",
+    "sceneId": "eating",
+    "meaningCn": "狼吞虎咽（快吃）",
+    "meaningEn": "to eat a large amount super quickly and greedily without pausing",
+    "nuanceTipCn": "比 devour 更带点可爱急切感，比如放学饿极了一口气扒光薯条。",
+    "nuanceTipEn": "Eagerly chomping food down super fast without slowing.",
+    "exampleEn": "Hungry after soccer, Tim gobbled down two slices of pizza.",
+    "exampleCn": "踢完球饿坏了，蒂姆三两口就把两块披萨扒光了。",
+    "collocations": [
+      "gobble up",
+      "gobble down",
+      "hungry gobble"
+    ],
+    "spectrumScore": 92,
+    "dimensions": [
+      {
+        "label": "进食速度",
+        "value": 96
+      },
+      {
+        "label": "饥饿/渴望",
+        "value": 94
+      },
+      {
+        "label": "优雅程度",
+        "value": 12
+      }
+    ],
+    "tags": [
+      "大口快吃"
+    ],
+    "theaterGroupId": "eat-quick"
+  },
+  {
+    "id": "gnaw",
+    "word": "gnaw",
+    "phonetic": "/nɔː/",
+    "pos": "v.",
+    "sceneId": "eating",
+    "meaningCn": "啃；反复咬磨",
+    "meaningEn": "to bite and chew persistently on something hard like a bone or corn",
+    "nuanceTipCn": "像小狗抱着骨头、或者我们啃玉米棒那样一点点磨着咬。",
+    "nuanceTipEn": "Persistent chewing on something tough like a bone or cob.",
+    "exampleEn": "The puppy happily gnawed on its favorite chew bone.",
+    "exampleCn": "小狗开心地抱着它最爱的磨牙骨头使劲啃。",
+    "collocations": [
+      "gnaw on a bone",
+      "gnaw carefully",
+      "persistent bite"
+    ],
+    "spectrumScore": 52,
+    "dimensions": [
+      {
+        "label": "咬合力度",
+        "value": 88
+      },
+      {
+        "label": "重复咀嚼",
+        "value": 95
+      },
+      {
+        "label": "进食速度",
+        "value": 28
+      }
+    ],
+    "tags": [
+      "咬嚼日常"
+    ],
+    "theaterGroupId": "eat-bite"
+  },
+  {
+    "id": "choke",
+    "word": "choke",
+    "phonetic": "/tʃoʊk/",
+    "pos": "v.",
+    "sceneId": "eating",
+    "meaningCn": "噎住；呛到",
+    "meaningEn": "to struggle to breathe when food or drink goes down the wrong pipe",
+    "nuanceTipCn": "吃太急没嚼碎突然卡在喉咙咳个不停。",
+    "nuanceTipEn": "Food getting briefly stuck so you cough and gasp.",
+    "exampleEn": "Slow down and chew well so you do not choke on the bread.",
+    "exampleCn": "慢点吃多嚼两下，别被面包给噎到了。",
+    "collocations": [
+      "choke on food",
+      "drink slowly",
+      "nearly choke"
+    ],
+    "spectrumScore": 74,
+    "dimensions": [
+      {
+        "label": "突然爆发",
+        "value": 90
+      },
+      {
+        "label": "安全警示",
+        "value": 92
+      },
+      {
+        "label": "喉部动作",
+        "value": 95
+      }
+    ],
+    "tags": [
+      "大口快吃"
+    ],
+    "theaterGroupId": "eat-quick"
+  },
+  {
+    "id": "gargle",
+    "word": "gargle",
+    "phonetic": "/ˈɡɑːr.ɡəl/",
+    "pos": "v.",
+    "sceneId": "eating",
+    "meaningCn": "咕噜咕噜漱口",
+    "meaningEn": "to tilt your head back and blow air bubbles through water in your throat",
+    "nuanceTipCn": "刷完牙或嗓子不舒服用温盐水仰头漱喉咙的声音动作。",
+    "nuanceTipEn": "Bubbling water in the back of the throat with a hum.",
+    "exampleEn": "Gargle with warm salt water to soothe a scratchy throat.",
+    "exampleCn": "用温盐水仰头漱漱喉咙，能舒服不少。",
+    "collocations": [
+      "gargle with water",
+      "salt water gargle",
+      "morning gargle"
+    ],
+    "spectrumScore": 46,
+    "dimensions": [
+      {
+        "label": "喉部动作",
+        "value": 92
+      },
+      {
+        "label": "气泡强度",
+        "value": 96
+      },
+      {
+        "label": "清爽度",
+        "value": 85
+      }
+    ],
+    "tags": [
+      "喝与吹"
+    ],
+    "theaterGroupId": "eat-drink"
+  },
+  {
+    "id": "spit",
+    "word": "spit",
+    "phonetic": "/spɪt/",
+    "pos": "v.",
+    "sceneId": "eating",
+    "meaningCn": "吐出来（籽/水）",
+    "meaningEn": "to force liquid or a hard seed cleanly out of your mouth",
+    "nuanceTipCn": "吃西瓜吐籽、或刷完牙把泡沫水吐进洗手池。",
+    "nuanceTipEn": "Quickly pushing a seed or rinse water out of the mouth.",
+    "exampleEn": "Don’t forget to spit out the hard watermelon seeds.",
+    "exampleCn": "吃西瓜时别忘了把硬籽吐出来。",
+    "collocations": [
+      "spit out seeds",
+      "spit into sink",
+      "past: spat"
+    ],
+    "spectrumScore": 62,
+    "dimensions": [
+      {
+        "label": "方向冲力",
+        "value": 88
+      },
+      {
+        "label": "突然爆发",
+        "value": 82
+      },
+      {
+        "label": "优雅程度",
+        "value": 18
+      }
+    ],
+    "tags": [
+      "喝与吹"
+    ],
+    "theaterGroupId": "eat-drink"
   },
 ];

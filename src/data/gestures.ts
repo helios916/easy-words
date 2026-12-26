@@ -43,6 +43,13 @@ export const GESTURES_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Holding and pulling an item across to a new spot.',
         fullSentence: 'To reorder the list, Maya dragged the card across the screen.',
       },
+      {
+        wordId: "double-tap",
+        conjugated: "double-tapped",
+        feelingCn: "在屏幕上轻快连点两下，触发点赞或缩放。",
+        feelingEn: "Two crisp quick taps for liking or zooming in.",
+        fullSentence: "He double-tapped the photo to give it a heart.",
+      },
     ],
   },
   {
@@ -80,6 +87,20 @@ export const GESTURES_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Trimming away the outer edges of a picture.',
         fullSentence: 'In the editor, Tom cropped the photo cleanly.',
       },
+      {
+        wordId: "paste",
+        conjugated: "pasted",
+        feelingCn: "把剪贴板里的文字或图片一秒贴进文档！",
+        feelingEn: "Dropping copied content straight onto the page.",
+        fullSentence: "He pasted the link straight into the chat.",
+      },
+      {
+        wordId: "fullscreen",
+        conjugated: "went fullscreen",
+        feelingCn: "四角向外撑开，沉浸式铺满整块屏幕！",
+        feelingEn: "Expanding cleanly to fill the entire display.",
+        fullSentence: "They went fullscreen for a clearer view.",
+      },
     ],
   },
   {
@@ -109,6 +130,27 @@ export const GESTURES_THEATERS: MinimalPairGroup[] = [
         feelingCn: '处理完了但不想删，放进档案箱收起来清空收件箱！',
         feelingEn: 'Filing finished items neatly out of sight without deleting them.',
         fullSentence: 'To keep his inbox tidy, Leo archived the finished emails right away.',
+      },
+      {
+        wordId: "bookmark",
+        conjugated: "bookmarked",
+        feelingCn: "点亮小丝带书签，好内容下次秒找回！",
+        feelingEn: "Flagging a page with a ribbon icon to revisit later.",
+        fullSentence: "She bookmarked the atlas for quick daily review.",
+      },
+      {
+        wordId: "undo",
+        conjugated: "undid",
+        feelingCn: "弯箭头一键时光倒流，立刻恢复上一步！",
+        feelingEn: "Curved back arrow reversing your last mistake.",
+        fullSentence: "She quickly undid the accidental delete.",
+      },
+      {
+        wordId: "filter",
+        conjugated: "filtered",
+        feelingCn: "通过漏斗筛选条件，只留下你真正想看的项。",
+        feelingEn: "Narrowing a big list down to exact matches.",
+        fullSentence: "He filtered the list to show only food packs.",
       },
     ],
   },
@@ -378,5 +420,227 @@ export const GESTURES_WORDS: WordItem[] = [
     exampleEn: 'Pinch and spread two fingers to zoom in on the tiny street names.',
     exampleCn: '双指撑开就能放大看清地图上的小街名。',
     theaterGroupId: 'ui-touch',
+  },
+  {
+    "id": "double-tap",
+    "word": "double-tap",
+    "phonetic": "/ˌdʌb.əl ˈtæp/",
+    "pos": "v.",
+    "sceneId": "gestures",
+    "meaningCn": "双击；连点两下",
+    "meaningEn": "to quickly tap a touchscreen twice in the same spot, e.g. to like a photo",
+    "nuanceTipCn": "看短视频或照片时在屏幕中央飞快点两下即可点赞或放大。",
+    "nuanceTipEn": "Two quick taps in a row—the classic \"like\" or zoom gesture.",
+    "exampleEn": "Double-tap the photo to give it a heart or zoom in.",
+    "exampleCn": "双击照片就能给它点个红心或者放大看细节。",
+    "collocations": [
+      "double-tap to like",
+      "double-tap screen",
+      "quick tap"
+    ],
+    "spectrumScore": 34,
+    "dimensions": [
+      {
+        "label": "干脆速度",
+        "value": 90
+      },
+      {
+        "label": "手指/操作幅度",
+        "value": 30
+      },
+      {
+        "label": "便捷高效",
+        "value": 92
+      }
+    ],
+    "tags": [
+      "触屏手势"
+    ],
+    "theaterGroupId": "ui-touch"
+  },
+  {
+    "id": "bookmark",
+    "word": "bookmark",
+    "phonetic": "/ˈbʊk.mɑːrk/",
+    "pos": "v./n.",
+    "sceneId": "gestures",
+    "meaningCn": "加入书签；收藏",
+    "meaningEn": "to save a webpage or article in a list so you can find it later",
+    "nuanceTipCn": "看到干货文章或学习网站先点一下小丝带收藏，下次一点即开。",
+    "nuanceTipEn": "Save a useful link or page to revisit effortlessly later.",
+    "exampleEn": "Bookmark EasyWords so you can practice whenever you have five minutes.",
+    "exampleCn": "把 EasyWords 加进书签，有空五分钟就能练一会儿。",
+    "collocations": [
+      "bookmark a page",
+      "saved bookmarks",
+      "ribbon icon"
+    ],
+    "spectrumScore": 22,
+    "dimensions": [
+      {
+        "label": "信息整理",
+        "value": 95
+      },
+      {
+        "label": "安全保留",
+        "value": 94
+      },
+      {
+        "label": "快捷顺手",
+        "value": 92
+      }
+    ],
+    "tags": [
+      "整理管理"
+    ],
+    "theaterGroupId": "ui-organize"
+  },
+  {
+    "id": "paste",
+    "word": "paste",
+    "phonetic": "/peɪst/",
+    "pos": "v.",
+    "sceneId": "gestures",
+    "meaningCn": "粘贴",
+    "meaningEn": "to drop copied text or an image from the clipboard into a new spot",
+    "nuanceTipCn": "复制（Copy）之后的下一步，把剪贴板内容贴到文档或聊天框里。",
+    "nuanceTipEn": "Place what you just copied right into the new document.",
+    "exampleEn": "Copy the link and paste it into the message box.",
+    "exampleCn": "复制好链接然后粘贴到聊天输入框里。",
+    "collocations": [
+      "copy and paste",
+      "paste text",
+      "Ctrl+V"
+    ],
+    "spectrumScore": 30,
+    "dimensions": [
+      {
+        "label": "便捷高效",
+        "value": 96
+      },
+      {
+        "label": "信息整理",
+        "value": 85
+      },
+      {
+        "label": "精准度",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "鼠标/开关"
+    ],
+    "theaterGroupId": "ui-control"
+  },
+  {
+    "id": "undo",
+    "word": "undo",
+    "phonetic": "/ʌnˈduː/",
+    "pos": "v.",
+    "sceneId": "gestures",
+    "meaningCn": "撤销（上一步）",
+    "meaningEn": "to reverse or cancel the very last action you just made",
+    "nuanceTipCn": "写错字或删错图别慌，点一下回弯箭头（Ctrl/Cmd+Z）瞬间还原！",
+    "nuanceTipEn": "Hit the curved back arrow to reverse your last edit.",
+    "exampleEn": "Press undo right away if you deleted a paragraph by mistake.",
+    "exampleCn": "要是误删了一整段文字，马上按撤销就回来了。",
+    "collocations": [
+      "undo button",
+      "Ctrl+Z",
+      "undo last edit"
+    ],
+    "spectrumScore": 42,
+    "dimensions": [
+      {
+        "label": "安全保留",
+        "value": 96
+      },
+      {
+        "label": "更新即时",
+        "value": 92
+      },
+      {
+        "label": "决断力",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "整理管理"
+    ],
+    "theaterGroupId": "ui-organize"
+  },
+  {
+    "id": "filter",
+    "word": "filter",
+    "phonetic": "/ˈfɪl.tər/",
+    "pos": "v./n.",
+    "sceneId": "gestures",
+    "meaningCn": "筛选；过滤",
+    "meaningEn": "to narrow down a long list so only items matching your choice appear",
+    "nuanceTipCn": "网购时按价格排序或只看某个场景分类，漏斗一过滤瞬间清爽。",
+    "nuanceTipEn": "Pass a long list through rules to show only what matches.",
+    "exampleEn": "Use the category pills to filter all twenty-two scenes.",
+    "exampleCn": "点击顶部分类标签就可以筛选这二十二个场景。",
+    "collocations": [
+      "filter results",
+      "filter by tag",
+      "funnel icon"
+    ],
+    "spectrumScore": 48,
+    "dimensions": [
+      {
+        "label": "信息整理",
+        "value": 98
+      },
+      {
+        "label": "逻辑条理",
+        "value": 95
+      },
+      {
+        "label": "清空整洁",
+        "value": 86
+      }
+    ],
+    "tags": [
+      "整理管理"
+    ],
+    "theaterGroupId": "ui-organize"
+  },
+  {
+    "id": "fullscreen",
+    "word": "fullscreen",
+    "phonetic": "/ˌfʊlˈskriːn/",
+    "pos": "n./adj.",
+    "sceneId": "gestures",
+    "meaningCn": "全屏展开",
+    "meaningEn": "expanding a video, slide, or window so it fills the entire display",
+    "nuanceTipCn": "点击四角向外撑开的图标，把视频或演示画面拉满整个屏幕。",
+    "nuanceTipEn": "Expand a window outward to fill every inch of the screen.",
+    "exampleEn": "Click the corner icon to watch the tutorial in fullscreen.",
+    "exampleCn": "点一下四角图标全屏观看教程会更清楚。",
+    "collocations": [
+      "enter fullscreen",
+      "fullscreen mode",
+      "exit fullscreen"
+    ],
+    "spectrumScore": 54,
+    "dimensions": [
+      {
+        "label": "空间释放",
+        "value": 95
+      },
+      {
+        "label": "聚焦构图",
+        "value": 96
+      },
+      {
+        "label": "动作幅度",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "鼠标/开关"
+    ],
+    "theaterGroupId": "ui-control"
   },
 ];

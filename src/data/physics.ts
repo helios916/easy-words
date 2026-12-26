@@ -31,6 +31,27 @@ export const PHYSICS_THEATERS: MinimalPairGroup[] = [
         feelingCn: '圆滚滚地沿着地面一直往前滚动。',
         fullSentence: 'In the experiment, the marble rolled forward right away.',
       },
+      {
+        wordId: "dissolve",
+        conjugated: "dissolved",
+        feelingCn: "固体方糖在水里慢慢化散直到完全看不见。",
+        feelingEn: "Solid crystals slowly disappearing into liquid.",
+        fullSentence: "The sugar cube dissolved in tea.",
+      },
+      {
+        wordId: "freeze",
+        conjugated: "froze",
+        feelingCn: "整块凝固成晶莹剔透、硬邦邦的蓝冰块。",
+        feelingEn: "Hardening into a crisp, solid block of ice.",
+        fullSentence: "The calm pond froze overnight.",
+      },
+      {
+        wordId: "spill",
+        conjugated: "spilled",
+        feelingCn: "杯子一歪，里面的水哗啦啦洒成一大摊！",
+        feelingEn: "Tipping over and splashing liquid onto the table.",
+        fullSentence: "The glass tipped and spilled water.",
+      },
     ],
   },
   {
@@ -69,6 +90,20 @@ export const PHYSICS_THEATERS: MinimalPairGroup[] = [
         feelingCn: '固体慢慢受热融化成一摊水！',
         fullSentence: 'Watch carefully as the ice cube melts into water.',
       },
+      {
+        wordId: "expand",
+        conjugated: "expanded",
+        feelingCn: "从中心向四周均匀撑开，越来越大！",
+        feelingEn: "Growing outward smoothly into a bigger shape.",
+        fullSentence: "The yellow balloon expanded bigger.",
+      },
+      {
+        wordId: "shrink",
+        conjugated: "shrank",
+        feelingCn: "向内紧紧收缩，比虚线原尺寸小了一大圈！",
+        feelingEn: "Contracting tightly smaller inside its old outline.",
+        fullSentence: "The wool sweater shrank in hot water.",
+      },
     ],
   },
   {
@@ -94,6 +129,13 @@ export const PHYSICS_THEATERS: MinimalPairGroup[] = [
         conjugated: 'shattered into pieces',
         feelingCn: '哗啦一声彻底炸裂成无数细碎玻璃渣四处飞溅！',
         fullSentence: 'When the ball hit the window, the glass shattered into tiny pieces.',
+      },
+      {
+        wordId: "dent",
+        conjugated: "dented",
+        feelingCn: "没裂也没碎，只是被硬物砸凹下去一个浅坑。",
+        feelingEn: "A shallow hollow dimple pressed in without cracking.",
+        fullSentence: "The falling acorn dented the lid.",
       },
     ],
   },
@@ -351,5 +393,227 @@ export const PHYSICS_WORDS: WordItem[] = [
     exampleEn: 'The glass teacup dropped on the stone floor and shattered.',
     exampleCn: '玻璃茶杯掉在石头地板上，摔得粉碎。',
     theaterGroupId: 'phys-break',
+  },
+  {
+    "id": "expand",
+    "word": "expand",
+    "phonetic": "/ɪkˈspænd/",
+    "pos": "v.",
+    "sceneId": "physics",
+    "meaningCn": "膨胀；变大",
+    "meaningEn": "to grow larger in size, width, or volume from heat, air, or pressure",
+    "nuanceTipCn": "气球越吹越大、或者金属受热体积微微变大扩张。",
+    "nuanceTipEn": "Swelling steadily outward in size or volume.",
+    "exampleEn": "The yellow balloon began to expand as she blew more air in.",
+    "exampleCn": "随着她继续吹气，黄色气球开始慢慢膨胀变大。",
+    "collocations": [
+      "expand outward",
+      "heat expands",
+      "expand rapidly"
+    ],
+    "spectrumScore": 68,
+    "dimensions": [
+      {
+        "label": "动作幅度",
+        "value": 90
+      },
+      {
+        "label": "体积变化",
+        "value": 96
+      },
+      {
+        "label": "变化速度",
+        "value": 60
+      }
+    ],
+    "tags": [
+      "形变切割"
+    ],
+    "theaterGroupId": "phys-shape"
+  },
+  {
+    "id": "shrink",
+    "word": "shrink",
+    "phonetic": "/ʃrɪŋk/",
+    "pos": "v.",
+    "sceneId": "physics",
+    "meaningCn": "收缩；缩水变小",
+    "meaningEn": "to become noticeably smaller in size, especially clothes in hot water",
+    "nuanceTipCn": "羊毛衣不小心扔进热水烘干机，出来直接缩成小童装！",
+    "nuanceTipEn": "Pulling inward to become noticeably smaller than before.",
+    "exampleEn": "Wash this wool sweater cold so it doesn’t shrink in the dryer.",
+    "exampleCn": "这件羊毛衫要用冷水洗，不然烘干会缩水变小。",
+    "collocations": [
+      "shrink in wash",
+      "shrink inward",
+      "past: shrank"
+    ],
+    "spectrumScore": 52,
+    "dimensions": [
+      {
+        "label": "形态改变",
+        "value": 88
+      },
+      {
+        "label": "变化速度",
+        "value": 55
+      },
+      {
+        "label": "完整保持",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "形变切割"
+    ],
+    "theaterGroupId": "phys-shape"
+  },
+  {
+    "id": "dissolve",
+    "word": "dissolve",
+    "phonetic": "/dɪˈzɒlv/",
+    "pos": "v.",
+    "sceneId": "physics",
+    "meaningCn": "溶解（化进水里）",
+    "meaningEn": "to mix completely into a liquid until the solid disappears evenly",
+    "nuanceTipCn": "白糖块或泡腾片丢进温水里，慢慢化开融进整杯水消失不见。",
+    "nuanceTipEn": "A solid fading smoothly away into clear water.",
+    "exampleEn": "Stir the honey until it dissolves completely in your warm tea.",
+    "exampleCn": "把蜂蜜搅匀，直到它完全溶解在热茶里。",
+    "collocations": [
+      "dissolve in water",
+      "dissolve sugar",
+      "completely dissolved"
+    ],
+    "spectrumScore": 38,
+    "dimensions": [
+      {
+        "label": "变化速度",
+        "value": 50
+      },
+      {
+        "label": "形态改变",
+        "value": 96
+      },
+      {
+        "label": "湿润顺滑",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "水与弹跳"
+    ],
+    "theaterGroupId": "phys-water"
+  },
+  {
+    "id": "freeze",
+    "word": "freeze",
+    "phonetic": "/friːz/",
+    "pos": "v.",
+    "sceneId": "physics",
+    "meaningCn": "结冰；冻结",
+    "meaningEn": "to turn from liquid into a hard, cold solid because of very low temperature",
+    "nuanceTipCn": "melt 的反义词：水放进冷冻室冻成硬邦邦晶莹透亮的冰块。",
+    "nuanceTipEn": "Turning completely solid and icy in freezing cold.",
+    "exampleEn": "The backyard pond will freeze overnight when temperatures drop.",
+    "exampleCn": "气温骤降后，后院小池塘一夜之间就结冰了。",
+    "collocations": [
+      "freeze solid",
+      "past: froze",
+      "freezing cold"
+    ],
+    "spectrumScore": 32,
+    "dimensions": [
+      {
+        "label": "温度火力",
+        "value": 2
+      },
+      {
+        "label": "形态改变",
+        "value": 94
+      },
+      {
+        "label": "稳定性",
+        "value": 96
+      }
+    ],
+    "tags": [
+      "水与弹跳"
+    ],
+    "theaterGroupId": "phys-water"
+  },
+  {
+    "id": "spill",
+    "word": "spill",
+    "phonetic": "/spɪl/",
+    "pos": "v.",
+    "sceneId": "physics",
+    "meaningCn": "洒出；打翻泼出",
+    "meaningEn": "to accidentally flow or fall out over the edge of a cup or container",
+    "nuanceTipCn": "手一歪把满满一杯水或牛奶哗啦一下打翻洒满桌子！",
+    "nuanceTipEn": "Accidentally tipping over and splashing out of a cup.",
+    "exampleEn": "Oops! Watch your elbow so you don’t spill the juice.",
+    "exampleCn": "哎呀！小心胳膊肘别把果汁打翻洒了。",
+    "collocations": [
+      "spill milk",
+      "spill everywhere",
+      "past: spilled"
+    ],
+    "spectrumScore": 76,
+    "dimensions": [
+      {
+        "label": "突然爆发",
+        "value": 85
+      },
+      {
+        "label": "动态位移",
+        "value": 90
+      },
+      {
+        "label": "安全警示",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "水与弹跳"
+    ],
+    "theaterGroupId": "phys-water"
+  },
+  {
+    "id": "dent",
+    "word": "dent",
+    "phonetic": "/dent/",
+    "pos": "v./n.",
+    "sceneId": "physics",
+    "meaningCn": "凹陷；磕出瘪坑",
+    "meaningEn": "to make a small hollow dip on a hard surface without breaking it open",
+    "nuanceTipCn": "比 crack（裂纹）和 smash（碎裂）轻得多，金属表面被小球砸瘪一个浅坑。",
+    "nuanceTipEn": "Pushing a shallow hollow dimple into metal without cracking it.",
+    "exampleEn": "A falling acorn left a tiny dent on the shiny car hood.",
+    "exampleCn": "一颗落下的橡果把亮闪闪的车盖磕出了个小瘪坑。",
+    "collocations": [
+      "small dent",
+      "dent the can",
+      "pop out a dent"
+    ],
+    "spectrumScore": 64,
+    "dimensions": [
+      {
+        "label": "破坏程度",
+        "value": 45
+      },
+      {
+        "label": "完整保持",
+        "value": 85
+      },
+      {
+        "label": "冲击力度",
+        "value": 78
+      }
+    ],
+    "tags": [
+      "破碎破坏"
+    ],
+    "theaterGroupId": "phys-break"
   },
 ];

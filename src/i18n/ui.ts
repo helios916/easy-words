@@ -241,7 +241,7 @@ export const UI_TEXT: Record<UiLang, UiStrings> = {
     homeCatHome: '🏠 居家与穿搭',
     homeCatLife: '🚗 看病与出行',
     supportCtaBadge: '公益共享 · 22 大场景全免费开放',
-    supportCtaHeadline: '22 个高频场景、286 个动画单词已全部上线！',
+    supportCtaHeadline: '22 个高频场景、404 个动画单词已全部上线！',
     supportCtaDesc:
       '从各种酱汁的区别、烹饪火候到理发、看病和开车——EasyWords 坚持免费公益共享、不设付费墙。如果这些小动画帮到了你或孩子，欢迎请作者喝杯咖啡，支持我们持续打磨更多实用场景！',
     supportCtaBtn: '☕ 请作者喝杯咖啡，支持公益维护',
@@ -370,7 +370,7 @@ export const UI_TEXT: Record<UiLang, UiStrings> = {
     homeCatHome: '🏠 Home & Style',
     homeCatLife: '🚗 Health & Life',
     supportCtaBadge: 'Free & Open · All 22 Scenes Live',
-    supportCtaHeadline: '22 Real-Life Scenes · 286 Animated Words Ready!',
+    supportCtaHeadline: '22 Real-Life Scenes · 404 Animated Words Ready!',
     supportCtaDesc:
       'From sauces and cooking heat to haircuts, doctor visits, driving, and DIY tools — EasyWords stays 100% free with zero paywalls. Buy me a coffee if these animations helped you or your kids!',
     supportCtaBtn: '☕ Buy Me a Coffee to Support EasyWords',

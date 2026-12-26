@@ -31,6 +31,27 @@ export const HANDS_THEATERS: MinimalPairGroup[] = [
         feelingCn: '整只手用力握紧挤压，把里面的东西挤出来。',
         fullSentence: 'Leo firmly squeezed the wet sponge.',
       },
+      {
+        wordId: "pat",
+        conjugated: "patted",
+        feelingCn: "张开手掌一下下温柔轻拍以示安抚或赞赏。",
+        feelingEn: "Soft flat-hand taps showing warmth or praise.",
+        fullSentence: "He gently patted the sleepy dog.",
+      },
+      {
+        wordId: "scratch",
+        conjugated: "scratched",
+        feelingCn: "手指甲快速来回抓挠缓解瘙痒。",
+        feelingEn: "Quick fingernail strokes to scratch an itch.",
+        fullSentence: "She scratched the itchy mosquito bite.",
+      },
+      {
+        wordId: "snap",
+        conjugated: "snapped",
+        feelingCn: "手指一弹发出清脆响亮的“啪”声！",
+        feelingEn: "Crisp pop from flicking thumb and middle finger.",
+        fullSentence: "He snapped his fingers to the beat.",
+      },
     ],
   },
   {
@@ -62,6 +83,13 @@ export const HANDS_THEATERS: MinimalPairGroup[] = [
         conjugated: 'dropped',
         feelingCn: '松开手，让东西掉下去。',
         fullSentence: 'Tom accidentally dropped the ball.',
+      },
+      {
+        wordId: "grab",
+        conjugated: "grabbed",
+        feelingCn: "手掌猛地张开收拢，飞快一把抓住！",
+        feelingEn: "Snatching something quickly in one brisk grab.",
+        fullSentence: "She quickly grabbed the heavy bag.",
       },
     ],
   },
@@ -435,5 +463,153 @@ export const HANDS_WORDS: WordItem[] = [
     exampleEn: 'Can you help me lift this suitcase into the trunk?',
     exampleCn: '你能帮我把这个行李箱抬进后备箱吗？',
     theaterGroupId: 'hand-move',
+  },
+  {
+    "id": "grab",
+    "word": "grab",
+    "phonetic": "/ɡræb/",
+    "pos": "v.",
+    "sceneId": "hands",
+    "meaningCn": "一把抓住；迅速拿",
+    "meaningEn": "to seize or take hold of something quickly and often firmly",
+    "nuanceTipCn": "赶时间出门一把抓起钥匙和外套，比 take 更有速度和干脆感。",
+    "nuanceTipEn": "Quickly snatching or seizing something in one brisk motion.",
+    "exampleEn": "Grab your umbrella quickly before the downpour starts!",
+    "exampleCn": "暴雨要来了，快一把抓起雨伞！",
+    "collocations": [
+      "grab a coffee",
+      "grab your coat",
+      "quick grab"
+    ],
+    "spectrumScore": 68,
+    "dimensions": [
+      {
+        "label": "速度感",
+        "value": 90
+      },
+      {
+        "label": "力度",
+        "value": 76
+      },
+      {
+        "label": "突然度",
+        "value": 85
+      }
+    ],
+    "tags": [
+      "推拉搬运"
+    ],
+    "theaterGroupId": "hand-move"
+  },
+  {
+    "id": "pat",
+    "word": "pat",
+    "phonetic": "/pæt/",
+    "pos": "v.",
+    "sceneId": "hands",
+    "meaningCn": "轻拍（安抚/夸奖）",
+    "meaningEn": "to touch gently and repeatedly with a flat open hand",
+    "nuanceTipCn": "像摸小狗头、轻拍小朋友肩膀安慰鼓励那样温柔友好。",
+    "nuanceTipEn": "Gentle flat-hand taps expressing comfort, praise, or affection.",
+    "exampleEn": "She gently patted the sleepy puppy on its head.",
+    "exampleCn": "她轻轻拍了拍打瞌睡的小狗脑袋。",
+    "collocations": [
+      "pat on the back",
+      "pat the dog",
+      "gentle pat"
+    ],
+    "spectrumScore": 28,
+    "dimensions": [
+      {
+        "label": "力度",
+        "value": 22
+      },
+      {
+        "label": "友好温度",
+        "value": 96
+      },
+      {
+        "label": "柔和度",
+        "value": 90
+      }
+    ],
+    "tags": [
+      "示意互动"
+    ],
+    "theaterGroupId": "hand-touch"
+  },
+  {
+    "id": "scratch",
+    "word": "scratch",
+    "phonetic": "/skrætʃ/",
+    "pos": "v.",
+    "sceneId": "hands",
+    "meaningCn": "抓挠；刮划",
+    "meaningEn": "to rub your skin or a surface with sharp fingernails to relieve an itch",
+    "nuanceTipCn": "蚊子包痒得受不了就用指甲来回抓挠，也可指不小心划花屏幕。",
+    "nuanceTipEn": "Rapid fingernail strokes relieving an itch—or leaving a mark.",
+    "exampleEn": "Try not to scratch the mosquito bite or it will swell more.",
+    "exampleCn": "尽量别去抓挠蚊子包，不然会肿得更厉害。",
+    "collocations": [
+      "scratch an itch",
+      "scratch the screen",
+      "stop scratching"
+    ],
+    "spectrumScore": 54,
+    "dimensions": [
+      {
+        "label": "速度频率",
+        "value": 92
+      },
+      {
+        "label": "抓挠冲动",
+        "value": 95
+      },
+      {
+        "label": "力度",
+        "value": 52
+      }
+    ],
+    "tags": [
+      "触碰按压"
+    ],
+    "theaterGroupId": "hand-touch"
+  },
+  {
+    "id": "snap",
+    "word": "snap",
+    "phonetic": "/snæp/",
+    "pos": "v.",
+    "sceneId": "hands",
+    "meaningCn": "打响指；咔嚓折断",
+    "meaningEn": "to flick your thumb and middle finger for a crisp sound, or break sharply",
+    "nuanceTipCn": "听歌打节拍时啪地打个响指，清脆又带劲。",
+    "nuanceTipEn": "Flicking fingers for a crisp pop—or snapping something short.",
+    "exampleEn": "He snapped his fingers in rhythm with the jazz song.",
+    "exampleCn": "他跟着爵士乐节奏清脆地打着响指。",
+    "collocations": [
+      "snap fingers",
+      "snap in half",
+      "crisp snap"
+    ],
+    "spectrumScore": 66,
+    "dimensions": [
+      {
+        "label": "清脆声响",
+        "value": 96
+      },
+      {
+        "label": "突然度",
+        "value": 92
+      },
+      {
+        "label": "爆发力度",
+        "value": 84
+      }
+    ],
+    "tags": [
+      "示意互动"
+    ],
+    "theaterGroupId": "hand-touch"
   },
 ];

@@ -36,6 +36,20 @@ export const HAIRCUTS_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Clippering the entire head evenly to an ultra-short buzz.',
         fullSentence: 'For summer, Tom asked the barber to buzz it all short.',
       },
+      {
+        wordId: "undercut",
+        conjugated: "an undercut",
+        feelingCn: "两侧推光推短、头顶留长对比鲜明的清爽发型。",
+        feelingEn: "Short buzzed sides contrasting with long hair on top.",
+        fullSentence: "He asked the barber for an undercut with clean sides.",
+      },
+      {
+        wordId: "crew-cut",
+        conjugated: "a crew cut",
+        feelingCn: "比全寸头稍长一点、两侧收紧的干练短发。",
+        feelingEn: "Neat, ultra-low-maintenance short cut, fuller on top.",
+        fullSentence: "He keeps things easy with a crew cut every month.",
+      },
     ],
   },
   {
@@ -80,6 +94,13 @@ export const HAIRCUTS_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Twisting hair up into a neat round knot on top.',
         fullSentence: 'Every morning, Lily twists her hair into a bun for school.',
       },
+      {
+        wordId: "bob",
+        conjugated: "a chin-length bob",
+        feelingCn: "齐到下巴位置的经典短直发，轻盈又修饰脸型。",
+        feelingEn: "Classic sleek short cut ending around the jawline.",
+        fullSentence: "She smiled at her fresh look with a chin-length bob.",
+      },
     ],
   },
   {
@@ -109,6 +130,27 @@ export const HAIRCUTS_THEATERS: MinimalPairGroup[] = [
         feelingCn: '一边吹热风一边用圆梳把头发吹出蓬松弧度。',
         feelingEn: 'Styling damp hair smooth and bouncy with warm air.',
         fullSentence: 'Before the party, she decided to blow-dry her hair smoothly.',
+      },
+      {
+        wordId: "curls",
+        conjugated: "bouncy curls",
+        feelingCn: "一圈圈跟着节奏弹跳的饱满卷发。",
+        feelingEn: "Springy, voluminous loops full of natural bounce.",
+        fullSentence: "The stylist shaped her natural bouncy curls.",
+      },
+      {
+        wordId: "highlights",
+        conjugated: "caramel highlights",
+        feelingCn: "挑出几缕染亮，让整体发色更有光泽层次。",
+        feelingEn: "Lighter sunlit streaks woven throughout for depth.",
+        fullSentence: "She brightened her hair with caramel highlights.",
+      },
+      {
+        wordId: "gel",
+        conjugated: "styled with gel",
+        feelingCn: "用定型发胶抓出利落不塌的尖刺造型！",
+        feelingEn: "Firm-hold gel locking sharp spikes firmly in place.",
+        fullSentence: "He stepped out sharply styled with gel.",
       },
     ],
   },
@@ -378,5 +420,227 @@ export const HAIRCUTS_WORDS: WordItem[] = [
     exampleEn: 'Because of the summer heat, he buzzed his hair super short.',
     exampleCn: '夏天太热了，他干脆把头发推成了超短寸头。',
     theaterGroupId: 'hair-cut',
+  },
+  {
+    "id": "undercut",
+    "word": "undercut",
+    "phonetic": "/ˈʌn.dər.kʌt/",
+    "pos": "n.",
+    "sceneId": "haircuts",
+    "meaningCn": "侧剃底削发型",
+    "meaningEn": "a haircut with very short or shaved sides and much longer hair on top",
+    "nuanceTipCn": "顶部留长可抓造型、两侧和后脑勺推短，层次反差鲜明清爽。",
+    "nuanceTipEn": "Short buzzed sides paired with dramatically longer hair on top.",
+    "exampleEn": "He asked the barber for a clean undercut with a textured top.",
+    "exampleCn": "他让理发师剪了个利落的侧剃发型，头顶留出纹理。",
+    "collocations": [
+      "clean undercut",
+      "shaved sides",
+      "long on top"
+    ],
+    "spectrumScore": 76,
+    "dimensions": [
+      {
+        "label": "造型改变",
+        "value": 86
+      },
+      {
+        "label": "渐变过渡",
+        "value": 72
+      },
+      {
+        "label": "整洁度",
+        "value": 90
+      }
+    ],
+    "tags": [
+      "烫染造型"
+    ],
+    "theaterGroupId": "hair-cut"
+  },
+  {
+    "id": "bob",
+    "word": "bob",
+    "phonetic": "/bɒb/",
+    "pos": "n.",
+    "sceneId": "haircuts",
+    "meaningCn": "波波头（齐下巴短发）",
+    "meaningEn": "a classic short-to-medium straight haircut cut even around the jaw",
+    "nuanceTipCn": "经典减龄的齐下巴短发，干练修饰脸型、吹干特别快。",
+    "nuanceTipEn": "Classic even jaw-length haircut that frames the face neatly.",
+    "exampleEn": "She traded her long hair for a sleek chin-length bob.",
+    "exampleCn": "她把长发剪成了利落的齐下巴波波头。",
+    "collocations": [
+      "chin-length bob",
+      "classic bob",
+      "short bob"
+    ],
+    "spectrumScore": 56,
+    "dimensions": [
+      {
+        "label": "修饰脸型",
+        "value": 94
+      },
+      {
+        "label": "整洁度",
+        "value": 88
+      },
+      {
+        "label": "剪短程度",
+        "value": 68
+      }
+    ],
+    "tags": [
+      "日常发型"
+    ],
+    "theaterGroupId": "hair-style"
+  },
+  {
+    "id": "crew-cut",
+    "word": "crew cut",
+    "phonetic": "/ˈkruː kʌt/",
+    "pos": "n.",
+    "sceneId": "haircuts",
+    "meaningCn": "圆寸/平头短发",
+    "meaningEn": "a neat short men’s haircut slightly longer on top than the sides",
+    "nuanceTipCn": "比寸头（buzz）稍微留长一点，头顶平滑规整、特别精神好打理。",
+    "nuanceTipEn": "Tidy short cut slightly longer on top than buzzed sides.",
+    "exampleEn": "A classic crew cut takes almost zero styling in the morning.",
+    "exampleCn": "经典短平头早上起来几乎不用打理就很有精神。",
+    "collocations": [
+      "classic crew cut",
+      "short crew cut",
+      "trim the sides"
+    ],
+    "spectrumScore": 62,
+    "dimensions": [
+      {
+        "label": "剪短程度",
+        "value": 80
+      },
+      {
+        "label": "整洁度",
+        "value": 96
+      },
+      {
+        "label": "快捷顺手",
+        "value": 95
+      }
+    ],
+    "tags": [
+      "剪发修整"
+    ],
+    "theaterGroupId": "hair-cut"
+  },
+  {
+    "id": "curls",
+    "word": "curls",
+    "phonetic": "/kɜːrlz/",
+    "pos": "n.",
+    "sceneId": "haircuts",
+    "meaningCn": "卷发；弹性小卷",
+    "meaningEn": "bouncy spring-like loops or rings formed naturally or by curling",
+    "nuanceTipCn": "弹力十足的螺旋卷弧度，走路时会跟着一弹一弹的。",
+    "nuanceTipEn": "Springy, bouncy loops full of volume and movement.",
+    "exampleEn": "She used a light mousse to keep her soft curls bouncy.",
+    "exampleCn": "她抹了点轻盈摩丝让柔卷发保持弹性蓬松。",
+    "collocations": [
+      "bouncy curls",
+      "loose curls",
+      "natural curls"
+    ],
+    "spectrumScore": 72,
+    "dimensions": [
+      {
+        "label": "卷曲弹力",
+        "value": 98
+      },
+      {
+        "label": "蓬松弧度",
+        "value": 92
+      },
+      {
+        "label": "可爱活泼",
+        "value": 85
+      }
+    ],
+    "tags": [
+      "烫染造型"
+    ],
+    "theaterGroupId": "hair-finish"
+  },
+  {
+    "id": "highlights",
+    "word": "highlights",
+    "phonetic": "/ˈhaɪ.laɪts/",
+    "pos": "n.",
+    "sceneId": "haircuts",
+    "meaningCn": "挑染",
+    "meaningEn": "lighter streaks of color dyed into select strands to add brightness",
+    "nuanceTipCn": "不是整头染浅，而是挑出几缕刷成浅金色增加立体光线感。",
+    "nuanceTipEn": "Sunlit lighter streaks woven into hair for dimension.",
+    "exampleEn": "Subtle caramel highlights made her brown hair look brighter.",
+    "exampleCn": "柔和的焦糖色挑染让她的深棕发色更有光泽立体感。",
+    "collocations": [
+      "blonde highlights",
+      "subtle highlights",
+      "add highlights"
+    ],
+    "spectrumScore": 74,
+    "dimensions": [
+      {
+        "label": "色彩变化",
+        "value": 78
+      },
+      {
+        "label": "蓬松层次",
+        "value": 84
+      },
+      {
+        "label": "视觉辨识",
+        "value": 86
+      }
+    ],
+    "tags": [
+      "烫染造型"
+    ],
+    "theaterGroupId": "hair-finish"
+  },
+  {
+    "id": "gel",
+    "word": "gel",
+    "phonetic": "/dʒel/",
+    "pos": "n./v.",
+    "sceneId": "haircuts",
+    "meaningCn": "发胶定型（抓刺头）",
+    "meaningEn": "a clear thick styling product used to spike or lock hair firmly in place",
+    "nuanceTipCn": "定型力超强，抹一点就能把头发抓出尖尖利落的造型。",
+    "nuanceTipEn": "Clear firm-hold product for sharp spikes or sleek styles.",
+    "exampleEn": "A dab of hair gel kept his spiky look neat all day.",
+    "exampleCn": "抹一点发胶让他的刺头造型一整天不塌。",
+    "collocations": [
+      "hair gel",
+      "spiky hair",
+      "strong hold gel"
+    ],
+    "spectrumScore": 68,
+    "dimensions": [
+      {
+        "label": "持久定型",
+        "value": 98
+      },
+      {
+        "label": "光泽亮度",
+        "value": 82
+      },
+      {
+        "label": "整洁度",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "烫染造型"
+    ],
+    "theaterGroupId": "hair-finish"
   },
 ];

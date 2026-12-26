@@ -31,6 +31,20 @@ export const WEATHER_THEATERS: MinimalPairGroup[] = [
         feelingCn: '一阵强风呼啸着刮过，把树枝吹得猛烈摇晃。',
         fullSentence: 'Outside the window, the wind began to gust.',
       },
+      {
+        wordId: "breeze",
+        conjugated: "a gentle breeze",
+        feelingCn: "轻柔舒服的小风吹过，树叶轻轻摇曳。",
+        feelingEn: "Pleasant light wind fluttering a single leaf.",
+        fullSentence: "A gentle breeze cooled the evening park.",
+      },
+      {
+        wordId: "gale",
+        conjugated: "a fierce gale",
+        feelingCn: "持续呼啸猛吹、把树枝都压弯的大强风！",
+        feelingEn: "Fierce howling wind bending trees sideways.",
+        fullSentence: "A fierce gale bent the tall trees.",
+      },
     ],
   },
   {
@@ -63,6 +77,20 @@ export const WEATHER_THEATERS: MinimalPairGroup[] = [
         feelingCn: '水面或星光像洒了碎钻一样微微波动闪烁。',
         fullSentence: 'In the moonlight, the lake shimmered gently.',
       },
+      {
+        wordId: "frost",
+        conjugated: "morning frost",
+        feelingCn: "寒冷清晨悄然铺开的雪白精致冰花结晶。",
+        feelingEn: "Sparkling ice crystals decorating a cold window.",
+        fullSentence: "Morning frost sparkled across the glass.",
+      },
+      {
+        wordId: "sparkle",
+        conjugated: "sparkled",
+        feelingCn: "像碎钻一样一粒粒明快闪耀的清亮星光！",
+        feelingEn: "Crisp tiny flashes dancing brightly in the sun.",
+        fullSentence: "The fresh snow sparkled in the sun.",
+      },
     ],
   },
   {
@@ -88,6 +116,20 @@ export const WEATHER_THEATERS: MinimalPairGroup[] = [
         conjugated: 'shimmered',
         feelingCn: '阳光照在轻轻晃动的水面上，泛出碎碎的微光。',
         fullSentence: 'Watch how the water shimmered in the sunlight.',
+      },
+      {
+        wordId: "mist",
+        conjugated: "soft mist",
+        feelingCn: "像薄纱一样在低空轻盈飘散的朦胧水雾。",
+        feelingEn: "Light, dreamy veil of vapor drifting smoothly.",
+        fullSentence: "Soft mist drifted over the lake.",
+      },
+      {
+        wordId: "splash",
+        conjugated: "splashed",
+        feelingCn: "踩进水洼那一瞬水花欢快地向四周飞溅！",
+        feelingEn: "Lively spray of water bursting outward.",
+        fullSentence: "The kids splashed joyfully in the puddle.",
       },
     ],
   },
@@ -303,5 +345,227 @@ export const WEATHER_WORDS: WordItem[] = [
     exampleEn: 'A bright bolt of lightning flashed across the dark sky.',
     exampleCn: '一道刺眼的闪电划破了漆黑的夜空。',
     theaterGroupId: 'weather-light',
+  },
+  {
+    "id": "breeze",
+    "word": "breeze",
+    "phonetic": "/briːz/",
+    "pos": "n.",
+    "sceneId": "weather",
+    "meaningCn": "微风；和风",
+    "meaningEn": "a light, gentle, refreshing wind that softly moves leaves",
+    "nuanceTipCn": "夏天傍晚吹在脸上最舒服的温柔小风，树叶轻轻摇晃。",
+    "nuanceTipEn": "A soft, pleasant gentle wind that cools your face.",
+    "exampleEn": "A cool evening breeze rustled the leaves in the park.",
+    "exampleCn": "凉爽的晚风轻轻吹拂着公园里的树叶。",
+    "collocations": [
+      "cool breeze",
+      "sea breeze",
+      "gentle breeze"
+    ],
+    "spectrumScore": 24,
+    "dimensions": [
+      {
+        "label": "风力强度",
+        "value": 28
+      },
+      {
+        "label": "轻柔度",
+        "value": 95
+      },
+      {
+        "label": "清爽度",
+        "value": 96
+      }
+    ],
+    "tags": [
+      "雨雪风"
+    ],
+    "theaterGroupId": "weather-rain"
+  },
+  {
+    "id": "gale",
+    "word": "gale",
+    "phonetic": "/ɡeɪl/",
+    "pos": "n.",
+    "sceneId": "weather",
+    "meaningCn": "强风；大风",
+    "meaningEn": "a very strong, fierce wind capable of bending trees sideways",
+    "nuanceTipCn": "比 gust（一阵阵风）更持久更猛烈，伞都容易被吹翻的大风。",
+    "nuanceTipEn": "Fierce sustained wind strong enough to bend branches.",
+    "exampleEn": "The coastal gale blew fiercely across the empty pier.",
+    "exampleCn": "海边的猛烈强风呼啸着刮过空荡荡的码头。",
+    "collocations": [
+      "strong gale",
+      "gale-force wind",
+      "coastal gale"
+    ],
+    "spectrumScore": 92,
+    "dimensions": [
+      {
+        "label": "风力强度",
+        "value": 96
+      },
+      {
+        "label": "强度",
+        "value": 94
+      },
+      {
+        "label": "安全警示",
+        "value": 86
+      }
+    ],
+    "tags": [
+      "雨雪风"
+    ],
+    "theaterGroupId": "weather-rain"
+  },
+  {
+    "id": "frost",
+    "word": "frost",
+    "phonetic": "/frɒst/",
+    "pos": "n.",
+    "sceneId": "weather",
+    "meaningCn": "霜；结霜冰晶",
+    "meaningEn": "a thin sparkling white layer of ice crystals forming on cold surfaces",
+    "nuanceTipCn": "深秋或冬天清晨窗玻璃和草坪上铺着的那层闪亮冰花。",
+    "nuanceTipEn": "Delicate white ice crystals forming on cold mornings.",
+    "exampleEn": "Thin white frost sparkled across the car windshield at dawn.",
+    "exampleCn": "清晨薄薄的白霜在汽车挡风玻璃上闪闪发亮。",
+    "collocations": [
+      "morning frost",
+      "light frost",
+      "frost on grass"
+    ],
+    "spectrumScore": 32,
+    "dimensions": [
+      {
+        "label": "温度火力",
+        "value": 5
+      },
+      {
+        "label": "亮度强度",
+        "value": 70
+      },
+      {
+        "label": "精细度",
+        "value": 90
+      }
+    ],
+    "tags": [
+      "光影变化"
+    ],
+    "theaterGroupId": "weather-light"
+  },
+  {
+    "id": "mist",
+    "word": "mist",
+    "phonetic": "/mɪst/",
+    "pos": "n.",
+    "sceneId": "weather",
+    "meaningCn": "薄雾；水汽",
+    "meaningEn": "a light cloud of tiny water droplets floating gently near the ground",
+    "nuanceTipCn": "比浓雾（fog）更薄更诗意，清晨山谷或瀑布旁朦胧的薄纱。",
+    "nuanceTipEn": "Delicate veil of soft water vapor drifting low.",
+    "exampleEn": "Soft silver mist drifted quietly over the morning lake.",
+    "exampleCn": "柔和的银色薄雾静静飘荡在清晨的湖面上。",
+    "collocations": [
+      "morning mist",
+      "light mist",
+      "shrouded in mist"
+    ],
+    "spectrumScore": 28,
+    "dimensions": [
+      {
+        "label": "密度覆盖",
+        "value": 65
+      },
+      {
+        "label": "柔和度",
+        "value": 96
+      },
+      {
+        "label": "清晰度",
+        "value": 42
+      }
+    ],
+    "tags": [
+      "水面动态"
+    ],
+    "theaterGroupId": "weather-water"
+  },
+  {
+    "id": "sparkle",
+    "word": "sparkle",
+    "phonetic": "/ˈspɑːr.kəl/",
+    "pos": "v.",
+    "sceneId": "weather",
+    "meaningCn": "闪闪发光；闪烁",
+    "meaningEn": "to shine with many tiny bright crisp flashes of light like diamonds or snow",
+    "nuanceTipCn": "阳光照在新鲜积雪、钻石或清澈眼睛上那种一粒粒跳动的光点。",
+    "nuanceTipEn": "Crisp tiny diamond-like pinpoints flashing brightly.",
+    "exampleEn": "Fresh snow began to sparkle in the bright winter sunshine.",
+    "exampleCn": "新鲜的白雪在明媚冬日阳光下开始闪闪发光。",
+    "collocations": [
+      "sparkle brightly",
+      "sparkling eyes",
+      "snow sparkles"
+    ],
+    "spectrumScore": 60,
+    "dimensions": [
+      {
+        "label": "微闪频率",
+        "value": 96
+      },
+      {
+        "label": "亮度强度",
+        "value": 85
+      },
+      {
+        "label": "可爱活泼",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "光影变化"
+    ],
+    "theaterGroupId": "weather-light"
+  },
+  {
+    "id": "splash",
+    "word": "splash",
+    "phonetic": "/splæʃ/",
+    "pos": "v./n.",
+    "sceneId": "weather",
+    "meaningCn": "溅起水花；泼水",
+    "meaningEn": "to scatter water upward in lively messy drops from a sudden hit",
+    "nuanceTipCn": "小朋友穿着雨靴啪嗒踩进水洼，水花四面八方飞溅！",
+    "nuanceTipEn": "Sudden lively burst of flying water droplets.",
+    "exampleEn": "Kids laughed loudly as they splashed through the puddle.",
+    "exampleCn": "孩子们笑着在水洼里踩得水花四溅。",
+    "collocations": [
+      "make a splash",
+      "splash water",
+      "splash in puddles"
+    ],
+    "spectrumScore": 78,
+    "dimensions": [
+      {
+        "label": "突然爆发",
+        "value": 88
+      },
+      {
+        "label": "动态位移",
+        "value": 90
+      },
+      {
+        "label": "愉悦度",
+        "value": 92
+      }
+    ],
+    "tags": [
+      "水面动态"
+    ],
+    "theaterGroupId": "weather-water"
   },
 ];

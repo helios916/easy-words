@@ -117,8 +117,11 @@ export const CulinaryAnimator: React.FC<AnimatorProps> = ({
             <line x1="20" y1="112" x2="140" y2="112" stroke="#E5DDD2" strokeWidth="3" strokeLinecap="round" />
             <rect x="34" y="72" width="92" height="34" rx="10" fill="#B84B14" stroke={OUTLINE} strokeWidth="3" />
             <path d="M37 86 L123 86 L123 99 Q123 103 118 103 L42 103 Q37 103 37 99 Z" fill="#8C3D19" />
-            <rect x="58" y="68" width="44" height="24" rx="8" fill="#C97343" stroke={OUTLINE} strokeWidth="3" />
+            <rect x="58" y="68" width="44" height="24" rx="8" fill="#C97343" stroke={OUTLINE} strokeWidth="3" style={anim('ew-bob', 2.0)} />
+            <circle cx="50" cy="90" r="3" fill="#FFCA3A" style={anim('ew-rise-fade', 1.8)} />
+            <circle cx="110" cy="92" r="2.5" fill="#FFCA3A" style={anim('ew-rise-fade', 2.1)} />
             <path d="M40 58 Q80 46 120 58 Z" fill="#D5DCE4" stroke={OUTLINE} strokeWidth="3" style={anim('ew-bob', 1.5)} />
+            <path d="M62 42 Q58 32 64 24 M98 42 Q102 32 96 24" fill="none" stroke="#9EA7B0" strokeWidth="2.6" strokeLinecap="round" style={anim('ew-rise-fade', 1.7)} />
           </g>
         );
       case 'bake':
@@ -408,7 +411,6 @@ export const CulinaryAnimator: React.FC<AnimatorProps> = ({
           </g>
         );
       case 'crush':
-      default:
         return (
           <g>
             <path d="M40 76 Q80 116 120 76 Z" fill="#BFC7D1" stroke={OUTLINE} strokeWidth="3" />
@@ -416,6 +418,91 @@ export const CulinaryAnimator: React.FC<AnimatorProps> = ({
             <circle cx="88" cy="78" r="6" fill="#E8D7B2" stroke={OUTLINE} strokeWidth="2" />
             <g style={{ transformOrigin: '88px 66px', ...anim('ew-hammer', 1.0) }}>
               <rect x="74" y="24" width="14" height="44" rx="7" fill="#9E7B56" stroke={OUTLINE} strokeWidth="3" />
+            </g>
+          </g>
+        );
+      // COOKING (+4)
+      case 'defrost':
+        return (
+          <g>
+            <line x1="22" y1="108" x2="138" y2="108" stroke="#E5DDD2" strokeWidth="3" strokeLinecap="round" />
+            <rect x="46" y="54" width="68" height="44" rx="10" fill="#D8F3FF" stroke="#3B9EE8" strokeWidth="3" />
+            <ellipse cx="80" cy="76" rx="22" ry="12" fill="#F29B7B" stroke={OUTLINE} strokeWidth="2.5" style={anim('ew-pulse', 2.0)} />
+            <circle cx="56" cy="100" r="4" fill="#8CD3FA" style={anim('ew-drip', 1.4)} />
+            <circle cx="102" cy="100" r="4" fill="#8CD3FA" style={anim('ew-drip', 1.7)} />
+          </g>
+        );
+      case 'preheat':
+        return (
+          <g>
+            <rect x="32" y="34" width="96" height="74" rx="10" fill="#EAECEF" stroke={OUTLINE} strokeWidth="3" />
+            <rect x="44" y="46" width="72" height="46" rx="6" fill="#FFE0A3" stroke="#E86C3A" strokeWidth="3" style={anim('ew-pulse', 1.3)} />
+            <path d="M58 68 Q70 54 80 68 Q90 54 102 68" fill="none" stroke="#E53935" strokeWidth="4" strokeLinecap="round" />
+            <text x="80" y="84" textAnchor="middle" fontSize="11" fontWeight="800" fill="#A62828" fontFamily="ui-sans-serif, system-ui, sans-serif">200°C</text>
+          </g>
+        );
+      case 'broil':
+        return (
+          <g>
+            <rect x="32" y="30" width="96" height="78" rx="10" fill="#4E5660" stroke={OUTLINE} strokeWidth="3" />
+            <line x1="42" y1="42" x2="118" y2="42" stroke="#FF6B2B" strokeWidth="6" strokeLinecap="round" style={anim('ew-pulse', 0.8)} />
+            <path d="M56 50 L56 64 M80 50 L80 66 M104 50 L104 64" stroke="#FFCA3A" strokeWidth="3.5" strokeLinecap="round" style={anim('ew-drip', 0.8)} />
+            <rect x="48" y="76" width="64" height="18" rx="6" fill="#B85334" stroke={OUTLINE} strokeWidth="2.8" />
+          </g>
+        );
+      case 'baste':
+        return (
+          <g>
+            <line x1="22" y1="108" x2="138" y2="108" stroke="#E5DDD2" strokeWidth="3" strokeLinecap="round" />
+            <ellipse cx="80" cy="86" rx="34" ry="18" fill="#D4743B" stroke={OUTLINE} strokeWidth="3" />
+            <g style={{ transformOrigin: '108px 28px', ...anim('ew-wiggle', 1.3) }}>
+              <line x1="112" y1="22" x2="78" y2="54" stroke="#8C5A3C" strokeWidth="5" strokeLinecap="round" />
+              <rect x="66" y="48" width="18" height="14" rx="3" fill="#FFCA3A" stroke={OUTLINE} strokeWidth="2.4" />
+            </g>
+            <circle cx="72" cy="68" r="4" fill="#FFCA3A" style={anim('ew-drip', 1.1)} />
+            <circle cx="92" cy="70" r="3.5" fill="#FFCA3A" style={anim('ew-drip', 1.4)} />
+          </g>
+        );
+      // PREP (+4)
+      case 'core':
+        return (
+          <g>
+            <circle cx="80" cy="74" r="28" fill="#E85A4F" stroke={OUTLINE} strokeWidth="3" />
+            <path d="M80 46 Q86 34 94 36" fill="none" stroke="#52C46E" strokeWidth="4" strokeLinecap="round" />
+            <rect x="73" y="24" width="14" height="58" rx="5" fill="#CBD3DC" stroke={OUTLINE} strokeWidth="2.5" style={anim('ew-dip', 1.3)} />
+          </g>
+        );
+      case 'skewer':
+        return (
+          <g>
+            <line x1="20" y1="90" x2="140" y2="42" stroke="#D9A86C" strokeWidth="4.5" strokeLinecap="round" />
+            <rect x="44" y="66" width="18" height="18" rx="4" fill="#E85A4F" stroke={OUTLINE} strokeWidth="2.5" transform="rotate(-22 53 75)" style={anim('ew-bob', 1.4)} />
+            <rect x="70" y="56" width="18" height="18" rx="4" fill="#52C46E" stroke={OUTLINE} strokeWidth="2.5" transform="rotate(-22 79 65)" style={anim('ew-bob', 1.6)} />
+            <rect x="96" y="46" width="18" height="18" rx="4" fill="#FFCA3A" stroke={OUTLINE} strokeWidth="2.5" transform="rotate(-22 105 55)" style={anim('ew-bob', 1.8)} />
+          </g>
+        );
+      case 'stuff':
+        return (
+          <g>
+            <path d="M48 64 Q80 56 112 64 L106 102 Q80 112 54 102 Z" fill="#52C46E" stroke={OUTLINE} strokeWidth="3" strokeLinejoin="round" />
+            <g style={anim('ew-press-down', 1.3)}>
+              <circle cx="70" cy="48" r="8" fill="#F29F38" stroke={OUTLINE} strokeWidth="2.2" />
+              <circle cx="88" cy="44" r="8" fill="#FFE082" stroke={OUTLINE} strokeWidth="2.2" />
+              <circle cx="80" cy="54" r="7" fill="#E85A4F" stroke={OUTLINE} strokeWidth="2.2" />
+            </g>
+          </g>
+        );
+      case 'coat':
+      default:
+        return (
+          <g>
+            <path d="M32 66 Q80 114 128 66 Z" fill="#FFF8EE" stroke={OUTLINE} strokeWidth="3" />
+            <ellipse cx="80" cy="68" rx="46" ry="12" fill="#F2D09B" stroke={OUTLINE} strokeWidth="2.6" />
+            <g style={anim('ew-bob', 1.3)}>
+              <rect x="54" y="44" width="52" height="24" rx="10" fill="#E8A44B" stroke={OUTLINE} strokeWidth="2.8" />
+              <circle cx="66" cy="54" r="2.2" fill="#FFF6DE" />
+              <circle cx="84" cy="58" r="2.5" fill="#FFF6DE" />
+              <circle cx="94" cy="52" r="2" fill="#FFF6DE" />
             </g>
           </g>
         );

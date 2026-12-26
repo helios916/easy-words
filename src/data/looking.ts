@@ -37,6 +37,27 @@ export const LOOKING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '震惊得嘴巴都合不拢，目瞪口呆地傻看。',
         fullSentence: 'Sam gaped at the giant whale.',
       },
+      {
+        wordId: "watch",
+        conjugated: "watched",
+        feelingCn: "专注盯着不断变化的画面或动作持续看。",
+        feelingEn: "Following something moving attentively over time.",
+        fullSentence: "We watched the exciting game together.",
+      },
+      {
+        wordId: "spot",
+        conjugated: "spotted",
+        feelingCn: "视线像雷达锁定目标一样，一眼揪出来！",
+        feelingEn: "Suddenly noticing a detail hiding in plain sight.",
+        fullSentence: "She spotted her friend in the crowd.",
+      },
+      {
+        wordId: "glimpse",
+        conjugated: "glimpsed",
+        feelingCn: "目标一闪而过，只来得及抓住一个瞬间画面。",
+        feelingEn: "An accidental split-second sight rushing past.",
+        fullSentence: "He glimpsed the train rushing past.",
+      },
     ],
   },
   {
@@ -68,6 +89,27 @@ export const LOOKING_THEATERS: MinimalPairGroup[] = [
         conjugated: 'scanned',
         feelingCn: '眼睛像雷达一样快速从左到右扫视寻找东西。',
         fullSentence: 'Lily scanned the dark room for her keys.',
+      },
+      {
+        wordId: "observe",
+        conjugated: "observed",
+        feelingCn: "拿放大镜静静观察，不漏掉每一个细节。",
+        feelingEn: "Calm, systematic studying of tiny details.",
+        fullSentence: "The kids observed the ants closely.",
+      },
+      {
+        wordId: "browse",
+        conjugated: "browsed",
+        feelingCn: "没有特定目标，轻松滑过去随便逛逛看看。",
+        feelingEn: "Relaxed casual scanning across books or pages.",
+        fullSentence: "She browsed the shelves casually.",
+      },
+      {
+        wordId: "overlook",
+        conjugated: "overlooked",
+        feelingCn: "眼神一滑而过，刚好漏掉了红圈里的细节！",
+        feelingEn: "Skipping right past a tiny detail you meant to see.",
+        fullSentence: "He accidentally overlooked one tiny typo.",
       },
     ],
   },
@@ -351,5 +393,227 @@ export const LOOKING_WORDS: WordItem[] = [
     exampleEn: 'They sat on the hill and gazed at the sunset.',
     exampleCn: '他们坐在山坡上，静静凝望着日落。',
     theaterGroupId: 'look-brief',
+  },
+  {
+    "id": "watch",
+    "word": "watch",
+    "phonetic": "/wɒtʃ/",
+    "pos": "v.",
+    "sceneId": "looking",
+    "meaningCn": "观看（动态过程）",
+    "meaningEn": "to look attentively at something moving or changing over time",
+    "nuanceTipCn": "看电影、看球赛、看孩子玩耍这种会动的过程都用 watch。",
+    "nuanceTipEn": "Following moving action—movies, sports, or kids—over time.",
+    "exampleEn": "We curled up on the sofa to watch a funny movie.",
+    "exampleCn": "我们窝在沙发上看了一部搞笑电影。",
+    "collocations": [
+      "watch a movie",
+      "watch closely",
+      "watch the game"
+    ],
+    "spectrumScore": 68,
+    "dimensions": [
+      {
+        "label": "停留时长",
+        "value": 88
+      },
+      {
+        "label": "专注度",
+        "value": 85
+      },
+      {
+        "label": "动态位移",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "专注观察"
+    ],
+    "theaterGroupId": "look-brief"
+  },
+  {
+    "id": "spot",
+    "word": "spot",
+    "phonetic": "/spɒt/",
+    "pos": "v.",
+    "sceneId": "looking",
+    "meaningCn": "一眼发现；认出",
+    "meaningEn": "to suddenly notice someone or something hard to see in a crowd",
+    "nuanceTipCn": "在人海里一眼瞄到朋友，或在树丛中突然发现一只松鼠。",
+    "nuanceTipEn": "Suddenly catching sight of something hidden in a crowd.",
+    "exampleEn": "Can you spot the red bird hiding in the tall pine tree?",
+    "exampleCn": "你能一眼找出藏在高高松树里的红鸟吗？",
+    "collocations": [
+      "spot a friend",
+      "easy to spot",
+      "hard to spot"
+    ],
+    "spectrumScore": 42,
+    "dimensions": [
+      {
+        "label": "突然爆发",
+        "value": 92
+      },
+      {
+        "label": "精准度",
+        "value": 94
+      },
+      {
+        "label": "停留时长",
+        "value": 25
+      }
+    ],
+    "tags": [
+      "快速一瞥"
+    ],
+    "theaterGroupId": "look-brief"
+  },
+  {
+    "id": "glimpse",
+    "word": "glimpse",
+    "phonetic": "/ɡlɪmps/",
+    "pos": "v.",
+    "sceneId": "looking",
+    "meaningCn": "瞥见（一闪而过）",
+    "meaningEn": "to catch a very quick, incomplete sight of something moving past",
+    "nuanceTipCn": "坐在飞驰列车上窗外一闪而过的彩虹或背影，比 glance 更偶然。",
+    "nuanceTipEn": "An accidental, split-second view of something rushing by.",
+    "exampleEn": "I only glimpsed her wave before the subway doors shut.",
+    "exampleCn": "地铁门合上前，我只一闪而过瞥见她挥了挥手。",
+    "collocations": [
+      "catch a glimpse",
+      "brief glimpse",
+      "glimpse through"
+    ],
+    "spectrumScore": 18,
+    "dimensions": [
+      {
+        "label": "停留时长",
+        "value": 12
+      },
+      {
+        "label": "突然爆发",
+        "value": 88
+      },
+      {
+        "label": "清晰度",
+        "value": 35
+      }
+    ],
+    "tags": [
+      "快速一瞥"
+    ],
+    "theaterGroupId": "look-brief"
+  },
+  {
+    "id": "observe",
+    "word": "observe",
+    "phonetic": "/əbˈzɜːrv/",
+    "pos": "v.",
+    "sceneId": "looking",
+    "meaningCn": "仔细观察",
+    "meaningEn": "to examine something calmly and carefully, often to learn or study",
+    "nuanceTipCn": "像科学家拿放大镜研究叶片或老师观察学生表现一样系统认真。",
+    "nuanceTipEn": "Calm, careful watching to understand details or patterns.",
+    "exampleEn": "The kids used a magnifying glass to observe the busy ants.",
+    "exampleCn": "孩子们拿着放大镜认真观察忙碌的小蚂蚁。",
+    "collocations": [
+      "observe closely",
+      "observe nature",
+      "carefully observe"
+    ],
+    "spectrumScore": 82,
+    "dimensions": [
+      {
+        "label": "专注度",
+        "value": 96
+      },
+      {
+        "label": "精准度",
+        "value": 92
+      },
+      {
+        "label": "停留时长",
+        "value": 90
+      }
+    ],
+    "tags": [
+      "专注观察"
+    ],
+    "theaterGroupId": "look-effort"
+  },
+  {
+    "id": "browse",
+    "word": "browse",
+    "phonetic": "/braʊz/",
+    "pos": "v.",
+    "sceneId": "looking",
+    "meaningCn": "随意浏览；闲逛",
+    "meaningEn": "to look casually through books, shops, or web pages with no rush",
+    "nuanceTipCn": "没有非买不可的目标，在书店架子间随便翻翻看看。",
+    "nuanceTipEn": "Looking casually through shelves or websites with no rush.",
+    "exampleEn": "I like to browse the neighborhood bookstore on rainy Sundays.",
+    "exampleCn": "下雨的周日我喜欢去街角书店随便逛逛翻翻书。",
+    "collocations": [
+      "browse books",
+      "browse online",
+      "just browsing"
+    ],
+    "spectrumScore": 52,
+    "dimensions": [
+      {
+        "label": "随意度",
+        "value": 92
+      },
+      {
+        "label": "放松程度",
+        "value": 90
+      },
+      {
+        "label": "视线移动",
+        "value": 84
+      }
+    ],
+    "tags": [
+      "好奇窥探"
+    ],
+    "theaterGroupId": "look-effort"
+  },
+  {
+    "id": "overlook",
+    "word": "overlook",
+    "phonetic": "/ˌoʊ.vərˈlʊk/",
+    "pos": "v.",
+    "sceneId": "looking",
+    "meaningCn": "漏看；忽略",
+    "meaningEn": "to fail to notice a detail or mistake while scanning quickly",
+    "nuanceTipCn": "校对邮件时没看到那个小错别字，视线直接从上面滑过去了。",
+    "nuanceTipEn": "Missing a small mistake right in front of your eyes.",
+    "exampleEn": "In my rush, I overlooked one typo on the first page.",
+    "exampleCn": "我太赶了，把第一页的一个错别字给漏看了。",
+    "collocations": [
+      "overlook a detail",
+      "easily overlooked",
+      "overlook a typo"
+    ],
+    "spectrumScore": 34,
+    "dimensions": [
+      {
+        "label": "专注度",
+        "value": 20
+      },
+      {
+        "label": "视线移动",
+        "value": 85
+      },
+      {
+        "label": "精准度",
+        "value": 25
+      }
+    ],
+    "tags": [
+      "专注观察"
+    ],
+    "theaterGroupId": "look-effort"
   },
 ];

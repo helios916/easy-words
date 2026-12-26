@@ -36,6 +36,13 @@ export const CLEANING_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Lightly whisking surface dust off shelves.',
         fullSentence: 'Before the guests arrive, Tom will dust the bookshelf in the living room.',
       },
+      {
+        wordId: "scrape",
+        conjugated: "scraped",
+        feelingCn: "拿平口刮刀用力刮掉粘牢的焦垢和胶渍。",
+        feelingEn: "Pushing a flat blade to peel off stuck residue.",
+        fullSentence: "She scraped the burnt bits off the baking tray.",
+      },
     ],
   },
   {
@@ -80,6 +87,20 @@ export const CLEANING_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Twisting tight with both hands to squeeze water out.',
         fullSentence: 'Maya wrung out the wet towel over the sink.',
       },
+      {
+        wordId: "disinfect",
+        conjugated: "disinfected",
+        feelingCn: "用消毒喷雾彻底杀灭看不见的细菌。",
+        feelingEn: "Spraying surfaces to wipe out germs completely.",
+        fullSentence: "She disinfected the kitchen counter thoroughly.",
+      },
+      {
+        wordId: "unclog",
+        conjugated: "unclogged",
+        feelingCn: "上下按压皮搋子，冲开堵住的下水道！",
+        feelingEn: "Plunging a blocked pipe until water flows again.",
+        fullSentence: "He unclogged the bathroom drain in two minutes.",
+      },
     ],
   },
   {
@@ -123,6 +144,13 @@ export const CLEANING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '清理扔掉不再需要的杂物，还桌面一片清爽空间！',
         feelingEn: 'Clearing away unneeded clutter for a calm, open space.',
         fullSentence: 'On Saturday morning, Dad decluttered the messy desk step by step.',
+      },
+      {
+        wordId: "air-out",
+        conjugated: "aired out",
+        feelingCn: "推开窗户引入微风，把闷味和湿气吹散。",
+        feelingEn: "Opening windows to swap stale air for fresh breeze.",
+        fullSentence: "They aired out the sunny bedroom each morning.",
       },
     ],
   },
@@ -436,5 +464,153 @@ export const CLEANING_WORDS: WordItem[] = [
     exampleEn: 'You’ll need a stiff brush to scrub the muddy sneakers clean.',
     exampleCn: '你得用硬毛刷才能把沾满泥巴的运动鞋刷干净。',
     theaterGroupId: 'clean-wash',
+  },
+  {
+    "id": "disinfect",
+    "word": "disinfect",
+    "phonetic": "/ˌdɪs.ɪnˈfekt/",
+    "pos": "v.",
+    "sceneId": "cleaning",
+    "meaningCn": "消毒杀菌",
+    "meaningEn": "to clean a surface with a special liquid that kills germs and bacteria",
+    "nuanceTipCn": "比普通 wipe 更彻底，专门用喷雾或酒精消灭门把手和台面细菌。",
+    "nuanceTipEn": "Spray and kill germs on doorknobs, sinks, and countertops.",
+    "exampleEn": "Remember to disinfect the kitchen counter after handling raw chicken.",
+    "exampleCn": "处理完生鸡肉记得给厨房台面喷液消毒。",
+    "collocations": [
+      "disinfect surfaces",
+      "disinfectant spray",
+      "kill germs"
+    ],
+    "spectrumScore": 78,
+    "dimensions": [
+      {
+        "label": "去污力度",
+        "value": 92
+      },
+      {
+        "label": "安全谨慎",
+        "value": 95
+      },
+      {
+        "label": "科技省力",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "轻柔擦拭"
+    ],
+    "theaterGroupId": "clean-wash"
+  },
+  {
+    "id": "unclog",
+    "word": "unclog",
+    "phonetic": "/ʌnˈklɒɡ/",
+    "pos": "v.",
+    "sceneId": "cleaning",
+    "meaningCn": "疏通（下水道）",
+    "meaningEn": "to clear a blockage so water can flow freely down a drain or pipe",
+    "nuanceTipCn": "水槽或马桶堵住了，拿皮搋子上下一压一吸把堵塞疏通。",
+    "nuanceTipEn": "Use a plunger to force a blocked drain open again.",
+    "exampleEn": "He used a rubber plunger to unclog the bathroom sink.",
+    "exampleCn": "他用橡胶皮搋子疏通了浴室水槽。",
+    "collocations": [
+      "unclog the drain",
+      "unclog the sink",
+      "use a plunger"
+    ],
+    "spectrumScore": 84,
+    "dimensions": [
+      {
+        "label": "去污力度",
+        "value": 90
+      },
+      {
+        "label": "力度",
+        "value": 88
+      },
+      {
+        "label": "决断力",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "水洗冲刷"
+    ],
+    "theaterGroupId": "clean-wash"
+  },
+  {
+    "id": "air-out",
+    "word": "air out",
+    "phonetic": "/ˌeər ˈaʊt/",
+    "pos": "phr. v.",
+    "sceneId": "cleaning",
+    "meaningCn": "开窗通风晾晒",
+    "meaningEn": "to open windows so fresh air removes stale smells or dampness",
+    "nuanceTipCn": "打扫完或雨后打开窗户，让清新的穿堂风把潮气和异味吹走。",
+    "nuanceTipEn": "Let fresh breeze blow stale odors and moisture out of a room.",
+    "exampleEn": "Open the balcony window to air out the bedroom every morning.",
+    "exampleCn": "每天早上开阳台窗给卧室通通风、散散味。",
+    "collocations": [
+      "air out the room",
+      "fresh air",
+      "open windows"
+    ],
+    "spectrumScore": 32,
+    "dimensions": [
+      {
+        "label": "清爽度",
+        "value": 95
+      },
+      {
+        "label": "放松程度",
+        "value": 85
+      },
+      {
+        "label": "风力强度",
+        "value": 60
+      }
+    ],
+    "tags": [
+      "整理收纳"
+    ],
+    "theaterGroupId": "clean-tidy"
+  },
+  {
+    "id": "scrape",
+    "word": "scrape",
+    "phonetic": "/skreɪp/",
+    "pos": "v.",
+    "sceneId": "cleaning",
+    "meaningCn": "刮除（污渍/干垢）",
+    "meaningEn": "to push a flat sharp blade along a surface to peel off stuck dirt",
+    "nuanceTipCn": "贴在锅底或玻璃上的干硬焦垢、旧贴纸，用刮刀平着刮掉。",
+    "nuanceTipEn": "Slide a flat blade under sticky or burnt bits to lift them off.",
+    "exampleEn": "Scrape the burnt crumbs off the baking tray with a metal scraper.",
+    "exampleCn": "用金属刮刀把烤盘上烤焦的残渣刮掉。",
+    "collocations": [
+      "scrape off",
+      "scrape the pan",
+      "glass scraper"
+    ],
+    "spectrumScore": 74,
+    "dimensions": [
+      {
+        "label": "去污力度",
+        "value": 86
+      },
+      {
+        "label": "摩擦动作",
+        "value": 90
+      },
+      {
+        "label": "精准度",
+        "value": 72
+      }
+    ],
+    "tags": [
+      "地面清洁"
+    ],
+    "theaterGroupId": "clean-floor"
   },
 ];

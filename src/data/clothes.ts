@@ -50,6 +50,20 @@ export const CLOTHES_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Sliding feet effortlessly into easy shoes without laces.',
         fullSentence: 'Before stepping outside, Leo slipped on his loafers in two seconds.',
       },
+      {
+        wordId: "cuff",
+        conjugated: "cuffed",
+        feelingCn: "把裤脚或袖口平整折起一两道，清爽有型。",
+        feelingEn: "Folding hems upward into a crisp, intentional cuff.",
+        fullSentence: "He cuffed his jeans neatly above his sneakers.",
+      },
+      {
+        wordId: "layer-up",
+        conjugated: "layered up",
+        feelingCn: "衬衫外再叠针织背心或外套，保暖又有层次。",
+        feelingEn: "Stacking cozy layers for changing temperatures.",
+        fullSentence: "She layered up warmly before stepping outside.",
+      },
     ],
   },
   {
@@ -93,6 +107,20 @@ export const CLOTHES_THEATERS: MinimalPairGroup[] = [
         feelingCn: '袖口或裤脚边缘磨损，散出细细的毛边线头。',
         feelingEn: 'Worn edges unraveling into fuzzy little threads.',
         fullSentence: 'Looking in the mirror, Maya noticed her cuffs were frayed today.',
+      },
+      {
+        wordId: "stain",
+        conjugated: "stained",
+        feelingCn: "白衬衫上蹭到一团显眼的咖啡或酱汁印子。",
+        feelingEn: "Stubborn coffee or sauce mark soaked into fabric.",
+        fullSentence: "Oh no, the coffee stained his crisp white shirt!",
+      },
+      {
+        wordId: "pill",
+        conjugated: "pilled",
+        feelingCn: "毛衣表面因为反复摩擦长出一颗颗小毛球。",
+        feelingEn: "Tiny fuzzy fiber balls popping up on worn knitwear.",
+        fullSentence: "The soft wool sweater pilled slightly at the sleeves.",
       },
     ],
   },
@@ -436,5 +464,153 @@ export const CLOTHES_WORDS: WordItem[] = [
     exampleEn: 'The old denim shorts had cute frayed hems along the bottom.',
     exampleCn: '那条旧牛仔短裤底边有着俏皮的磨毛流苏边。',
     theaterGroupId: 'cloth-fit',
+  },
+  {
+    "id": "cuff",
+    "word": "cuff",
+    "phonetic": "/kʌf/",
+    "pos": "v.",
+    "sceneId": "clothes",
+    "meaningCn": "挽起裤脚/袖口",
+    "meaningEn": "to fold the bottom edge of trousers or sleeves neatly upward",
+    "nuanceTipCn": "比随意 roll up 更利落平整，牛仔裤折起一两道露脚踝超显比例。",
+    "nuanceTipEn": "Fold pant hems or sleeves neatly upward for a crisp edge.",
+    "exampleEn": "She cuffed her jeans once to show off her white sneakers.",
+    "exampleCn": "她把牛仔裤脚利落挽起一折，露出小白鞋。",
+    "collocations": [
+      "cuffed jeans",
+      "cuff the sleeves",
+      "neat cuff"
+    ],
+    "spectrumScore": 54,
+    "dimensions": [
+      {
+        "label": "穿搭造型",
+        "value": 90
+      },
+      {
+        "label": "整洁仪式",
+        "value": 85
+      },
+      {
+        "label": "精细动作",
+        "value": 72
+      }
+    ],
+    "tags": [
+      "穿衣动作"
+    ],
+    "theaterGroupId": "cloth-action"
+  },
+  {
+    "id": "layer-up",
+    "word": "layer up",
+    "phonetic": "/ˌleɪ.ər ˈʌp/",
+    "pos": "phr. v.",
+    "sceneId": "clothes",
+    "meaningCn": "叠穿（多穿几层）",
+    "meaningEn": "to wear several layers of clothing for warmth or easy style adjustment",
+    "nuanceTipCn": "早晚温差大时“洋葱式穿衣”，热了脱外套、冷了再套上。",
+    "nuanceTipEn": "Put on multiple breathable layers to adapt to shifting weather.",
+    "exampleEn": "Layer up with a cardigan and coat—it drops below ten tonight.",
+    "exampleCn": "多叠穿件针织衫和外套，今晚要降到十度以下。",
+    "collocations": [
+      "layer up warmly",
+      "dress in layers",
+      "autumn layering"
+    ],
+    "spectrumScore": 66,
+    "dimensions": [
+      {
+        "label": "舒适温暖",
+        "value": 92
+      },
+      {
+        "label": "穿搭造型",
+        "value": 88
+      },
+      {
+        "label": "厚重感",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "穿衣动作"
+    ],
+    "theaterGroupId": "cloth-action"
+  },
+  {
+    "id": "stain",
+    "word": "stain",
+    "phonetic": "/steɪn/",
+    "pos": "v./n.",
+    "sceneId": "clothes",
+    "meaningCn": "弄脏；留下污渍",
+    "meaningEn": "to leave a stubborn colored mark on fabric that is hard to wash out",
+    "nuanceTipCn": "咖啡、红酒或酱汁洒在白衬衫上留下的明显印子。",
+    "nuanceTipEn": "A stubborn colored mark left behind by coffee, wine, or sauce.",
+    "exampleEn": "Be careful—that red pasta sauce will stain your white shirt.",
+    "exampleCn": "小心！那红意面酱会把你的白衬衫染上污渍。",
+    "collocations": [
+      "coffee stain",
+      "remove a stain",
+      "stain your shirt"
+    ],
+    "spectrumScore": 70,
+    "dimensions": [
+      {
+        "label": "外伤可见",
+        "value": 85
+      },
+      {
+        "label": "去污力度",
+        "value": 78
+      },
+      {
+        "label": "负面油湿",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "版型质感"
+    ],
+    "theaterGroupId": "cloth-fit"
+  },
+  {
+    "id": "pill",
+    "word": "pill",
+    "phonetic": "/pɪl/",
+    "pos": "v.",
+    "sceneId": "clothes",
+    "meaningCn": "起毛球",
+    "meaningEn": "to form tiny fuzzy balls of loose fiber on sweaters after wear",
+    "nuanceTipCn": "羊毛衫或卫衣摩擦多了表面冒出的一颗颗小毛球。",
+    "nuanceTipEn": "Tiny fuzzy lint balls gathering on sweater fabric from friction.",
+    "exampleEn": "My favorite knit sweater started to pill under the sleeves.",
+    "exampleCn": "我最爱的那件毛衣袖口摩擦后开始起毛球了。",
+    "collocations": [
+      "sweater pills",
+      "fabric shaver",
+      "stop pilling"
+    ],
+    "spectrumScore": 58,
+    "dimensions": [
+      {
+        "label": "磨损旧感",
+        "value": 84
+      },
+      {
+        "label": "视觉辨识",
+        "value": 65
+      },
+      {
+        "label": "精细动作",
+        "value": 60
+      }
+    ],
+    "tags": [
+      "版型质感"
+    ],
+    "theaterGroupId": "cloth-fit"
   },
 ];

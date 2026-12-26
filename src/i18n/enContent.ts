@@ -11,154 +11,154 @@ export const SCENE_EN: Record<
 > = {
   walking: {
     descriptionEn:
-      'From sneaky tiptoes to full-speed sprints — see speed, stride, and attitude in 16 walking animations.',
+      'From sneaky tiptoes and crawls to full-speed sprints — see speed, stride, and attitude in 20 walking animations.',
     spectrumLabelEn: 'Speed & Tension Spectrum',
     spectrumLowLabelEn: 'Quiet / Slow',
     spectrumHighLabelEn: 'Burst / Sprint',
   },
   hands: {
     descriptionEn:
-      'Tap, press, pinch, squeeze, twist, stir, or pour — master 16 everyday hand actions visually.',
+      'Tap, press, grab, pat, scratch, snap, twist, or pour — master 20 everyday hand actions visually.',
     spectrumLabelEn: 'Force & Control Spectrum',
     spectrumLowLabelEn: 'Light Gesture',
     spectrumHighLabelEn: 'Heavy Force',
   },
   looking: {
     descriptionEn:
-      'A quick glance, an angry glare, or a sneaky peek? Tell 12 ways of looking apart in seconds.',
+      'A quick glimpse, an angry glare, or careful observing? Tell 18 ways of looking apart in seconds.',
     spectrumLabelEn: 'Gaze Duration Spectrum',
     spectrumLowLabelEn: 'Brief Glance',
     spectrumHighLabelEn: 'Long Gaze',
   },
   prepositions: {
     descriptionEn:
-      'No more memorizing rules — watch a lively buddy ball roll through, across, over, into, and around.',
+      'No more memorizing rules — watch a lively buddy ball float above, between, among, through, across, and off.',
     spectrumLabelEn: 'Static → Dynamic Path',
     spectrumLowLabelEn: 'Static Position',
     spectrumHighLabelEn: 'Motion Path',
   },
   expressions: {
     descriptionEn:
-      'Smile, grin, smirk, giggle, pout, or sob — feel the subtle emotion behind 12 facial expressions.',
+      'Smile, beam, smirk, scowl, sigh, gasp, or sob — feel the subtle emotion behind 18 facial expressions.',
     spectrumLabelEn: 'Expression Intensity',
     spectrumLowLabelEn: 'Subtle',
     spectrumHighLabelEn: 'Full Burst',
   },
   weather: {
     descriptionEn:
-      'Drizzle vs. downpour, glow vs. flicker vs. flash, drip vs. ripple — 10 nature & light motions.',
+      'Breeze vs. gale, drizzle vs. downpour, frost, mist, sparkle & splash — 16 nature & light motions.',
     spectrumLabelEn: 'Intensity Spectrum',
     spectrumLowLabelEn: 'Gentle / Soft',
     spectrumHighLabelEn: 'Sudden / Intense',
   },
   eating: {
     descriptionEn:
-      'Sip hot tea, crunch crisp chips, or devour a burger — 12 delicious eating & drinking verbs.',
+      'Taste, sip, crunch, gnaw, gargle, or gobble — 18 vivid eating & drinking verbs.',
     spectrumLabelEn: 'Pace & Sound Spectrum',
     spectrumLowLabelEn: 'Gentle Sip',
     spectrumHighLabelEn: 'Fast Devour',
   },
   speaking: {
     descriptionEn:
-      'Whisper a secret, mumble an excuse, chat happily, or yell out loud — 10 voice & tone verbs.',
+      'Murmur, whisper, blurt out, praise, scold, or yell — 16 voice & tone verbs.',
     spectrumLabelEn: 'Volume & Emotion Spectrum',
     spectrumLowLabelEn: 'Whisper Soft',
     spectrumHighLabelEn: 'Loud Yell',
   },
   postures: {
     descriptionEn:
-      'Shrug, bow, crouch, kneel, hop, jump, or leap — 12 expressive full-body posture animations.',
+      'Slouch, squat, balance, crouch, kneel, hop, or leap — 18 expressive full-body posture animations.',
     spectrumLabelEn: 'Motion Amplitude',
     spectrumLowLabelEn: 'Subtle Cue',
     spectrumHighLabelEn: 'Big Leap',
   },
   physics: {
     descriptionEn:
-      'Float vs. sink, bend vs. fold vs. tear, crack vs. shatter — 12 intuitive physical changes.',
+      'Expand vs. shrink, dissolve vs. freeze, spill, dent & shatter — 18 intuitive physical changes.',
     spectrumLabelEn: 'Force & Breakage Spectrum',
     spectrumLowLabelEn: 'Gentle Float',
     spectrumHighLabelEn: 'Shatter',
   },
   cooking: {
     descriptionEn:
-      'Steam vs. boil vs. simmer, sauté vs. stir-fry vs. deep-fry — master 16 kitchen heat techniques.',
+      'Defrost, preheat, steam, simmer, broil, baste, sauté & deep-fry — master 20 kitchen heat techniques.',
     spectrumLabelEn: 'Gentle Moist Heat → High-Heat Sear',
     spectrumLowLabelEn: 'Steam / Simmer',
     spectrumHighLabelEn: 'Deep-Fry / Sear',
   },
   sauces: {
     descriptionEn:
-      'Vinaigrette vs. dressing, gravy vs. glaze, pesto vs. salsa — tell 16 sauces & condiments apart.',
+      'Vinaigrette vs. dressing, gravy vs. glaze, pesto, guacamole, hummus & syrup — 22 vividly illustrated sauces.',
     spectrumLabelEn: 'Light Drizzle → Thick & Punchy',
     spectrumLowLabelEn: 'Light Vinaigrette',
     spectrumHighLabelEn: 'Bold & Spicy',
   },
   prep: {
     descriptionEn:
-      'Chop vs. dice vs. mince vs. julienne, whisk vs. knead vs. grate — 14 essential prep actions.',
+      'Chop vs. dice vs. mince, core, skewer, stuff & coat — 18 essential prep actions.',
     spectrumLabelEn: 'Gentle Prep → Fine / Heavy Work',
     spectrumLowLabelEn: 'Peel & Sift',
     spectrumHighLabelEn: 'Mince & Crush',
   },
   textures: {
     descriptionEn:
-      'Soggy vs. crispy vs. crunchy, creamy vs. gooey vs. flaky — 14 vivid food mouthfeel & flavor words.',
+      'Soggy vs. crispy vs. crunchy, stale, mushy, crumbly, bitter & sour — 20 vivid food mouthfeel & flavor words.',
     spectrumLabelEn: 'Soft & Moist → Crisp & Bold',
     spectrumLowLabelEn: 'Soft / Bland',
     spectrumHighLabelEn: 'Crunch / Spicy',
   },
   coffee: {
     descriptionEn:
-      'Espresso vs. americano, flat white vs. cappuccino vs. latte — decode 12 café drink orders effortlessly.',
+      'Espresso vs. flat white vs. cappuccino, affogato, frappe, boba & matcha — 18 detailed café drink cross-sections.',
     spectrumLabelEn: 'Pure Espresso → Creamy / Iced',
     spectrumLowLabelEn: 'Pure Shot',
     spectrumHighLabelEn: 'Milky / Cold Fizz',
   },
   cleaning: {
     descriptionEn:
-      'Dust vs. wipe, rinse vs. soak, sweep vs. mop vs. scrub — 14 home tidying & laundry verbs.',
+      'Dust, rinse, disinfect, unclog, air out, scrape & scrub — 18 home tidying & laundry verbs.',
     spectrumLabelEn: 'Light Dust → Deep Scrub',
     spectrumLowLabelEn: 'Dust & Sort',
     spectrumHighLabelEn: 'Wring & Scrub',
   },
   clothes: {
     descriptionEn:
-      'Baggy vs. snug, plaid vs. striped vs. polka-dot, wrinkled vs. frayed — 14 dressing & fabric words.',
+      'Cuff, layer up, baggy vs. snug, plaid vs. striped, stain & pill — 18 dressing & fabric words.',
     spectrumLabelEn: 'Quick Wear → Fit & Fabric Detail',
     spectrumLowLabelEn: 'Slip On / Fit',
     spectrumHighLabelEn: 'Pattern & Wear',
   },
   haircuts: {
     descriptionEn:
-      'Trim vs. buzz, bangs vs. layers vs. fade, ponytail vs. braid — 12 salon & daily hairstyle words.',
+      'Trim, undercut, bob, crew cut, curls, highlights, fade & gel — 18 salon & daily hairstyle words.',
     spectrumLabelEn: 'Quick Trim → Full Style & Perm',
     spectrumLowLabelEn: 'Trim & Part',
     spectrumHighLabelEn: 'Fade / Perm / Buzz',
   },
   health: {
     descriptionEn:
-      'Numb vs. tingle vs. itch, ache vs. throb vs. sting, shiver vs. sneeze — 14 exact doctor-visit words.',
+      'Numb, tingle, itch, cramp, nausea, rash, sprain & throb — 18 exact doctor-visit words.',
     spectrumLabelEn: 'Mild Sensation → Sharp Reaction',
     spectrumLowLabelEn: 'Numb / Itch',
     spectrumHighLabelEn: 'Sting / Throb',
   },
   driving: {
     descriptionEn:
-      'Yield vs. merge, brake vs. swerve vs. skid, parallel-park vs. u-turn — 12 road & driving verbs.',
+      'Yield, signal, pull over, tailgate, stall, carpool & detour — 18 road & driving verbs.',
     spectrumLabelEn: 'Steady Cruise → Urgent Maneuver',
     spectrumLowLabelEn: 'Yield & Steer',
     spectrumHighLabelEn: 'Swerve & Skid',
   },
   gestures: {
     descriptionEn:
-      'Hover vs. long-press, scroll vs. swipe vs. drag, archive vs. mute — 12 phone & screen actions.',
+      'Hover, double-tap, bookmark, paste, undo, filter & fullscreen — 18 phone & screen actions.',
     spectrumLabelEn: 'Light Hover → Drag & Zoom',
     spectrumLowLabelEn: 'Hover / Toggle',
     spectrumHighLabelEn: 'Swipe / Drag / Zoom',
   },
   diy: {
     descriptionEn:
-      'Measure vs. level, glue vs. tape, screw vs. drill vs. hammer vs. pry — 12 everyday tool verbs.',
+      'Measure, wrench, bolt, paint, caulk, file, solder, drill & hammer — 18 everyday tool verbs.',
     spectrumLabelEn: 'Measure & Stick → Heavy Tool Work',
     spectrumLowLabelEn: 'Measure & Tape',
     spectrumHighLabelEn: 'Drill & Hammer',
@@ -656,6 +656,10 @@ export const DIMENSION_EN: Record<string, string> = {
   能量消耗: 'Energy Used',
   放松程度: 'Relaxation',
   动态节奏: 'Dynamic Rhythm',
+  弯曲度: 'Back Curve',
+  体积变化: 'Volume Change',
+  覆盖: 'Coverage',
+  厚重感: 'Warm Weight',
 };
 
 export const WORD_NUANCE_EN: Record<string, string> = {

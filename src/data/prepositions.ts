@@ -25,6 +25,34 @@ export const PREPOSITIONS_THEATERS: MinimalPairGroup[] = [
         feelingCn: '在桌子或物体的正下方躲着。',
         fullSentence: 'The little ball is under the table.',
       },
+      {
+        wordId: "above",
+        conjugated: "above",
+        feelingCn: "悬在盒子上方、彼此之间留有明显空隙。",
+        feelingEn: "Hovering higher with open space underneath.",
+        fullSentence: "The ball floated high above the box.",
+      },
+      {
+        wordId: "below",
+        conjugated: "below",
+        feelingCn: "安静待在横梁或参照线较低的下方位置。",
+        feelingEn: "Positioned cleanly lower than the reference line.",
+        fullSentence: "The ball rested low below the shelf.",
+      },
+      {
+        wordId: "between",
+        conjugated: "between",
+        feelingCn: "左右各一个参照物，刚好卡在两者中间！",
+        feelingEn: "Centered neatly between two distinct sides.",
+        fullSentence: "The ball stayed right between the two boxes.",
+      },
+      {
+        wordId: "among",
+        conjugated: "among",
+        feelingCn: "被四周一群（3 个以上）同伴团团围在当中。",
+        feelingEn: "Surrounded by a crowd of three or more.",
+        fullSentence: "The ball hid brightly among the blue ones.",
+      },
     ],
   },
   {
@@ -69,6 +97,13 @@ export const PREPOSITIONS_THEATERS: MinimalPairGroup[] = [
         feelingCn: '从旁边擦身经过，继续往前走不作停留。',
         fullSentence: 'The ball rolled past the signpost.',
       },
+      {
+        wordId: "toward",
+        conjugated: "toward",
+        feelingCn: "锁定目标方向，一步步拉近距离但尚未到达。",
+        feelingEn: "Moving steadily closer in one clear direction.",
+        fullSentence: "The ball rolled steadily toward the box.",
+      },
     ],
   },
   {
@@ -94,6 +129,13 @@ export const PREPOSITIONS_THEATERS: MinimalPairGroup[] = [
         conjugated: 'onto',
         feelingCn: '动态过程：从低处一跃而起，落到台阶或桌面上。',
         fullSentence: 'The ball bounced onto the platform.',
+      },
+      {
+        wordId: "off",
+        conjugated: "off",
+        feelingCn: "离开原本贴着的表面向下掉落脱离。",
+        feelingEn: "Separating away and dropping from a top surface.",
+        fullSentence: "The ball bounced cleanly off the table.",
       },
     ],
   },
@@ -351,5 +393,227 @@ export const PREPOSITIONS_WORDS: WordItem[] = [
     exampleEn: 'The kids chased each other around the big oak tree.',
     exampleCn: '孩子们围着那棵大橡树互相追逐。',
     theaterGroupId: 'prep-cross',
+  },
+  {
+    "id": "above",
+    "word": "above",
+    "phonetic": "/əˈbʌv/",
+    "pos": "prep.",
+    "sceneId": "prepositions",
+    "meaningCn": "在……上方（不接触）",
+    "meaningEn": "higher than something else, with clear space in between",
+    "nuanceTipCn": "和 on（紧贴表面）不同，above 强调悬在正上方、中间有空隙。",
+    "nuanceTipEn": "Higher than another object without touching its surface.",
+    "exampleEn": "A cheerful paper lantern floated above the wooden box.",
+    "exampleCn": "一盏可爱的纸灯笼漂浮在木箱上方。",
+    "collocations": [
+      "above the clouds",
+      "float above",
+      "above eye level"
+    ],
+    "spectrumScore": 24,
+    "dimensions": [
+      {
+        "label": "高度感",
+        "value": 94
+      },
+      {
+        "label": "表面接触",
+        "value": 5
+      },
+      {
+        "label": "动态位移",
+        "value": 15
+      }
+    ],
+    "tags": [
+      "静态位置"
+    ],
+    "theaterGroupId": "prep-static"
+  },
+  {
+    "id": "below",
+    "word": "below",
+    "phonetic": "/bɪˈloʊ/",
+    "pos": "prep.",
+    "sceneId": "prepositions",
+    "meaningCn": "在……下方（较低处）",
+    "meaningEn": "at a lower level or position than something else",
+    "nuanceTipCn": "表示海拔、温度或楼层位置低于某个参照物。",
+    "nuanceTipEn": "Lower in height, level, or position than a reference.",
+    "exampleEn": "The temperature dropped below zero during the night.",
+    "exampleCn": "夜里气温降到了零度以下。",
+    "collocations": [
+      "below zero",
+      "below the line",
+      "far below"
+    ],
+    "spectrumScore": 20,
+    "dimensions": [
+      {
+        "label": "位置高低",
+        "value": 95
+      },
+      {
+        "label": "表面接触",
+        "value": 10
+      },
+      {
+        "label": "高度感",
+        "value": 12
+      }
+    ],
+    "tags": [
+      "静态位置"
+    ],
+    "theaterGroupId": "prep-static"
+  },
+  {
+    "id": "between",
+    "word": "between",
+    "phonetic": "/bɪˈtwiːn/",
+    "pos": "prep.",
+    "sceneId": "prepositions",
+    "meaningCn": "在两者之间",
+    "meaningEn": "in the middle space separating two distinct things or people",
+    "nuanceTipCn": "明确被“两个”东西一左一右夹在中间（超过两个用 among）。",
+    "nuanceTipEn": "Right in the middle space between two separate objects.",
+    "exampleEn": "The purple ball hovered right between the two boxes.",
+    "exampleCn": "紫色小球正好停在两个箱子的正中间。",
+    "collocations": [
+      "between two boxes",
+      "between A and B",
+      "sit between"
+    ],
+    "spectrumScore": 22,
+    "dimensions": [
+      {
+        "label": "空间包围",
+        "value": 78
+      },
+      {
+        "label": "精准度",
+        "value": 92
+      },
+      {
+        "label": "稳定性",
+        "value": 90
+      }
+    ],
+    "tags": [
+      "静态位置"
+    ],
+    "theaterGroupId": "prep-static"
+  },
+  {
+    "id": "among",
+    "word": "among",
+    "phonetic": "/əˈmʌŋ/",
+    "pos": "prep.",
+    "sceneId": "prepositions",
+    "meaningCn": "在三者及以上之中",
+    "meaningEn": "surrounded by or included inside a group of three or more things",
+    "nuanceTipCn": "当周围是一群人、一片树林或好多球（≥3 个）时用 among。",
+    "nuanceTipEn": "Surrounded inside a group of three or more items.",
+    "exampleEn": "The purple ball stood out brightly among the blue ones.",
+    "exampleCn": "紫色小球在一群蓝球中间显得格外显眼。",
+    "collocations": [
+      "among friends",
+      "among the trees",
+      "stand out among"
+    ],
+    "spectrumScore": 26,
+    "dimensions": [
+      {
+        "label": "空间包围",
+        "value": 95
+      },
+      {
+        "label": "密度覆盖",
+        "value": 85
+      },
+      {
+        "label": "视觉辨识",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "静态位置"
+    ],
+    "theaterGroupId": "prep-static"
+  },
+  {
+    "id": "toward",
+    "word": "toward",
+    "phonetic": "/tɔːrd/",
+    "pos": "prep.",
+    "sceneId": "prepositions",
+    "meaningCn": "朝向……移动",
+    "meaningEn": "in the direction of something, getting closer without yet arriving",
+    "nuanceTipCn": "重点在“朝向那个方向靠近”，并不保证已经撞到或进去了。",
+    "nuanceTipEn": "Heading in the direction of a target, closing the gap.",
+    "exampleEn": "The ball rolled steadily toward the tall purple box.",
+    "exampleCn": "小球稳稳地朝那个高高的紫色箱子滚过去。",
+    "collocations": [
+      "walk toward",
+      "move toward",
+      "head toward"
+    ],
+    "spectrumScore": 64,
+    "dimensions": [
+      {
+        "label": "向内趋势",
+        "value": 88
+      },
+      {
+        "label": "动态位移",
+        "value": 82
+      },
+      {
+        "label": "方向感",
+        "value": 96
+      }
+    ],
+    "tags": [
+      "路径轨迹"
+    ],
+    "theaterGroupId": "prep-cross"
+  },
+  {
+    "id": "off",
+    "word": "off",
+    "phonetic": "/ɒf/",
+    "pos": "prep.",
+    "sceneId": "prepositions",
+    "meaningCn": "从……表面落下/脱离",
+    "meaningEn": "away from and no longer touching a surface you were on",
+    "nuanceTipCn": "onto 的反义词：本来站在箱子上，结果掉了下去脱离表面。",
+    "nuanceTipEn": "Moving away from a surface—the opposite of onto.",
+    "exampleEn": "The toy ball bounced straight off the table edge.",
+    "exampleCn": "玩具球一下子从桌沿边弹掉下去了。",
+    "collocations": [
+      "fall off",
+      "take off",
+      "jump off"
+    ],
+    "spectrumScore": 70,
+    "dimensions": [
+      {
+        "label": "脱离感",
+        "value": 98
+      },
+      {
+        "label": "重力感",
+        "value": 85
+      },
+      {
+        "label": "动态位移",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "进出跨越"
+    ],
+    "theaterGroupId": "prep-inout"
   },
 ];

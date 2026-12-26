@@ -190,6 +190,43 @@ export const HomeStyleAnimator: React.FC<AnimatorProps> = ({
             </g>
           </g>
         );
+      // CLEANING (+4)
+      case 'disinfect':
+        return (
+          <g>
+            <rect x="44" y="48" width="38" height="58" rx="8" fill="#8CD3FA" stroke={OUTLINE} strokeWidth="3" />
+            <path d="M52 48 L52 34 L76 34 L82 40" fill="none" stroke={OUTLINE} strokeWidth="3" strokeLinecap="round" />
+            <path d="M88 38 L122 28 M90 46 L126 48 M88 54 L120 64" stroke="#34B37E" strokeWidth="3.2" strokeLinecap="round" style={anim('ew-pop', 0.9)} />
+          </g>
+        );
+      case 'unclog':
+        return (
+          <g>
+            <rect x="32" y="90" width="96" height="16" rx="4" fill="#CBD3DC" stroke={OUTLINE} strokeWidth="3" />
+            <g style={anim('ew-press-down', 1.0)}>
+              <line x1="80" y1="18" x2="80" y2="66" stroke="#8C5A3C" strokeWidth="6" strokeLinecap="round" />
+              <path d="M56 90 Q56 62 80 62 Q104 62 104 90 Z" fill="#E85A4F" stroke={OUTLINE} strokeWidth="3" />
+            </g>
+          </g>
+        );
+      case 'air-out':
+        return (
+          <g>
+            <rect x="34" y="28" width="92" height="72" rx="8" fill="#DDF5FF" stroke={OUTLINE} strokeWidth="3" />
+            <line x1="80" y1="28" x2="80" y2="100" stroke={OUTLINE} strokeWidth="3" />
+            <path d="M24 54 Q66 44 106 54 M34 74 Q76 64 120 74" fill="none" stroke="#34B37E" strokeWidth="3.5" strokeLinecap="round" style={anim('ew-slide-right', 1.6)} />
+          </g>
+        );
+      case 'scrape':
+        return (
+          <g>
+            <rect x="28" y="88" width="104" height="16" rx="4" fill="#E5DDD2" stroke={OUTLINE} strokeWidth="3" />
+            <g style={anim('ew-slide-x', 1.0)}>
+              <polygon points="56,88 86,88 78,60 64,60" fill="#BFC7D1" stroke={OUTLINE} strokeWidth="2.8" />
+              <rect x="64" y="34" width="14" height="26" rx="4" fill="#F27D42" stroke={OUTLINE} strokeWidth="2.6" />
+            </g>
+          </g>
+        );
 
       // CLOTHES (14)
       case 'slip-on':
@@ -251,32 +288,47 @@ export const HomeStyleAnimator: React.FC<AnimatorProps> = ({
           </g>
         );
       case 'striped':
-        return shirtBase('#FFFFFF', (
-          <>
-            {[54, 68, 82, 94].map((y) => (
-              <line key={y} x1="56" y1={y} x2="104" y2={y} stroke="#3B9EE8" strokeWidth="5" />
+        return (
+          <g style={{ transformOrigin: '80px 26px', ...anim('ew-wiggle', 2.4) }}>
+            <path d="M80 22 L62 36 L98 36 Z" fill="none" stroke={OUTLINE} strokeWidth="2.6" strokeLinejoin="round" />
+            {shirtBase('#FFFFFF', (
+              <>
+                {[54, 68, 82, 94].map((y) => (
+                  <line key={y} x1="56" y1={y} x2="104" y2={y} stroke="#3B9EE8" strokeWidth="6" />
+                ))}
+              </>
             ))}
-          </>
-        ));
+          </g>
+        );
       case 'plaid':
-        return shirtBase('#F27D42', (
-          <>
-            <line x1="68" y1="42" x2="68" y2="102" stroke={OUTLINE} strokeWidth="3" opacity="0.55" />
-            <line x1="92" y1="42" x2="92" y2="102" stroke={OUTLINE} strokeWidth="3" opacity="0.55" />
-            <line x1="56" y1="64" x2="104" y2="64" stroke={OUTLINE} strokeWidth="3" opacity="0.55" />
-            <line x1="56" y1="86" x2="104" y2="86" stroke={OUTLINE} strokeWidth="3" opacity="0.55" />
-          </>
-        ));
+        return (
+          <g style={{ transformOrigin: '80px 26px', ...anim('ew-wiggle', 2.6) }}>
+            <path d="M80 22 L62 36 L98 36 Z" fill="none" stroke={OUTLINE} strokeWidth="2.6" strokeLinejoin="round" />
+            {shirtBase('#F27D42', (
+              <>
+                <line x1="68" y1="42" x2="68" y2="102" stroke="#1B365D" strokeWidth="4" opacity="0.55" />
+                <line x1="92" y1="42" x2="92" y2="102" stroke="#1B365D" strokeWidth="4" opacity="0.55" />
+                <line x1="56" y1="64" x2="104" y2="64" stroke="#FFF2EB" strokeWidth="4" opacity="0.7" />
+                <line x1="56" y1="86" x2="104" y2="86" stroke="#1B365D" strokeWidth="4" opacity="0.55" />
+              </>
+            ))}
+          </g>
+        );
       case 'polka-dot':
-        return shirtBase('#FAD2E1', (
-          <>
-            <circle cx="68" cy="60" r="4.5" fill="#EC407A" />
-            <circle cx="90" cy="62" r="4.5" fill="#EC407A" />
-            <circle cx="78" cy="78" r="4.5" fill="#EC407A" />
-            <circle cx="66" cy="92" r="4.5" fill="#EC407A" />
-            <circle cx="92" cy="92" r="4.5" fill="#EC407A" />
-          </>
-        ));
+        return (
+          <g style={{ transformOrigin: '80px 26px', ...anim('ew-wiggle', 2.2) }}>
+            <path d="M80 22 L62 36 L98 36 Z" fill="none" stroke={OUTLINE} strokeWidth="2.6" strokeLinejoin="round" />
+            {shirtBase('#FAD2E1', (
+              <>
+                <circle cx="68" cy="60" r="5" fill="#EC407A" />
+                <circle cx="90" cy="62" r="5" fill="#EC407A" />
+                <circle cx="78" cy="78" r="5" fill="#EC407A" />
+                <circle cx="66" cy="92" r="5" fill="#EC407A" />
+                <circle cx="92" cy="92" r="5" fill="#EC407A" />
+              </>
+            ))}
+          </g>
+        );
       case 'wrinkled':
         return shirtBase('#E8E4DC', (
           <g style={anim('ew-shake-x', 1.4)}>
@@ -300,6 +352,36 @@ export const HomeStyleAnimator: React.FC<AnimatorProps> = ({
             </g>
           </g>
         );
+      // CLOTHES (+4)
+      case 'cuff':
+        return (
+          <g>
+            <rect x="54" y="28" width="52" height="72" rx="6" fill="#3A7BD5" stroke={OUTLINE} strokeWidth="3" />
+            <rect x="50" y="76" width="60" height="18" rx="4" fill="#90BFF9" stroke={OUTLINE} strokeWidth="3" style={anim('ew-bob', 1.3)} />
+          </g>
+        );
+      case 'layer-up':
+        return (
+          <g>
+            {shirtBase('#BFE0FA')}
+            <g style={anim('ew-bob', 1.6)}>
+              <path d="M56 50 L104 50 L104 106 L56 106 Z" fill="#F29F38" fillOpacity="0.88" stroke={OUTLINE} strokeWidth="2.8" />
+            </g>
+          </g>
+        );
+      case 'stain':
+        return shirtBase('#FFFFFF', (
+          <ellipse cx="80" cy="76" rx="14" ry="11" fill="#8C4F2B" opacity="0.85" style={{ transformOrigin: '80px 76px', ...anim('ew-pulse', 1.6) }} />
+        ));
+      case 'pill':
+        return shirtBase('#A4B8D8', (
+          <g style={anim('ew-pop', 1.4)}>
+            <circle cx="66" cy="64" r="3.5" fill={OUTLINE} />
+            <circle cx="92" cy="68" r="3" fill={OUTLINE} />
+            <circle cx="76" cy="84" r="3.5" fill={OUTLINE} />
+            <circle cx="90" cy="90" r="3" fill={OUTLINE} />
+          </g>
+        ));
 
       // HAIRCUTS (12)
       case 'trim':
@@ -315,10 +397,15 @@ export const HomeStyleAnimator: React.FC<AnimatorProps> = ({
           </g>
         );
       case 'part':
-        return headOutline(
+        return (
           <g>
-            <path d="M52 64 Q54 34 80 38 Q106 34 108 64 Q94 48 80 48 Q66 48 52 64 Z" fill="#6B442A" stroke={OUTLINE} strokeWidth="3" />
-            <line x1="80" y1="34" x2="80" y2="48" stroke="#FFF2EB" strokeWidth="3" strokeLinecap="round" />
+            {headOutline(
+              <g>
+                <path d="M52 64 Q54 34 80 38 Q106 34 108 64 Q94 48 80 48 Q66 48 52 64 Z" fill="#6B442A" stroke={OUTLINE} strokeWidth="3" />
+                <line x1="80" y1="34" x2="80" y2="48" stroke="#FFF2EB" strokeWidth="3.5" strokeLinecap="round" />
+              </g>
+            )}
+            <rect x="74" y="16" width="32" height="10" rx="3" fill="#EC6B92" stroke={OUTLINE} strokeWidth="2.2" style={anim('ew-slide-x', 1.6)} />
           </g>
         );
       case 'bangs':
@@ -359,16 +446,24 @@ export const HomeStyleAnimator: React.FC<AnimatorProps> = ({
           </g>
         );
       case 'layer':
-        return headOutline(
+        return (
           <g>
-            <path d="M48 88 Q48 34 80 34 Q112 34 112 88 L102 82 L106 68 L54 68 L58 82 Z" fill="#8C5A3C" stroke={OUTLINE} strokeWidth="3" />
+            {headOutline(
+              <path d="M46 88 Q46 34 80 34 Q114 34 114 88 L102 82 L106 68 L54 68 L58 82 Z" fill="#8C5A3C" stroke={OUTLINE} strokeWidth="3" />
+            )}
+            <line x1="42" y1="68" x2="118" y2="68" stroke="#FFCA3A" strokeWidth="2.5" strokeDasharray="4 4" style={anim('ew-pulse', 1.6)} />
           </g>
         );
       case 'fade':
-        return headOutline(
+        return (
           <g>
-            <path d="M54 58 Q54 34 80 34 Q106 34 106 58 Z" fill="#2C2825" />
-            <path d="M54 58 L54 70 M106 58 L106 70" stroke="#9E9890" strokeWidth="4" strokeLinecap="round" />
+            {headOutline(
+              <g>
+                <path d="M54 58 Q54 34 80 34 Q106 34 106 58 Z" fill="#2C2825" />
+                <path d="M54 58 L54 70 M106 58 L106 70" stroke="#9E9890" strokeWidth="4" strokeLinecap="round" />
+              </g>
+            )}
+            <rect x="116" y="48" width="16" height="28" rx="4" fill="#5C6BC0" stroke={OUTLINE} strokeWidth="2.4" style={anim('ew-dip', 1.2)} />
           </g>
         );
       case 'perm':
@@ -388,9 +483,53 @@ export const HomeStyleAnimator: React.FC<AnimatorProps> = ({
           </g>
         );
       case 'buzz':
+        return (
+          <g>
+            {headOutline(
+              <path d="M54 60 Q54 36 80 36 Q106 36 106 60 Q92 48 80 48 Q68 48 54 60 Z" fill="#4E4A47" stroke={OUTLINE} strokeWidth="3" />
+            )}
+            <rect x="66" y="16" width="28" height="14" rx="4" fill="#3A7BD5" stroke={OUTLINE} strokeWidth="2.4" style={anim('ew-shake-x', 0.3)} />
+          </g>
+        );
+      // HAIRCUTS (+6)
+      case 'undercut':
+        return headOutline(
+          <g>
+            <path d="M52 54 Q52 24 96 34 Q108 42 106 56 Z" fill="#3D2C24" stroke={OUTLINE} strokeWidth="2.8" style={anim('ew-bob', 1.8)} />
+            <rect x="54" y="56" width="6" height="16" rx="2" fill="#D5CCC2" />
+            <rect x="100" y="56" width="6" height="16" rx="2" fill="#D5CCC2" />
+          </g>
+        );
+      case 'bob':
+        return headOutline(
+          <path d="M46 86 Q46 32 80 32 Q114 32 114 86 L104 86 Q104 48 80 48 Q56 48 56 86 Z" fill="#5A3620" stroke={OUTLINE} strokeWidth="3" style={anim('ew-wiggle', 2.0)} />
+        );
+      case 'crew-cut':
+        return headOutline(
+          <path d="M54 56 Q56 30 80 30 Q104 30 106 56 Q92 46 80 46 Q68 46 54 56 Z" fill="#4A3F38" stroke={OUTLINE} strokeWidth="2.8" />
+        );
+      case 'curls':
+        return headOutline(
+          <g style={anim('ew-bob', 1.4)}>
+            {[54, 66, 80, 94, 106].map((x, i) => (
+              <circle key={x} cx={x} cy={i === 2 ? 34 : i % 2 === 1 ? 38 : 48} r="10" fill="#8C5A3C" stroke={OUTLINE} strokeWidth="2.5" />
+            ))}
+          </g>
+        );
+      case 'highlights':
+        return headOutline(
+          <g>
+            <path d="M50 86 Q50 32 80 32 Q110 32 110 86 L102 80 L102 56 L58 56 L58 80 Z" fill="#5A3620" stroke={OUTLINE} strokeWidth="3" />
+            <path d="M64 38 L60 72 M82 34 L82 62 M96 38 L100 72" stroke="#FFD166" strokeWidth="4.5" strokeLinecap="round" style={anim('ew-spark', 1.5)} />
+          </g>
+        );
+      case 'gel':
       default:
         return headOutline(
-          <path d="M54 60 Q54 36 80 36 Q106 36 106 60 Q92 48 80 48 Q68 48 54 60 Z" fill="#4E4A47" stroke={OUTLINE} strokeWidth="3" />
+          <g>
+            <path d="M54 56 L62 28 L74 44 L84 22 L94 44 L104 32 L106 56 Z" fill="#2C2825" stroke={OUTLINE} strokeWidth="2.6" strokeLinejoin="round" />
+            <circle cx="84" cy="24" r="3" fill="#FFFFFF" style={anim('ew-spark', 1.2)} />
+          </g>
         );
     }
   };

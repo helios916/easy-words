@@ -43,6 +43,13 @@ export const COOKING_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Cooking delicately in barely trembling water.',
         fullSentence: 'The chef decided to poach two eggs for breakfast.',
       },
+      {
+        wordId: "defrost",
+        conjugated: "defrost",
+        feelingCn: "先温和化开冰霜，为下锅烹饪做准备。",
+        feelingEn: "Gently thawing ice out before cooking begins.",
+        fullSentence: "First let the fish defrost safely before cooking.",
+      },
     ],
   },
   {
@@ -137,6 +144,27 @@ export const COOKING_THEATERS: MinimalPairGroup[] = [
         feelingCn: '表面快速烤到焦黄酥脆！',
         feelingEn: 'Browning the surface quickly until crisp.',
         fullSentence: 'On Sunday, we toasted crusty garlic bread.',
+      },
+      {
+        wordId: "preheat",
+        conjugated: "preheated",
+        feelingCn: "提前把烤箱升到目标温度，受热才均匀。",
+        feelingEn: "Warming the oven up to target heat before baking.",
+        fullSentence: "Always bake inside a preheated oven for even crust.",
+      },
+      {
+        wordId: "broil",
+        conjugated: "broiled",
+        feelingCn: "顶部猛火直烤，瞬间给表层上焦脆金边！",
+        feelingEn: "Blasted from above under intense top oven heat.",
+        fullSentence: "Top with cheese and enjoy it broiled golden brown.",
+      },
+      {
+        wordId: "baste",
+        conjugated: "basted",
+        feelingCn: "反复刷油淋汁，让烤肉外皮油亮内里多汁。",
+        feelingEn: "Spooning hot butter or sauce over roasting meat.",
+        fullSentence: "Keep the turkey moist by serving it basted in butter.",
       },
     ],
   },
@@ -494,5 +522,153 @@ export const COOKING_WORDS: WordItem[] = [
     exampleEn: 'Sear the salmon skin-side down until it turns wonderfully crisp.',
     exampleCn: '把三文鱼带皮朝下猛火煎到鱼皮酥脆金黄。',
     theaterGroupId: 'cook-pan',
+  },
+  {
+    "id": "defrost",
+    "word": "defrost",
+    "phonetic": "/ˌdiːˈfrɒst/",
+    "pos": "v.",
+    "sceneId": "cooking",
+    "meaningCn": "解冻",
+    "meaningEn": "to slowly melt frost and ice out of frozen food before cooking",
+    "nuanceTipCn": "把冷冻室拿出的肉类或面包安全化冻，避免外熟里生。",
+    "nuanceTipEn": "Slowly thaw frozen food before heating or cooking it.",
+    "exampleEn": "Leave the salmon in the fridge overnight to defrost safely.",
+    "exampleCn": "把三文鱼放冷藏室过夜安全解冻。",
+    "collocations": [
+      "defrost meat",
+      "defrost in the fridge",
+      "thaw and defrost"
+    ],
+    "spectrumScore": 12,
+    "dimensions": [
+      {
+        "label": "温度火力",
+        "value": 18
+      },
+      {
+        "label": "柔和精细",
+        "value": 85
+      },
+      {
+        "label": "慢炖时间",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "水煮/蒸汽"
+    ],
+    "theaterGroupId": "cook-water"
+  },
+  {
+    "id": "preheat",
+    "word": "preheat",
+    "phonetic": "/ˌpriːˈhiːt/",
+    "pos": "v.",
+    "sceneId": "cooking",
+    "meaningCn": "预热（烤箱/锅）",
+    "meaningEn": "to heat an oven or pan to the target temperature before adding food",
+    "nuanceTipCn": "烘焙前必须先预热烤箱到指定温度（如 200°C），面包才会蓬松。",
+    "nuanceTipEn": "Bring the oven up to temperature before putting the tray inside.",
+    "exampleEn": "Preheat the oven to 200°C before sliding in the cookies.",
+    "exampleCn": "先把烤箱预热到 200°C，再把饼干烤盘送进去。",
+    "collocations": [
+      "preheat the oven",
+      "preheat to 200°C",
+      "let it preheat"
+    ],
+    "spectrumScore": 42,
+    "dimensions": [
+      {
+        "label": "温度火力",
+        "value": 75
+      },
+      {
+        "label": "烤箱包围",
+        "value": 92
+      },
+      {
+        "label": "规范度",
+        "value": 90
+      }
+    ],
+    "tags": [
+      "烤制/烘焙"
+    ],
+    "theaterGroupId": "cook-oven"
+  },
+  {
+    "id": "broil",
+    "word": "broil",
+    "phonetic": "/brɔɪl/",
+    "pos": "v.",
+    "sceneId": "cooking",
+    "meaningCn": "上火炙烤",
+    "meaningEn": "to cook food directly beneath intense top heat in an oven",
+    "nuanceTipCn": "美式烤箱里的超强顶部热辐射，几分钟就能把芝士烤焦香。",
+    "nuanceTipEn": "Blast food from straight above with intense radiant oven heat.",
+    "exampleEn": "Broil the cheese toast for two minutes until golden and bubbly.",
+    "exampleCn": "把芝士吐司放在上火炙烤两分钟至金黄冒泡。",
+    "collocations": [
+      "broil on high",
+      "broil until golden",
+      "top heat"
+    ],
+    "spectrumScore": 88,
+    "dimensions": [
+      {
+        "label": "温度火力",
+        "value": 95
+      },
+      {
+        "label": "焦香度",
+        "value": 92
+      },
+      {
+        "label": "出锅速度",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "烤制/烘焙"
+    ],
+    "theaterGroupId": "cook-oven"
+  },
+  {
+    "id": "baste",
+    "word": "baste",
+    "phonetic": "/beɪst/",
+    "pos": "v.",
+    "sceneId": "cooking",
+    "meaningCn": "反复刷汁/淋油",
+    "meaningEn": "to spoon or brush melted butter, juice, or sauce over meat while cooking",
+    "nuanceTipCn": "烤鸡煎牛排时不断把黄油或肉汁淋在表面，锁住汁水更亮泽。",
+    "nuanceTipEn": "Keep brushing juices or butter over meat so it stays moist.",
+    "exampleEn": "Baste the roast turkey every twenty minutes for crispy golden skin.",
+    "exampleCn": "每隔二十分钟给烤火鸡刷一次肉汁，表皮金黄又多汁。",
+    "collocations": [
+      "baste with butter",
+      "baste the turkey",
+      "basting brush"
+    ],
+    "spectrumScore": 56,
+    "dimensions": [
+      {
+        "label": "表面锁汁",
+        "value": 96
+      },
+      {
+        "label": "用油量",
+        "value": 70
+      },
+      {
+        "label": "柔和精细",
+        "value": 78
+      }
+    ],
+    "tags": [
+      "烤制/烘焙"
+    ],
+    "theaterGroupId": "cook-oven"
   },
 ];

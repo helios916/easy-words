@@ -29,6 +29,13 @@ export const COFFEE_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Slow-steeped in cold water for smooth, low-acid flavor.',
         fullSentence: 'To cool down, Sam ordered an iced cold brew at the counter.',
       },
+      {
+        wordId: "decaf",
+        conjugated: "a decaf coffee",
+        feelingCn: "保留香气、去掉咖啡因，下午晚上放心喝。",
+        feelingEn: "Full coffee taste with almost no caffeine left.",
+        fullSentence: "I’ll take a decaf coffee so I sleep well tonight.",
+      },
     ],
   },
   {
@@ -109,6 +116,41 @@ export const COFFEE_THEATERS: MinimalPairGroup[] = [
         feelingCn: '直接倒在满满大冰块（rocks）上面冰镇饮用！',
         feelingEn: 'Served chilled directly over big ice cubes ("rocks").',
         fullSentence: 'For an afternoon treat, Leo ordered an iced tea on the rocks from the menu.',
+      },
+      {
+        wordId: "affogato",
+        conjugated: "an affogato",
+        feelingCn: "滚烫浓缩淋在香草冰淇淋球上的意式冷热碰撞。",
+        feelingEn: "Hot espresso poured straight over a scoop of gelato.",
+        fullSentence: "She treated herself to an affogato after dinner.",
+      },
+      {
+        wordId: "frappe",
+        conjugated: "a caramel frappe",
+        feelingCn: "打碎成细腻冰沙、顶着奶油山的甜爽咖啡。",
+        feelingEn: "Icy blended coffee topped with fluffy whipped cream.",
+        fullSentence: "He grabbed a caramel frappe to cool down outside.",
+      },
+      {
+        wordId: "boba",
+        conjugated: "a boba tea",
+        feelingCn: "杯底铺满 Q 弹黑糖珍珠、用粗吸管边喝边嚼！",
+        feelingEn: "Milk tea filled with chewy dark tapioca pearls.",
+        fullSentence: "She picked a boba tea with chewy pearls.",
+      },
+      {
+        wordId: "iced-tea",
+        conjugated: "an iced tea",
+        feelingCn: "加满冰块配柠檬片，清爽透凉的冰茶。",
+        feelingEn: "Chilled amber tea over ice with a wedge of lemon.",
+        fullSentence: "He ordered an iced tea with fresh lemon.",
+      },
+      {
+        wordId: "milkshake",
+        conjugated: "a milkshake",
+        feelingCn: "用冰淇淋打出的超浓厚复古甜奶昔。",
+        feelingEn: "Thick, sweet ice-cream shake crowned with a cherry.",
+        fullSentence: "They shared a milkshake at the sunny cafe.",
       },
     ],
   },
@@ -378,5 +420,227 @@ export const COFFEE_WORDS: WordItem[] = [
     exampleEn: 'In hot summer weather, even cold brew tastes great on the rocks.',
     exampleCn: '大热天里，连冷萃咖啡直接加满大冰块喝都爽极了。',
     theaterGroupId: 'coffee-other',
+  },
+  {
+    "id": "affogato",
+    "word": "affogato",
+    "phonetic": "/ˌæf.əˈɡɑː.toʊ/",
+    "pos": "n.",
+    "sceneId": "coffee",
+    "meaningCn": "阿芙佳朵",
+    "meaningEn": "a hot shot of espresso poured directly over a scoop of vanilla ice cream",
+    "nuanceTipCn": "意大利词义为“淹没”：冷热碰撞、苦甜交融的甜品咖啡。",
+    "nuanceTipEn": "Hot espresso \"drowns\" cold vanilla gelato for a sweet-bitter treat.",
+    "exampleEn": "She ordered an affogato as both dessert and coffee.",
+    "exampleCn": "她点了一杯阿芙佳朵，既当甜品又当咖啡。",
+    "collocations": [
+      "vanilla affogato",
+      "pour over gelato",
+      "hot espresso shot"
+    ],
+    "spectrumScore": 62,
+    "dimensions": [
+      {
+        "label": "咖啡浓度",
+        "value": 75
+      },
+      {
+        "label": "甜度",
+        "value": 72
+      },
+      {
+        "label": "冰凉解暑",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "奶咖家族"
+    ],
+    "theaterGroupId": "coffee-other"
+  },
+  {
+    "id": "frappe",
+    "word": "frappe",
+    "phonetic": "/fræˈpeɪ/",
+    "pos": "n.",
+    "sceneId": "coffee",
+    "meaningCn": "星冰乐；冰沙咖啡",
+    "meaningEn": "an iced, blended sweet coffee drink often topped with whipped cream",
+    "nuanceTipCn": "咖啡+冰块+牛奶打成细腻冰沙，顶部通常挤一圈奶油淋焦糖。",
+    "nuanceTipEn": "Icy blended sweet coffee crowned with whipped cream and drizzle.",
+    "exampleEn": "On hot afternoons, a caramel frappe beats hot coffee.",
+    "exampleCn": "炎热午后，一杯焦糖冰沙咖啡比热咖啡更解暑。",
+    "collocations": [
+      "caramel frappe",
+      "blended frappe",
+      "whipped cream"
+    ],
+    "spectrumScore": 78,
+    "dimensions": [
+      {
+        "label": "冰凉解暑",
+        "value": 95
+      },
+      {
+        "label": "甜度",
+        "value": 84
+      },
+      {
+        "label": "牛奶比例",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "冰饮气泡"
+    ],
+    "theaterGroupId": "coffee-other"
+  },
+  {
+    "id": "boba",
+    "word": "boba",
+    "phonetic": "/ˈboʊ.bə/",
+    "pos": "n.",
+    "sceneId": "coffee",
+    "meaningCn": "珍珠奶茶；波霸",
+    "meaningEn": "iced milk tea filled with chewy dark tapioca pearls and a wide straw",
+    "nuanceTipCn": "杯底藏着Q弹黑糖珍珠，一定要配大号斜口吸管边喝边嚼。",
+    "nuanceTipEn": "Creamy milk tea packed with chewy tapioca pearls at the bottom.",
+    "exampleEn": "Stir the boba well so the sweet syrup mixes with the milk tea.",
+    "exampleCn": "把珍珠奶茶摇匀，让底下的黑糖浆和奶茶融合。",
+    "collocations": [
+      "boba milk tea",
+      "tapioca pearls",
+      "wide straw"
+    ],
+    "spectrumScore": 82,
+    "dimensions": [
+      {
+        "label": "甜度",
+        "value": 82
+      },
+      {
+        "label": "弹性嚼劲",
+        "value": 95
+      },
+      {
+        "label": "冰凉解暑",
+        "value": 80
+      }
+    ],
+    "tags": [
+      "无咖/果昔"
+    ],
+    "theaterGroupId": "coffee-other"
+  },
+  {
+    "id": "iced-tea",
+    "word": "iced tea",
+    "phonetic": "/ˌaɪst ˈtiː/",
+    "pos": "n.",
+    "sceneId": "coffee",
+    "meaningCn": "冰茶；冰柠檬茶",
+    "meaningEn": "chilled brewed tea served over ice, often with lemon or mint",
+    "nuanceTipCn": "夏日最解渴的无奶饮品，酸甜柠檬片和冰块让人瞬间清爽。",
+    "nuanceTipEn": "Crisp chilled tea over ice, brightened with lemon and mint.",
+    "exampleEn": "Fresh iced tea with lemon tastes so refreshing after a walk.",
+    "exampleCn": "散步回来喝一杯冰柠檬茶太清爽解渴了。",
+    "collocations": [
+      "lemon iced tea",
+      "peach iced tea",
+      "unsweetened iced tea"
+    ],
+    "spectrumScore": 70,
+    "dimensions": [
+      {
+        "label": "清爽度",
+        "value": 96
+      },
+      {
+        "label": "冰凉解暑",
+        "value": 92
+      },
+      {
+        "label": "咖啡浓度",
+        "value": 15
+      }
+    ],
+    "tags": [
+      "冰饮气泡"
+    ],
+    "theaterGroupId": "coffee-other"
+  },
+  {
+    "id": "milkshake",
+    "word": "milkshake",
+    "phonetic": "/ˈmɪlk.ʃeɪk/",
+    "pos": "n.",
+    "sceneId": "coffee",
+    "meaningCn": "奶昔",
+    "meaningEn": "a thick, sweet cold drink made by blending milk and ice cream",
+    "nuanceTipCn": "比 smoothie 更奶更浓厚，常见复古高杯配奶油与樱桃。",
+    "nuanceTipEn": "Extra-thick blended ice-cream drink topped with a cherry.",
+    "exampleEn": "They shared a strawberry milkshake with two striped straws.",
+    "exampleCn": "他们插了两根条纹吸管分喝一杯草莓奶昔。",
+    "collocations": [
+      "strawberry milkshake",
+      "chocolate milkshake",
+      "thick shake"
+    ],
+    "spectrumScore": 86,
+    "dimensions": [
+      {
+        "label": "浓稠度",
+        "value": 92
+      },
+      {
+        "label": "甜度",
+        "value": 90
+      },
+      {
+        "label": "牛奶比例",
+        "value": 95
+      }
+    ],
+    "tags": [
+      "无咖/果昔"
+    ],
+    "theaterGroupId": "coffee-other"
+  },
+  {
+    "id": "decaf",
+    "word": "decaf",
+    "phonetic": "/ˈdiː.kæf/",
+    "pos": "n./adj.",
+    "sceneId": "coffee",
+    "meaningCn": "低因/无因咖啡",
+    "meaningEn": "coffee that has had almost all of its caffeine removed",
+    "nuanceTipCn": "怕晚上睡不着就点 decaf，保留咖啡香气但几乎不含咖啡因。",
+    "nuanceTipEn": "All the roasted coffee flavor with virtually zero caffeine.",
+    "exampleEn": "I switched to decaf after 4 p.m. so I can sleep soundly.",
+    "exampleCn": "我下午四点后就改喝低因咖啡，晚上睡得踏实。",
+    "collocations": [
+      "decaf latte",
+      "order decaf",
+      "caffeine-free"
+    ],
+    "spectrumScore": 28,
+    "dimensions": [
+      {
+        "label": "咖啡浓度",
+        "value": 10
+      },
+      {
+        "label": "放松程度",
+        "value": 92
+      },
+      {
+        "label": "柔和度",
+        "value": 85
+      }
+    ],
+    "tags": [
+      "纯咖基底"
+    ],
+    "theaterGroupId": "coffee-black"
   },
 ];

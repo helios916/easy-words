@@ -29,6 +29,20 @@ export const DIY_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Squeezing a C-clamp tight to hold boards steady.',
         fullSentence: 'Before cutting the wooden shelf, Dad clamped the boards tight.',
       },
+      {
+        wordId: "wrench",
+        conjugated: "wrenched",
+        feelingCn: "开口金属扳手卡住六角螺母，用力转动紧固。",
+        feelingEn: "Open-jaw metal tool turning nuts tightly.",
+        fullSentence: "He wrenched the loose bolt firmly back into place.",
+      },
+      {
+        wordId: "bolt",
+        conjugated: "bolted",
+        feelingCn: "粗壮结实的六角螺栓，稳稳锁住承重结构。",
+        feelingEn: "Heavy hex-headed fastener for strong joints.",
+        fullSentence: "She bolted both wooden beams tightly together.",
+      },
     ],
   },
   {
@@ -73,6 +87,20 @@ export const DIY_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Rubbing gritty sandpaper back and forth until silky smooth.',
         fullSentence: 'Building the birdhouse, Leo sanded the rough edges with real focus.',
       },
+      {
+        wordId: "file",
+        conjugated: "filed",
+        feelingCn: "拿带纹路的金属锉刀把锋利毛刺来回磨平。",
+        feelingEn: "Smoothing sharp metal or wood edges with a bar.",
+        fullSentence: "She filed the sharp corner smooth.",
+      },
+      {
+        wordId: "solder",
+        conjugated: "soldered",
+        feelingCn: "烫热的电烙铁点化焊锡，把电路稳稳焊在一起！",
+        feelingEn: "Fusing tiny wires with a hot soldering tip.",
+        fullSentence: "He soldered the tiny wire cleanly onto the board.",
+      },
     ],
   },
   {
@@ -109,6 +137,20 @@ export const DIY_THEATERS: MinimalPairGroup[] = [
         feelingCn: '找一块同款补丁贴上去盖住破洞完美修复！',
         feelingEn: 'Covering a hole neatly with a sturdy patch piece.',
         fullSentence: 'To fix the punctured bike tube, Maya patched the hole in five minutes.',
+      },
+      {
+        wordId: "paint",
+        conjugated: "painted",
+        feelingCn: "滚筒刷来回滑动，把墙面均匀刷上新颜色。",
+        feelingEn: "Rolling fresh color smoothly across the wall.",
+        fullSentence: "They painted the sunny wall warm cream.",
+      },
+      {
+        wordId: "caulk",
+        conjugated: "caulked",
+        feelingCn: "沿墙缝挤出一道平整光滑的白色防水密封胶。",
+        feelingEn: "Running a neat waterproof bead along a gap.",
+        fullSentence: "He caulked the neat seam along the sink.",
       },
     ],
   },
@@ -378,5 +420,227 @@ export const DIY_WORDS: WordItem[] = [
     exampleEn: 'Watch your fingers as you hammer the small nail into the frame.',
     exampleCn: '往相框上敲小钉子时注意别砸到手指哦。',
     theaterGroupId: 'diy-build',
+  },
+  {
+    "id": "wrench",
+    "word": "wrench",
+    "phonetic": "/rentʃ/",
+    "pos": "n./v.",
+    "sceneId": "diy",
+    "meaningCn": "扳手；用力拧紧",
+    "meaningEn": "an open-jawed metal tool used to grip and turn nuts and bolts",
+    "nuanceTipCn": "修水管、装自行车螺母必备工具，美式叫 wrench（英式常说 spanner）。",
+    "nuanceTipEn": "Classic open-jaw tool for gripping and turning hex nuts.",
+    "exampleEn": "Grab the wrench to tighten the loose bolt under the sink.",
+    "exampleCn": "拿扳手把水槽底下松掉的螺栓拧紧。",
+    "collocations": [
+      "adjustable wrench",
+      "tighten with a wrench",
+      "wrench and bolt"
+    ],
+    "spectrumScore": 64,
+    "dimensions": [
+      {
+        "label": "工具力度",
+        "value": 85
+      },
+      {
+        "label": "紧固牢靠",
+        "value": 92
+      },
+      {
+        "label": "精准度",
+        "value": 75
+      }
+    ],
+    "tags": [
+      "测量固定"
+    ],
+    "theaterGroupId": "diy-measure"
+  },
+  {
+    "id": "bolt",
+    "word": "bolt",
+    "phonetic": "/boʊlt/",
+    "pos": "n./v.",
+    "sceneId": "diy",
+    "meaningCn": "螺栓（配螺母用）",
+    "meaningEn": "a sturdy flat-topped metal fastener secured with a matching nut",
+    "nuanceTipCn": "和尖头自攻螺丝（screw）不同，bolt 头部多为六角形、需要配合螺母夹紧。",
+    "nuanceTipEn": "Thick flat-ended fastener with a hex head paired with a nut.",
+    "exampleEn": "Slide the heavy metal bolt through both wooden beams.",
+    "exampleCn": "把这根粗金属螺栓穿过两根木梁固定好。",
+    "collocations": [
+      "hex bolt",
+      "nut and bolt",
+      "bolt together"
+    ],
+    "spectrumScore": 58,
+    "dimensions": [
+      {
+        "label": "紧固牢靠",
+        "value": 98
+      },
+      {
+        "label": "稳定性",
+        "value": 96
+      },
+      {
+        "label": "承重感",
+        "value": 94
+      }
+    ],
+    "tags": [
+      "测量固定"
+    ],
+    "theaterGroupId": "diy-measure"
+  },
+  {
+    "id": "paint",
+    "word": "paint",
+    "phonetic": "/peɪnt/",
+    "pos": "v.",
+    "sceneId": "diy",
+    "meaningCn": "刷漆；滚涂墙面",
+    "meaningEn": "to cover a wall or piece of wood with liquid color using a brush or roller",
+    "nuanceTipCn": "拿滚筒刷蘸满彩色墙漆，来来回回均匀把白墙焕然一新。",
+    "nuanceTipEn": "Roll fresh color smoothly across a wall or wood panel.",
+    "exampleEn": "We spent Saturday afternoon painting the study a warm cream color.",
+    "exampleCn": "我们周六下午把书房墙面刷成了暖暖的奶油白。",
+    "collocations": [
+      "paint roller",
+      "coat of paint",
+      "paint the wall"
+    ],
+    "spectrumScore": 44,
+    "dimensions": [
+      {
+        "label": "覆盖",
+        "value": 95
+      },
+      {
+        "label": "流畅度",
+        "value": 88
+      },
+      {
+        "label": "舒适温暖",
+        "value": 82
+      }
+    ],
+    "tags": [
+      "粘贴修补"
+    ],
+    "theaterGroupId": "diy-fix"
+  },
+  {
+    "id": "caulk",
+    "word": "caulk",
+    "phonetic": "/kɔːk/",
+    "pos": "v./n.",
+    "sceneId": "diy",
+    "meaningCn": "打密封胶（美缝）",
+    "meaningEn": "to squeeze a smooth waterproof bead of sealant into cracks or edges",
+    "nuanceTipCn": "浴室洗手台边防发霉漏水，沿接缝挤出整齐一条白色密封胶。",
+    "nuanceTipEn": "Squeeze a neat waterproof line of sealant along gaps.",
+    "exampleEn": "Caulk the gap behind the bathtub so water never leaks underneath.",
+    "exampleCn": "给浴缸后面的缝隙打一圈密封胶，防止渗水。",
+    "collocations": [
+      "silicone caulk",
+      "caulk gun",
+      "seal the gap"
+    ],
+    "spectrumScore": 48,
+    "dimensions": [
+      {
+        "label": "精准覆盖",
+        "value": 94
+      },
+      {
+        "label": "粘合牢固",
+        "value": 90
+      },
+      {
+        "label": "整洁度",
+        "value": 92
+      }
+    ],
+    "tags": [
+      "粘贴修补"
+    ],
+    "theaterGroupId": "diy-fix"
+  },
+  {
+    "id": "file",
+    "word": "file",
+    "phonetic": "/faɪl/",
+    "pos": "v./n.",
+    "sceneId": "diy",
+    "meaningCn": "锉平；打磨棱角",
+    "meaningEn": "to rub a rough metal or wood edge with a ridged bar until smooth",
+    "nuanceTipCn": "比柔软砂纸（sand）更硬核，专用于修平滑金属或硬木毛边。",
+    "nuanceTipEn": "Rub a ridged metal bar across sharp edges to smooth them.",
+    "exampleEn": "File down the sharp metal burr so nobody cuts a finger.",
+    "exampleCn": "把那处锋利的金属毛刺锉平，免得划伤手指。",
+    "collocations": [
+      "metal file",
+      "file smooth",
+      "file the edge"
+    ],
+    "spectrumScore": 52,
+    "dimensions": [
+      {
+        "label": "打磨光滑",
+        "value": 90
+      },
+      {
+        "label": "摩擦动作",
+        "value": 94
+      },
+      {
+        "label": "精准度",
+        "value": 82
+      }
+    ],
+    "tags": [
+      "木工加工"
+    ],
+    "theaterGroupId": "diy-build"
+  },
+  {
+    "id": "solder",
+    "word": "solder",
+    "phonetic": "/ˈsɒl.dər/",
+    "pos": "v.",
+    "sceneId": "diy",
+    "meaningCn": "焊接（电路/锡焊）",
+    "meaningEn": "to melt soft metal wire with a hot iron to join electrical wires together",
+    "nuanceTipCn": "修耳机、电路板必备：烙铁头一碰熔化锡丝闪出小火花把线连牢。",
+    "nuanceTipEn": "Melt tin wire with a hot tip to fuse electronic joints.",
+    "exampleEn": "Carefully solder the loose speaker wire back onto the tiny board.",
+    "exampleCn": "小心把松脱的喇叭线重新焊回小电路板上。",
+    "collocations": [
+      "soldering iron",
+      "solder wires",
+      "melted solder"
+    ],
+    "spectrumScore": 62,
+    "dimensions": [
+      {
+        "label": "温度火力",
+        "value": 95
+      },
+      {
+        "label": "精细手感",
+        "value": 96
+      },
+      {
+        "label": "粘合牢固",
+        "value": 94
+      }
+    ],
+    "tags": [
+      "木工加工"
+    ],
+    "theaterGroupId": "diy-build"
   },
 ];

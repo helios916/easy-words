@@ -80,6 +80,20 @@ export const PREP_THEATERS: MinimalPairGroup[] = [
         feelingEn: 'Squashing soft cooked food into a smooth, creamy puree.',
         fullSentence: 'To prepare the ingredients, Lily mashed the soft potatoes in two minutes.',
       },
+      {
+        wordId: "core",
+        conjugated: "cored",
+        feelingCn: "垂直去掉果心籽核，果肉完整好看。",
+        feelingEn: "Punching out the hard seeded center cleanly.",
+        fullSentence: "We cored the apples cleanly before slicing.",
+      },
+      {
+        wordId: "skewer",
+        conjugated: "skewered",
+        feelingCn: "用签子串起食材，烧烤聚会超方便。",
+        feelingEn: "Threading chunks onto a stick for the grill.",
+        fullSentence: "We skewered colorful veggies onto wooden sticks.",
+      },
     ],
   },
   {
@@ -123,6 +137,20 @@ export const PREP_THEATERS: MinimalPairGroup[] = [
         feelingCn: '放进调味汁里安静腌制入味。',
         feelingEn: 'Soaking in spiced sauce to absorb rich flavor.',
         fullSentence: 'In the kitchen, Leo marinated the tofu like a pro.',
+      },
+      {
+        wordId: "stuff",
+        conjugated: "stuffed",
+        feelingCn: "把丰富馅料满满塞进中空食材里。",
+        feelingEn: "Packing savory filling tightly inside.",
+        fullSentence: "She stuffed the peppers with warm rice.",
+      },
+      {
+        wordId: "coat",
+        conjugated: "coated",
+        feelingCn: "让食材表面均匀滚上一层脆粉或酱衣。",
+        feelingEn: "Evenly covering the outside in flour or crumbs.",
+        fullSentence: "He coated the chicken evenly in crisp crumbs.",
       },
     ],
   },
@@ -436,5 +464,153 @@ export const PREP_WORDS: WordItem[] = [
     exampleEn: 'Use the flat side of the knife to crush the garlic clove cleanly.',
     exampleCn: '用刀面干净利落地把蒜瓣拍扁压碎。',
     theaterGroupId: 'prep-prep',
+  },
+  {
+    "id": "core",
+    "word": "core",
+    "phonetic": "/kɔːr/",
+    "pos": "v.",
+    "sceneId": "prep",
+    "meaningCn": "去核；挖心",
+    "meaningEn": "to remove the hard center core and seeds from apples or pears",
+    "nuanceTipCn": "用去核器沿中心竖直穿透，干净利落地去掉苹果核。",
+    "nuanceTipEn": "Cut out the tough center core and seeds cleanly.",
+    "exampleEn": "Wash and core the apples before slicing them for the pie.",
+    "exampleCn": "切片做派之前先把苹果洗净去核。",
+    "collocations": [
+      "core an apple",
+      "apple corer",
+      "peel and core"
+    ],
+    "spectrumScore": 30,
+    "dimensions": [
+      {
+        "label": "刀工力度",
+        "value": 45
+      },
+      {
+        "label": "精准度",
+        "value": 85
+      },
+      {
+        "label": "柔和精细",
+        "value": 70
+      }
+    ],
+    "tags": [
+      "去皮/压泥"
+    ],
+    "theaterGroupId": "prep-prep"
+  },
+  {
+    "id": "skewer",
+    "word": "skewer",
+    "phonetic": "/ˈskjuː.ər/",
+    "pos": "v.",
+    "sceneId": "prep",
+    "meaningCn": "串起来（竹签/铁签）",
+    "meaningEn": "to push pieces of meat and vegetables onto a thin wooden or metal stick",
+    "nuanceTipCn": "准备烧烤时，把肉块和彩椒红洋葱一颗颗穿到竹签上。",
+    "nuanceTipEn": "Thread meat and veggie chunks onto a thin stick for grilling.",
+    "exampleEn": "Skewer the bell peppers and chicken cubes in colorful rows.",
+    "exampleCn": "把彩椒和鸡肉块配色穿成一串串烤串。",
+    "collocations": [
+      "skewer the meat",
+      "bamboo skewers",
+      "chicken skewers"
+    ],
+    "spectrumScore": 48,
+    "dimensions": [
+      {
+        "label": "精准度",
+        "value": 80
+      },
+      {
+        "label": "规范度",
+        "value": 75
+      },
+      {
+        "label": "派对属性",
+        "value": 88
+      }
+    ],
+    "tags": [
+      "去皮/压泥"
+    ],
+    "theaterGroupId": "prep-prep"
+  },
+  {
+    "id": "stuff",
+    "word": "stuff",
+    "phonetic": "/stʌf/",
+    "pos": "v.",
+    "sceneId": "prep",
+    "meaningCn": "填入馅料",
+    "meaningEn": "to pack a flavorful filling tightly inside peppers, dough, or poultry",
+    "nuanceTipCn": "把米饭肉末或芝士馅塞进挖空的彩椒、饺子皮或蘑菇里。",
+    "nuanceTipEn": "Pack a savory filling neatly inside a hollow veggie or dough.",
+    "exampleEn": "Stuff the sweet bell peppers with seasoned rice and cheese.",
+    "exampleCn": "把拌好味的米饭和芝士塞进甜彩椒里。",
+    "collocations": [
+      "stuffed peppers",
+      "stuff with cheese",
+      "stuffing"
+    ],
+    "spectrumScore": 52,
+    "dimensions": [
+      {
+        "label": "按压力度",
+        "value": 65
+      },
+      {
+        "label": "包裹感",
+        "value": 92
+      },
+      {
+        "label": "满足感",
+        "value": 85
+      }
+    ],
+    "tags": [
+      "搅拌/揉面"
+    ],
+    "theaterGroupId": "prep-mix"
+  },
+  {
+    "id": "coat",
+    "word": "coat",
+    "phonetic": "/koʊt/",
+    "pos": "v.",
+    "sceneId": "prep",
+    "meaningCn": "均匀裹粉/裹浆",
+    "meaningEn": "to cover the entire outside of food evenly with flour, crumbs, or sauce",
+    "nuanceTipCn": "炸鸡前把鸡块滚上面粉蛋液和面包糠，锁住汁水炸出脆壳。",
+    "nuanceTipEn": "Cover the whole surface evenly with crumbs, flour, or glaze.",
+    "exampleEn": "Coat each chicken strip evenly in seasoned breadcrumbs.",
+    "exampleCn": "让每根鸡柳均匀裹满调味面包糠。",
+    "collocations": [
+      "coat with flour",
+      "evenly coated",
+      "coat in crumbs"
+    ],
+    "spectrumScore": 42,
+    "dimensions": [
+      {
+        "label": "覆盖",
+        "value": 90
+      },
+      {
+        "label": "精细度",
+        "value": 75
+      },
+      {
+        "label": "酥脆度",
+        "value": 82
+      }
+    ],
+    "tags": [
+      "搅拌/揉面"
+    ],
+    "theaterGroupId": "prep-mix"
   },
 ];
